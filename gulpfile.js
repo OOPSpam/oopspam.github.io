@@ -83,9 +83,25 @@ function addSeoTags(html, relPath) {
     return html;
 }
 
+// Zapier apps listed on /integrations/. Saved by the integrationMulti task so that
+// `gulp build` can render the full list without calling the Zapier API.
+const ZAPIER_APPS_FILE = path.join(__dirname, 'data', 'zapier-apps.json');
+function loadZapierApps() {
+    if (!fs.existsSync(ZAPIER_APPS_FILE)) {
+        console.warn('[build] data/zapier-apps.json not found: /integrations/ will have no Zapier apps');
+        return [];
+    }
+    return JSON.parse(fs.readFileSync(ZAPIER_APPS_FILE, 'utf8'));
+}
+
 gulp.task('build', function () {
+    const zapierApps = loadZapierApps();
     // Gets .html and .nunjucks files in pages
     return gulp.src('pages/**/*.+(html|nunjucks)')
+        // Data for templates (the Zapier app list on pages/integrations/index.html)
+        .pipe(data(function () {
+            return { appsData1: zapierApps };
+        }))
         // Renders template with nunjucks
         .pipe(nunjucksRender({
             path: ['templates']
@@ -546,6 +562,23 @@ gulp.task('integrationMulti', async function () {
         ]);
 
         console.log('Finished generating all pages');
+
+        // Save the app list so `gulp build` can render /integrations/ without the API
+        if (integrations.length) {
+            const seen = new Set();
+            const apps = integrations
+                .filter(app => !seen.has(app.slug) && seen.add(app.slug))
+                .map(app => ({
+                    slug: app.slug,
+                    title: app.title,
+                    image: app.image,
+                    description: app.description,
+                    categories: (app.categories || []).map(c => ({ slug: c.slug }))
+                }));
+            fs.mkdirSync(path.dirname(ZAPIER_APPS_FILE), { recursive: true });
+            fs.writeFileSync(ZAPIER_APPS_FILE, JSON.stringify(apps, null, 1));
+            console.log(`Saved ${apps.length} apps to data/zapier-apps.json`);
+        }
 
         console.log('Starting to render index page');
         await new Promise((resolve, reject) => {
