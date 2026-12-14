@@ -41,6 +41,10 @@
       flex-direction: column;
     }
 
+    @media screen and (min-width: 1216px) {
+      .use-case-item { flex-basis: 168px; }
+    }
+
     .use-case-icon {
       height: 112px;
       display: flex;
@@ -269,10 +273,17 @@
         </div>
         <div class="column use-case-item has-text-centered">
           <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_CardTesting.svg" width="110" alt="E-commerce icon"/>
+            <img loading="lazy" src="/assets/home/Icon_ECommerce.svg" width="104" alt="Shopping bag icon"/>
           </div>
           <p class="is-brico has-text-weight-bold use-case-label">E-Commerce</p>
-          <p class="use-case-desc">Safeguard from card testing attacks and reduce chargebacks.</p>
+          <p class="use-case-desc">Stop fake orders and fake customer accounts.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon">
+            <img loading="lazy" src="/assets/home/Icon_CardTesting.svg" width="110" alt="Credit card icon"/>
+          </div>
+          <p class="is-brico has-text-weight-bold use-case-label">Card Testing</p>
+          <p class="use-case-desc">Block bots testing stolen cards at checkout, and the chargebacks that follow.</p>
         </div>
         <div class="column use-case-item has-text-centered">
           <div class="use-case-icon">

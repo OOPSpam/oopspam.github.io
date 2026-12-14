@@ -401,91 +401,141 @@
      
   
 
+
+
+
+
   <style>
-    /* Pricing: slider card + compare table (matches /spam-detection-api) */
-    #pricing { --cream: #FBF6ED; --yellow: #fcdd56; --green: #166239; }
-    #pricing .container { padding: 2.5rem 2rem !important; border-radius: 2rem; }
-    #pricing .compare-box { margin-top: 3rem; }
-    #pricing h1.pricing-h1 { font-size: 44px !important; line-height: 50px !important; }
-    #pricing .price-sub { max-width: 34rem; margin: 0 auto 1.5rem; }
-    #pricing .price-card { max-width: 38rem; margin: 0 auto; text-align: center; }
-    #pricing .billing { display: inline-flex; padding: .25rem; border: 1px solid #000; border-radius: 999px; background: var(--cream); margin-bottom: 1.5rem; }
-    #pricing .billing button { border: 1px solid transparent; background: transparent; font: inherit; font-size: .9rem; padding: .4rem 1rem; border-radius: 999px; cursor: pointer; color: #111; transition: background .2s; }
-    #pricing .billing button[aria-pressed="true"] { background: var(--yellow); border-color: #000; font-family: 'Open Sans SemiBold'; }
-    #pricing .billing button:focus-visible, #pricing .vol:focus-visible { outline: 3px solid #f2d98a; outline-offset: 3px; }
-    #pricing .vol-label { display: block; font-family: 'Open Sans SemiBold'; color: #111; margin-bottom: .4rem; }
-    #pricing .vol-value { font-family: 'Bricolage Grotesque'; font-size: 2.2rem; line-height: 1.1; color: #111; }
-    #pricing .vol { -webkit-appearance: none; appearance: none; width: 100%; height: .5rem; border-radius: 999px; margin: 1.2rem 0 .4rem; cursor: pointer; background: linear-gradient(to right, var(--green) 0 var(--fill, 0%), #eee6d6 var(--fill, 0%) 100%); }
-    #pricing .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); border: 2px solid #000; box-shadow: 1px 2px 0 #000; transition: transform .2s; }
-    #pricing .vol::-moz-range-thumb { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); border: 2px solid #000; box-shadow: 1px 2px 0 #000; }
-    #pricing .vol:active::-webkit-slider-thumb { transform: scale(1.1); }
-    #pricing .vol-ticks { display: flex; justify-content: space-between; font-size: .78rem; }
-    #pricing .vol-ticks span { color: #555 !important; }
-    #pricing .result { display: flex; align-items: flex-end; justify-content: center; gap: .6rem; margin: 1.6rem 0 .3rem; }
-    #pricing .result .plan-name { font-family: 'Open Sans SemiBold'; padding-bottom: .5rem; }
-    #pricing .result .amount { font-family: 'Bricolage Grotesque'; font-size: 3.2rem; line-height: 1; }
-    #pricing .result .per { color: #444 !important; padding-bottom: .45rem; }
-    #pricing .billing-note b { color: #111; }
-    #pricing .plan-scope { margin: .15rem 0 .35rem; font-size: .98rem; color: #111; }
-    #pricing .plan-scope b { color: #111; background: linear-gradient(transparent 60%, #fcdd56 60%); padding: 0 .1rem; }
-    #pricing .compare-table .websites-row td b { color: #111; }
-    #pricing .compare-table .row-note { display: block; font-size: .78rem; font-weight: 400; color: #555; margin-top: .15rem; line-height: 1.35; }
-    #pricing .billing-note { font-size: .88rem; color: #555; min-height: 1.3em; margin-bottom: 1.5rem; }
-    #pricing .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 1.5rem; }
-    #pricing .compare-table { width: 100%; min-width: 640px; border-collapse: separate; border-spacing: 0; font-size: .95rem; color: #111; }
-    #pricing .compare-table th, #pricing .compare-table td { padding: .8rem .75rem; border-bottom: 1px solid rgba(0,0,0,.1); text-align: center; vertical-align: middle; color: #111; }
-    #pricing .compare-table tbody th { text-align: left; font-family: 'Open Sans SemiBold'; font-weight: normal; width: 32%; position: sticky; left: 0; background: var(--cream); z-index: 1; }
-    #pricing .compare-table thead th { font-family: 'Bricolage Grotesque'; font-size: 1.25rem; border-bottom: 2px solid #000; vertical-align: bottom; }
-    #pricing .compare-table thead th small { display: block; font-family: 'Open Sans SemiBold'; font-size: .72rem; color: #000; background: var(--yellow); border: 1px solid #000; border-radius: 999px; padding: .1rem .5rem; margin: .35rem auto 0; width: max-content; }
-    #pricing .compare-table .is-popular { background: rgba(252, 221, 86, .28); }
-    #pricing .compare-table .price-row td b { font-family: 'Bricolage Grotesque'; font-size: 1.35rem; font-weight: normal; }
-    #pricing .compare-table .price-row td small { display: block; font-size: .75rem; color: #555; }
-    #pricing .compare-table .yes { color: var(--green); font-size: 1.1rem; font-weight: 700; }
-    #pricing .compare-table .no { color: #999; }
-    #pricing .compare-table .group-row th { padding-top: 1.6rem; font-family: 'Bricolage Grotesque'; font-size: 1.05rem; border-bottom: 2px solid #000; background: var(--cream); }
-    #pricing .compare-table .cta-row td, #pricing .compare-table .cta-row th { border-bottom: 0; padding-top: 1.2rem; }
-    #pricing .compare-note { margin-top: 1.2rem; text-align: center; font-size: .9rem; color: #333; }
-    #pricing .swipe-hint { display: none; text-align: center; font-size: .8rem; color: #555; margin: -.5rem 0 0; }
+    /* Pricing: a rate card on paper (same design as /spam-detection-api) */
+    #pricing { --ink: #000; --yellow: #FCDD56; --green: #166239; --rule: #e9e4e4; --muted: #4d4d4d;
+      background: #fff; color: var(--ink); padding: 6rem 0; font-family: 'Open Sans Regular', sans-serif; font-size: 18px; line-height: 26px; }
+    #pricing p, #pricing span, #pricing small, #pricing td, #pricing th { color: var(--ink) !important; }
+    #pricing a:not(.pr-btn) { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    #pricing a:not(.pr-btn):hover { text-decoration-thickness: 2px; }
+    #pricing :focus-visible { outline: 3px solid #000; outline-offset: 3px; border-radius: 4px; }
+    #pricing .pr-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    #pricing .pr-title { margin: 0 0 1.25rem; color: var(--ink); max-width: 14ch; text-wrap: balance; letter-spacing: -0.01em; }
+    #pricing h1.pr-title { max-width: 20ch; }
+    #pricing .pr-sub { margin: 0; max-width: 40rem; }
+
+    /* The card: input on paper, answer on yellow */
+    #pricing .pr-rate { margin-top: 2rem; border: 1px solid #000; border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); overflow: hidden; background: #fff; }
+    #pricing .pr-in { padding: 2rem; }
+    #pricing .pr-out { padding: 2rem; background: var(--yellow); border-left: 1px solid #000; display: flex; flex-direction: column; gap: .75rem; }
+    #pricing .billing { display: inline-flex; border: 1px solid #000; border-radius: 999px; padding: 3px; gap: 2px; }
+    #pricing .billing button { min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; cursor: pointer; color: #000; }
+    #pricing .billing button[aria-pressed="true"] { background: #000; color: #fff; }
+    #pricing .vol-label { display: block; margin-top: 2rem; font-family: 'Open Sans SemiBold', sans-serif; color: #000; }
+    #pricing .vol-value { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 50px; margin-top: .25rem; font-variant-numeric: tabular-nums; color: #000; }
+    #pricing .vol { -webkit-appearance: none; appearance: none; width: 100%; height: 6px; border-radius: 999px; margin: 1.25rem 0 .5rem; cursor: pointer;
+      background: linear-gradient(to right, var(--green) 0 var(--fill, 20%), #e6dede var(--fill, 20%) 100%); }
+    #pricing .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); border: 2px solid #000; }
+    #pricing .vol::-moz-range-thumb { width: 28px; height: 28px; border-radius: 50%; background: var(--yellow); border: 2px solid #000; }
+    #pricing .vol-ticks { display: flex; justify-content: space-between; font-size: 13px; font-variant-numeric: tabular-nums; }
+    #pricing .vol-ticks span { color: var(--muted) !important; }
+    #pricing .plan-name { font-family: 'Open Sans Bold', sans-serif; }
+    #pricing .amount { font-family: 'Bricolage Grotesque', sans-serif; font-size: 60px; line-height: 65px; font-variant-numeric: tabular-nums; }
+    #pricing .per { font-size: 18px; }
+    #pricing .plan-scope, #pricing .billing-note { margin: .25rem 0 0; font-size: 16px; line-height: 24px; }
+    #pricing .plan-scope b { white-space: nowrap; font-family: 'Open Sans Bold', sans-serif; font-weight: normal; background: linear-gradient(transparent 58%, #fff 58%); padding: 0 .1rem; }
+    #pricing .pr-btn { display: inline-flex; align-items: center; justify-content: center; align-self: flex-start; min-height: 52px; margin-top: auto; padding: 0 1.5rem; border-radius: 10px; border: 1px solid #000;
+      background: #000; color: #fff !important; font-family: 'Open Sans Bold', sans-serif; font-size: 17px; text-decoration: none !important; white-space: nowrap;
+      transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); }
+    #pricing .pr-btn:hover { background: #222; transform: translateY(-1px); }
+    #pricing .pr-btn:active { transform: translateY(0); }
+    #pricing .pr-arr { margin-left: .55rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    #pricing .pr-btn:hover .pr-arr { transform: translateX(3px); }
+    #pricing .pr-more { font-size: 15px; }
+
+    /* Compare plans: a printed table */
+    #pricing .pr-compare { padding-top: 6rem; }
+    #pricing .pr-compare h2 { margin: 0 0 1.5rem; color: var(--ink); font-size: 44px !important; line-height: 50px !important; }
+    #pricing .compare-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; border-top: 1px solid #000; }
+    #pricing .compare-table { width: 100%; min-width: 720px; table-layout: fixed; border-collapse: separate; border-spacing: 0; font-size: 16px; line-height: 24px; }
+    #pricing .compare-table th, #pricing .compare-table td { padding: .9rem .75rem; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; font-weight: normal; }
+    #pricing .compare-table tbody th { font-family: 'Open Sans SemiBold', sans-serif; width: 28%; position: sticky; left: 0; background: #fff; z-index: 1; padding-left: 0; }
+    #pricing .compare-table thead th { font-family: 'Bricolage Grotesque', sans-serif; font-size: 24px; line-height: 30px; padding-top: 1.25rem; border-bottom: 1px solid #000; vertical-align: bottom; }
+    #pricing .compare-table thead th:first-child { background: #fff; position: sticky; left: 0; z-index: 2; }
+    #pricing .compare-table .is-popular { background: #FFF8D6; }
+    #pricing .compare-table thead th small { display: block; width: max-content; margin-top: .3rem; font-family: 'Open Sans SemiBold', sans-serif; font-size: 13px; line-height: 18px;
+      background: linear-gradient(transparent 50%, var(--yellow) 50%); padding: 0 .15rem; }
+    #pricing .compare-table .row-note { display: block; margin-top: .15rem; font-family: 'Open Sans Regular', sans-serif; font-size: 14px; line-height: 20px; color: var(--muted) !important; }
+    #pricing .compare-table .price-row td b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 28px; line-height: 32px; font-weight: normal; font-variant-numeric: tabular-nums; }
+    #pricing .compare-table .price-row td { white-space: nowrap; }
+    #pricing .compare-table .price-row td small { display: block; margin-top: .2rem; font-size: 13px; line-height: 18px; color: var(--muted) !important; }
+    #pricing .compare-table .websites-row td b { font-family: 'Open Sans Bold', sans-serif; font-weight: normal; }
+    #pricing .compare-table .yes::before, #pricing .compare-table .no::before { content: ""; display: inline-block; width: 18px; height: 18px; vertical-align: -3px; }
+    #pricing .compare-table .yes::before { background: var(--green);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5 L7.2 13.5 L15 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M3 9.5 L7.2 13.5 L15 4.5' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    #pricing .compare-table .no::before { background: #b5b0b0;
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9 H13' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat;
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M5 9 H13' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    #pricing .compare-table .group-row th { padding-top: 2rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 28px; border-bottom: 1px solid #000; }
+    #pricing .compare-table .cta-row td, #pricing .compare-table .cta-row th { border-bottom: 0; padding-top: 1.25rem; }
+    #pricing .compare-table .pr-btn { min-height: 44px; padding: 0 1rem; font-size: 15px; }
+    #pricing .compare-table .is-popular .pr-btn { background: var(--yellow); color: #000 !important; }
+    #pricing .compare-table .is-popular .pr-btn:hover { background: #f5d03a; }
+    #pricing .compare-note { margin-top: 1.5rem; font-size: 16px; line-height: 24px; }
+    #pricing .swipe-hint { display: none; font-size: 14px; margin: 0 0 .75rem; }
     #pricing .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 
+    @media screen and (max-width: 1023px) {
+      #pricing .pr-rate { grid-template-columns: minmax(0, 1fr); }
+      #pricing .pr-out { border-left: 0; border-top: 1px solid #000; }
+    }
     @media screen and (max-width: 768px) {
-      #pricing .container { padding: 1.5rem 1rem !important; }
-      #pricing .result .amount { font-size: 2.6rem; }
-      #pricing .compare-table tbody th { width: 40%; min-width: 9rem; }
+      #pricing { padding: 4.5rem 0; }
+      #pricing .pr-wrap { padding: 0 1.25rem; }
+      #pricing .pr-in, #pricing .pr-out { padding: 1.5rem; }
+      #pricing .amount { font-size: 44px; line-height: 50px; }
+      #pricing .vol-value { font-size: 36px; line-height: 42px; }
+      #pricing .billing button { padding: 0 .8rem; font-size: 14px; }
+      #pricing .pr-compare { padding-top: 4.5rem; }
+      #pricing .pr-compare h2 { font-size: 36px !important; line-height: 42px !important; }
+      #pricing .compare-table { min-width: 760px; font-size: 15px; line-height: 22px; }
+      #pricing .compare-table thead th:first-child, #pricing .compare-table tbody th { width: 10rem; }
+      #pricing .compare-table .price-row td b { font-size: 24px; }
       #pricing .swipe-hint { display: block; }
     }
+    @media (prefers-reduced-motion: reduce) {
+      #pricing .pr-btn, #pricing .pr-arr { transition: none; }
+    }
   </style>
-  <section id="pricing" class="section" style="background-color: #FCDD56;">
-    <div class="container price-box">
-      <h3 class="title has-text-centered has-text-black">Simple, transparent pricing.</h3>
-      <p class="copy has-text-centered price-sub">Start with 40 free checks a month, no credit card required.</p>
-      <div class="price-card">
-        <div class="billing" role="group" aria-label="Billing period">
-          <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
-          <button type="button" data-billing="yearly" aria-pressed="true">Yearly: 2 months free</button>
-        </div>
-        <label class="vol-label" for="vol">How many spam checks a month?</label>
-        <div class="vol-value" id="vol-value" aria-hidden="true">25,000</div>
-        <input class="vol" id="vol" data-unit="spam checks" type="range" min="0" max="5" step="1" value="1" aria-valuetext="25,000 spam checks a month">
-        <div class="vol-ticks" aria-hidden="true"><span>40</span><span>25K</span><span>100K</span><span>300K</span><span>1M</span><span>1M+</span></div>
-        <div class="result" aria-live="polite">
-          <span class="plan-name" id="plan-name">Starter</span>
-          <span class="amount" id="plan-price">$19.17</span>
-          <span class="per" id="plan-per">/mo</span>
-        </div>
-        
-        <p class="plan-scope" id="plan-scope" data-short="checks" data-scope="unlimited websites">25,000 checks a month · <b>unlimited websites</b></p>
-        <div class="billing-note" id="billing-note">$230 billed once a year. <b>You save $46.</b></div>
-        <a class="button has-text-black is-medium is-rounded button-has-shadow is-bg-orange" style="border: solid 1px #000;" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start with Starter →</a>
-        <p class="mt-3 is-size-normal"><a class="has-text-black" style="text-decoration: underline;" href="/pricing">Compare all plans</a></p>
-      </div>
-    </div>
+  <section id="pricing" aria-labelledby="pricing-title">
+    <div class="pr-wrap">
+      <h3 class="pr-title" id="pricing-title">Simple, transparent pricing.</h3>
+      <p class="pr-sub">Start with 40 free spam checks a month, no credit card required.</p>
 
-    
+      <div class="pr-rate">
+        <div class="pr-in">
+          <div class="billing" role="group" aria-label="Billing period">
+            <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
+            <button type="button" data-billing="yearly" aria-pressed="true">Yearly: 2 months free</button>
+          </div>
+          <label class="vol-label" for="vol">How many spam checks a month?</label>
+          <div class="vol-value" id="vol-value" aria-hidden="true">25,000</div>
+          <input class="vol" id="vol" data-unit="spam checks" type="range" min="0" max="5" step="1" value="1" aria-valuetext="25,000 spam checks a month, Starter plan">
+          <div class="vol-ticks" aria-hidden="true"><span>40</span><span>25K</span><span>100K</span><span>300K</span><span>1M</span><span>1M+</span></div>
+        </div>
+        <div class="pr-out">
+          <div aria-live="polite">
+            <span class="plan-name" id="plan-name">Starter</span><br>
+            <span class="amount" id="plan-price">$19.17</span><span class="per" id="plan-per"> /mo</span>
+            <p class="plan-scope" id="plan-scope" data-short="checks" data-scope="unlimited websites">25,000 checks a month · <b>unlimited websites</b></p>
+            <p class="billing-note" id="billing-note">$230 billed once a year. <b>You save $46.</b></p>
+          </div>
+          <a class="pr-btn" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start with Starter<svg class="pr-arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="pr-more" href="/pricing">Compare all plans</a>
+        </div>
+      </div>
+
+      
+    </div>
   </section>
   <script>
   (function () {
-    // Pricing: volume slider + billing toggle (same tiers as /spam-detection-api)
+    // Pricing: volume slider + billing toggle
     var tiers = [
       { checks: '40', name: 'Free', monthly: 0, yearly: 0 },
       { checks: '25,000', name: 'Starter', monthly: 23, yearly: 19.17 },
@@ -494,6 +544,7 @@
       { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8 },
       { checks: '1,000,000+', name: 'Enterprise', enterprise: true }
     ];
+    var ARROW = "<svg class=\"pr-arr\" width=\"18\" height=\"12\" viewBox=\"0 0 18 12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
     var vol = document.getElementById('vol');
     if (!vol) return;
     var billing = 'yearly';
@@ -508,7 +559,7 @@
       scope.innerHTML = t.checks + ' ' + scope.dataset.short + ' a month' + (scope.dataset.scope ? ' · <b>' + scope.dataset.scope + '</b>' : '');
       document.querySelectorAll('#compare-plans .price-row td').forEach(function (td) {
         var m = +td.dataset.m, y = +td.dataset.y;
-        td.innerHTML = '<b>' + fmt(billing === 'yearly' ? y : m) + '</b>/mo<small>' + (billing === 'yearly' ? fmt(m * 10) + ' billed yearly' : 'billed monthly') + '</small>';
+        td.innerHTML = '<b>' + fmt(billing === 'yearly' ? y : m) + '</b> /mo<small>' + (billing === 'yearly' ? fmt(m * 10) + ' billed yearly' : 'billed monthly') + '</small>';
       });
       var cta = document.getElementById('plan-cta');
       document.getElementById('plan-per').style.display = t.enterprise ? 'none' : '';
@@ -516,7 +567,7 @@
         // Above the Scale plan: custom pricing, talk to us
         document.getElementById('plan-price').textContent = 'Custom';
         document.getElementById('billing-note').textContent = 'Volume pricing, custom limits and dedicated support.';
-        cta.textContent = 'Reach out →';
+        cta.innerHTML = 'Reach out' + ARROW;
         cta.href = 'mailto:contact@oopspam.com?subject=Enterprise%20plan';
         return;
       }
@@ -526,7 +577,7 @@
       document.getElementById('billing-note').innerHTML = t.monthly === 0 ? 'Free forever. No credit card needed.'
         : billing === 'yearly' ? fmt(t.monthly * 10) + ' billed once a year. <b>You save ' + fmt(t.monthly * 2) + '.</b>'
         : 'Billed monthly. Pay yearly to get 2 months free.';
-      cta.textContent = t.monthly === 0 ? 'Start free →' : 'Start with ' + t.name + ' →';
+      cta.innerHTML = (t.monthly === 0 ? 'Start free' : 'Start with ' + t.name) + ARROW;
     };
     vol.addEventListener('input', render);
     document.querySelectorAll('#pricing .billing button').forEach(function (b) {

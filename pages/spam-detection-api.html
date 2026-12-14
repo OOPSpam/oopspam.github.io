@@ -24,778 +24,779 @@
   {% set softwareApp = true %}
   {% include "partials/headScript.njk" %}
   <style>
-    .api { --cream: #FBF6ED; --yellow: #fcdd56; --green: #166239; --red: #a33a2b; --ink: #111; --line: rgba(0,0,0,.1); --code: #1c1b19; }
-    .api h1.api-title { font-size: 64px !important; line-height: 1.05 !important; margin: 1rem 0 1.25rem; }
-    .api .lead { font-size: 1.2rem; line-height: 1.6; max-width: 34rem; color: #222; }
-    .api .section-title { font-size: 2.4rem; line-height: 1.15; margin-bottom: .5rem; color: var(--ink); }
-    .api .section-sub { color: #4a4a4a; margin-bottom: 2.5rem; max-width: 36rem; }
-    .api .center { margin-left: auto; margin-right: auto; text-align: center; }
+    /* ---- Spam detection API: the page is one annotated request ---- */
+    .rq {
+      --ink: #000; --yellow: #FCDD56; --green: #166239; --blush: #FEE5E5; --blush-top: #FFF4F4;
+      --rule: #e9e4e4; --muted: #4d4d4d; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      font-family: 'Open Sans Regular', 'Open Sans', sans-serif; font-size: 18px; line-height: 26px; color: var(--ink); background: #fff;
+    }
+    .rq ::selection { background: var(--yellow); color: #000; }
+    .rq p, .rq span, .rq small, .rq li { color: var(--ink) !important; }
+    .rq a { color: var(--ink); text-decoration: underline; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+    .rq a:hover { text-decoration-thickness: 2px; }
+    .rq :focus-visible { outline: 3px solid #000; outline-offset: 3px; border-radius: 4px; }
+    .rq .wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+    .rq .block-gap { padding-top: 7rem; }
+    .rq h1, .rq h2 { color: var(--ink); margin: 0; text-wrap: balance; letter-spacing: -0.01em; }
+    .rq h2 { margin-bottom: 1.25rem; max-width: 16ch; }
+    .rq .lede { max-width: 40rem; margin: 0; }
+    .rq .hero-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 3rem; align-items: start; }
+    .rq .hero-head h1 { max-width: 9ch; }
+    .rq .hero-head .cta { margin-top: 1.5rem; }
+    .rq p { text-wrap: pretty; }
+    .rq code, .rq .mono { font-family: var(--mono); font-size: .9em; background: var(--blush); color: #000; padding: .05em .35em; border-radius: 4px; }
+    .rq pre code, .rq .msg.dev code { background: rgba(255,255,255,.16); color: #fff !important; }
 
-    /* Code cards */
-    .api .code-card { background: var(--code); color: #eae6dc; border-radius: 1.1rem; border: 1px solid #000; box-shadow: 3px 6px 0 #000; overflow: hidden; text-align: left; }
-    .api .code-bar { display: flex; align-items: center; gap: .4rem; padding: .7rem 1rem; border-bottom: 1px solid rgba(255,255,255,.08); font-size: .8rem; color: #a7a397; }
-    .api .code-bar i { width: .65rem; height: .65rem; border-radius: 50%; background: #3b3934; display: inline-block; }
-    .api .code-bar span { color: #a7a397 !important; margin-left: .5rem; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
-    .api pre.code { background: transparent; color: inherit; margin: 0; padding: 1.1rem 1.2rem; font-size: .86rem; line-height: 1.6; white-space: pre; overflow-x: auto; }
-    /* main.css forces span { color: #000 !important }, so code colours need !important too */
-    .api pre.code span { color: inherit !important; }
-    .api pre.code .k { color: #f5d76e !important; } .api pre.code .s { color: #a8d38c !important; } .api pre.code .n { color: #f0a36b !important; } .api pre.code .c { color: #8a867b !important; }
+    /* Buttons */
+    .rq .cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 2rem; }
+    .rq .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 1.5rem; border-radius: 10px; border: 1px solid #000;
+      background: var(--yellow); color: #000 !important; font-family: 'Open Sans Bold', sans-serif; font-size: 17px; text-decoration: none !important;
+      transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); }
+    .rq .btn:hover { background: #f5d03a; transform: translateY(-1px); }
+    .rq .btn:active { transform: translateY(0); }
+    .rq .link-arrow { font-family: 'Open Sans SemiBold', sans-serif; }
+    .rq .btn .arr { margin-left: .55rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    .rq .btn:hover .arr { transform: translateX(3px); }
+    .rq .fine { font-size: 15px; line-height: 22px; color: var(--muted) !important; margin-top: .9rem; }
 
-    /* Hero: messages pass into the filter and come out sorted */
-    .api .flow { position: relative; width: 100%; max-width: 560px; height: 480px; margin-left: auto; }
-    .api .filter-art { position: absolute; left: 14%; top: 40px; width: 86%; height: auto; z-index: 1; display: block; }
-    .api .filter-art.mesh { z-index: 5; pointer-events: none; } /* mesh lines drawn over the cards, so they pass behind a see-through filter */
-    .api .in-layer { position: absolute; inset: 0; z-index: 6; pointer-events: none; overflow: hidden; } /* in front of the mesh; clipped at the mesh by JS */ 
-    .api .out-layer { position: absolute; left: 0; right: 0; bottom: 0; z-index: 4; pointer-events: none; overflow: hidden; }
-    .api .msg { position: absolute; left: 0; top: 0; display: flex; align-items: center; width: 250px; height: 62px; padding: 0 1rem 0 3.6rem; background: #fff; border: 2.5px solid #000; border-radius: 12px; box-shadow: 5px 6px 0 #000; font-size: .9rem; color: #111; will-change: transform, opacity; }
-    .api .msg .ico { position: absolute; left: -22px; top: 50%; width: 66px; height: 66px; transform: translateY(-50%); object-fit: contain; }
-    .api .msg .t { color: #111 !important; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .api .msg.out { width: 230px; padding-left: 2.6rem; }
-    .api .msg.is-spam { background: #111; }
-    .api .msg.is-spam .t { color: #fff !important; font-family: 'Open Sans SemiBold'; letter-spacing: .14em; font-size: 1rem; }
-    .api .msg.is-ok .t { font-family: 'Open Sans SemiBold'; }
-    .api .msg .skull { position: absolute; left: -10px; bottom: -4px; height: 50px; width: auto; display: block; }
-    .api .msg .skull img { height: 50px; width: auto; display: block; }
-    .api .msg .gem { position: absolute; left: -11px; bottom: -20px; height: 50px; width: auto; }
-    .api .msg .badge { position: absolute; right: -16px; top: -18px; width: 40px; height: 40px; }
-    .api .tray { position: absolute; bottom: 50px; z-index: 1; width: 200px; padding: .6rem .8rem; border-radius: .9rem; border: 1.5px dashed rgba(0,0,0,.35); text-align: center; font-family: 'Open Sans SemiBold'; font-size: .85rem; color: #111; }
-    .api .tray b { display: block; font-family: 'Bricolage Grotesque'; font-size: 1.6rem; line-height: 1.1; }
-    .api .tray.blocked { left: calc(57% - 208px); } .api .tray.blocked b { color: var(--red); }
-    .api .tray.delivered { left: calc(57% + 8px); } .api .tray.delivered b { color: #111; }
-    .api .tray.bump { animation: api-bump .5s ease; }
+    /* Margin notes: green ink, italic, with a drawn leader */
+    .rq .note { font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 16px; line-height: 22px; color: var(--green) !important;
+      display: flex; gap: .55rem; align-items: flex-start; }
+    .rq .note::before { content: ""; flex: none; width: 26px; height: 14px; margin-top: 5px; background: var(--green);
+      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 9 C 18 11, 10 10, 3 6 M3 6 L 8 2 M3 6 L 9 9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 9 C 18 11, 10 10, 3 6 M3 6 L 8 2 M3 6 L 9 9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .rq .note span { color: var(--green) !important; }
 
-    /* Globe */
-    /* Blocklist band: same green/black backdrop as the home page "AI is creating more fraud" section */
-    .api #blocklist { background: #fff url(/assets/home/ProductBackground_Green.webp) 50% 0 no-repeat; padding-top: 8rem; padding-bottom: 6rem; }
-    .api #blocklist .section-title { color: #fff; }
-    .api #blocklist .section-sub { color: rgba(255,255,255,.8) !important; }
-    .api #blocklist .bubble { box-shadow: 3px 5px 0 var(--yellow); }
-    .api .globe-wrap { position: relative; max-width: 420px; margin: 0 auto; }
-    .api .globe { width: 100%; height: auto; display: block; overflow: visible; }
-    .api .globe .meridian { transform-box: fill-box; transform-origin: center; animation: api-spin 14s linear infinite; }
-    .api .globe .meridian:nth-of-type(2) { animation-delay: -3.5s; } .api .globe .meridian:nth-of-type(3) { animation-delay: -7s; } .api .globe .meridian:nth-of-type(4) { animation-delay: -10.5s; }
-    .api .ping { transform-box: fill-box; transform-origin: center; }
-    .api .ping .ring { transform-box: fill-box; transform-origin: center; animation: api-ring 2.4s ease-out forwards; }
-    .api .ping .core { animation: api-core 2.4s ease forwards; }
-    .api .bubble { width: 9.5rem; height: 9.5rem; border-radius: 50%; border: 1.5px solid #000; background: #fff; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; position: relative; margin: .5rem; box-shadow: 2px 4px 0 #000; }
-    .api .bubble::after { content: ''; position: absolute; top: .9rem; right: .6rem; width: .8rem; height: .8rem; border-radius: 50%; background: var(--yellow); }
-    .api .bubble b { font-family: 'Bricolage Grotesque'; font-size: 2rem; line-height: 1; color: #111; }
-    .api .bubble > span { font-size: .85rem; color: #333 !important; }
-    .api .bubble b span { font-size: inherit; color: #111 !important; }
+    /* Highlighter: drawn in once, from the left */
+    .rq .hl { background-image: linear-gradient(100deg, rgba(252,221,86,0) 0, var(--yellow) .25em calc(100% - .05em), rgba(252,221,86,0) 100%);
+      background-repeat: no-repeat; background-size: 100% 78%; background-position: 0 60%; padding: 0 .25em; margin: 0 -.25em; border-radius: .2em;
+      -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+    .rq .is-drawing .hl { animation: rq-hl .7s cubic-bezier(.16,1,.3,1) both; animation-delay: calc(var(--d, 0) * 140ms + 150ms); }
+    @keyframes rq-hl { from { background-size: 0% 78%; } to { background-size: 100% 78%; } }
 
-    /* Stats */
-    .api .stat-value { font-family: 'Bricolage Grotesque'; font-size: 2.6rem; color: var(--green); line-height: 1.1; }
-    .api .stat-label { font-family: 'Open Sans Bold'; color: var(--ink); }
+    /* The listing */
+    .rq .listing { margin: 2.5rem 0 0; border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #fff; }
+    .rq .listing-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; padding: .85rem 1.25rem; border-bottom: 1px solid #000; }
+    .rq .listing-head .what { font-family: var(--mono); font-size: 15px; }
+    .rq .listing-head .what b { background: #000; color: #fff !important; padding: .1rem .45rem; border-radius: 4px; margin-right: .5rem; font-weight: 600; }
+    .rq .switch { display: inline-flex; border: 1px solid #000; border-radius: 999px; padding: 3px; gap: 2px; }
+    .rq .switch button { min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; color: #000; cursor: pointer; }
+    .rq .switch button[aria-pressed="true"] { background: #000; color: #fff; }
+    .rq .switch button:not([aria-pressed="true"]):hover { background: var(--blush); }
+    .rq .lines { list-style: none; margin: 0; padding: 1rem 0; counter-reset: ln var(--start, 0); }
+    .rq .lines li { counter-increment: ln; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 19rem); column-gap: 1.25rem; align-items: start; padding: 0 1.25rem 0 0; }
+    .rq .lines li::before { content: counter(ln); font-family: var(--mono); font-size: 13px; line-height: 32px; color: #8a8585; text-align: right; user-select: none; }
+    .rq .lines .code { font-family: var(--mono); font-size: 19px; line-height: 32px; white-space: pre-wrap; overflow-wrap: break-word; padding-left: 6ch; text-indent: -6ch; }
+    .rq .lines .note { padding: 4px 0 6px; }
+    .rq .k { color: #000; font-weight: 700; }
+    .rq .s { color: #0f4a2a !important; }
+    .rq .lines li[hidden] { display: none; }
 
-    /* Signal cards */
-    .api .signals { display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 1rem; }
-    .api .signal { background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 1.2rem 1.25rem; transition: transform .25s ease, box-shadow .25s ease, border-color .25s; }
-    .api .signal:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); border-color: rgba(0,0,0,.25); }
-    .api .signal h3 { font-size: 1.15rem !important; line-height: 1.25 !important; margin: 0 0 .5rem; color: var(--ink); }
-    .api .signal p { color: #4a4a4a; font-size: .95rem; margin: 0 0 .7rem; }
-    .api .param { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .78rem; background: var(--cream); border: 1px solid #efe4cb; border-radius: .4rem; padding: .1rem .45rem; color: #5a4a1c; }
+    .rq .tear { position: relative; height: 22px; background: radial-gradient(circle at 11px 11px, #fff 5px, transparent 5.5px) 0 0 / 22px 22px repeat-x, linear-gradient(var(--blush-top), var(--blush-top)); border-top: 1px dashed #000; }
+    .rq .response { background: linear-gradient(var(--blush-top), var(--blush)); }
+    .rq .response-head { display: flex; align-items: center; gap: .75rem; padding: .25rem 1.25rem 0 4.75rem; font-family: var(--mono); font-size: 14px; }
+    .rq .ok { color: var(--green) !important; font-weight: 700; }
 
-    /* Steps */
-    .api .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem; counter-reset: step; }
-    .api .step { background: var(--cream); border-radius: 1.2rem; padding: 1.5rem; position: relative; }
-    .api .step::before { counter-increment: step; content: counter(step); font-family: 'Bricolage Grotesque'; font-size: 1.1rem; width: 2.2rem; height: 2.2rem; border-radius: 50%; display: grid; place-items: center; background: var(--yellow); border: 1px solid var(--ink); margin-bottom: .9rem; }
-    .api .step h3 { font-size: 1.2rem !important; margin: 0 0 .35rem; color: var(--ink); }
-    .api .step p { margin: 0; color: #4a4a4a; }
+    /* The ring around the Score */
+    .rq .ring { text-indent: 0; position: relative; display: inline-flex; justify-content: center; align-items: center; min-width: 1.9em; margin: 0 .2em 0 .1em; }
+    .rq .ring svg { position: absolute; left: -.15em; top: -.28em; width: calc(100% + .3em); height: calc(100% + .56em); overflow: visible; pointer-events: none; }
+    .rq .score-val { font-weight: 700; font-size: 1.45em; line-height: 1; }
+    .rq .ring path { fill: none; stroke: #000; stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 420; stroke-dashoffset: 0; }
+    .rq .is-drawing .ring path { animation: rq-ring .9s cubic-bezier(.16,1,.3,1) both .9s; }
+    @keyframes rq-ring { from { stroke-dashoffset: 420; } to { stroke-dashoffset: 0; } }
 
-    /* Tabs */
-    .api .tabs-row { display: flex; flex-wrap: wrap; gap: .4rem; padding: .6rem .8rem 0; border-bottom: 1px solid rgba(255,255,255,.08); }
-    .api .tab-btn { background: transparent; border: 0; color: #a7a397; font: inherit; font-size: .85rem; padding: .45rem .8rem .55rem; cursor: pointer; border-bottom: 2px solid transparent; transition: color .2s, border-color .2s; }
-    .api .tab-btn[aria-selected="true"] { color: #fff; border-color: var(--yellow); }
-    .api .tab-btn:focus-visible { outline: 2px solid var(--yellow); outline-offset: 2px; border-radius: .3rem; }
-    .api .tab-panel { animation: api-fade .3s ease; }
-    .api .tab-panel[hidden] { display: none; }
-    .api .copy-btn { margin-left: auto; background: rgba(255,255,255,.08); color: #eae6dc; border: 1px solid rgba(255,255,255,.15); border-radius: .4rem; font-size: .75rem; padding: .25rem .6rem; cursor: pointer; transition: background .2s; }
-    .api .copy-btn:hover { background: rgba(255,255,255,.16); }
+    /* Signals: every optional field as annotated lines */
+    .rq .signals { margin-top: 2.5rem; border-top: 1px solid #000; }
+    .rq .signal { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr) minmax(0, 18rem); gap: .5rem 2rem; align-items: baseline; padding: 1.1rem 0; border-bottom: 1px solid var(--rule); }
+    .rq .signal .field { font-family: var(--mono); font-size: 16px; }
+    .rq .signal .name { font-family: 'Open Sans Bold', sans-serif; }
+    .rq .signal .opt { font-family: var(--mono); font-size: 13px; color: var(--muted) !important; }
 
-    /* Endpoints & extras */
-    .api .endpoint { display: flex; flex-direction: column; gap: .5rem; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 1rem; padding: 1.3rem; transition: transform .25s ease, box-shadow .25s ease; }
-    .api .endpoint:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
-    .api .method { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .85rem; color: var(--ink); }
-    .api .method b { background: var(--green); color: #fff; border-radius: .35rem; padding: .1rem .4rem; margin-right: .4rem; font-weight: 700; }
-    .api .endpoint h3 { font-size: 1.15rem !important; margin: 0; color: var(--ink); }
-    .api .endpoint p { color: #4a4a4a; margin: 0; }
-    .api .pills { display: flex; flex-wrap: wrap; gap: .7rem; justify-content: center; }
-    .api .pill { display: inline-flex; align-items: center; gap: .55rem; padding: .7rem 1.1rem; border-radius: 999px; background: #fffdf7; border: 1px solid var(--line); font-family: 'Open Sans SemiBold'; color: var(--ink); }
-    .api .pill img { width: 16px; height: 16px; }
+    /* Blocklist statement */
+    .rq .ledger { margin-top: 1rem; font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 50px; max-width: 26ch; }
+    .rq .ledger .hl { font-family: inherit; }
+    .rq .facts { display: flex; flex-wrap: wrap; gap: .5rem 2.5rem; margin-top: 2rem; padding-top: 1.25rem; border-top: 1px solid #000; }
+    .rq .facts p { margin: 0; }
+    .rq .facts b { font-family: 'Open Sans Bold', sans-serif; }
 
-    /* Pricing: pick a volume */
-    .api .price-card { max-width: 38rem; margin: 0 auto; text-align: center; }
-    .api .billing { display: inline-flex; padding: .25rem; border: 1px solid #000; border-radius: 999px; background: var(--cream); margin-bottom: 1.5rem; }
-    .api .billing button { border: 1px solid transparent; background: transparent; font: inherit; font-size: .9rem; padding: .4rem 1rem; border-radius: 999px; cursor: pointer; color: #111; transition: background .2s; }
-    .api .billing button[aria-pressed="true"] { background: var(--yellow); border-color: #000; font-family: 'Open Sans SemiBold'; }
-    .api .billing button:focus-visible, .api .vol:focus-visible { outline: 3px solid #f2d98a; outline-offset: 3px; }
-    .api .vol-label { display: block; font-family: 'Open Sans SemiBold'; color: #111; margin-bottom: .4rem; }
-    .api .vol-value { font-family: 'Bricolage Grotesque'; font-size: 2.2rem; line-height: 1.1; color: #111; }
-    .api .vol { -webkit-appearance: none; appearance: none; width: 100%; height: .5rem; border-radius: 999px; margin: 1.2rem 0 .4rem; cursor: pointer; background: linear-gradient(to right, var(--green) 0 var(--fill, 0%), #eee6d6 var(--fill, 0%) 100%); }
-    .api .vol::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); border: 2px solid #000; box-shadow: 1px 2px 0 #000; transition: transform .2s; }
-    .api .vol::-moz-range-thumb { width: 1.6rem; height: 1.6rem; border-radius: 50%; background: var(--yellow); border: 2px solid #000; box-shadow: 1px 2px 0 #000; }
-    .api .vol:active::-webkit-slider-thumb { transform: scale(1.1); }
-    .api .vol-ticks { display: flex; justify-content: space-between; font-size: .78rem; color: #555; }
-    .api .vol-ticks span { color: #555 !important; }
-    .api .result { display: flex; align-items: flex-end; justify-content: center; gap: .6rem; margin: 1.6rem 0 .3rem; }
-    .api .result .plan-name { font-family: 'Open Sans SemiBold'; color: #111; padding-bottom: .5rem; }
-    .api .result .amount { font-family: 'Bricolage Grotesque'; font-size: 3.2rem; line-height: 1; color: #111; transition: opacity .2s; }
-    .api .result .per { color: #444; padding-bottom: .45rem; }
-    .api .billing-note b { color: #111; }
-    .api .billing-note { font-size: .88rem; color: #555; min-height: 1.3em; }
-    .api .price-includes { margin: 1.2rem 0 1.4rem; color: #333; font-size: .92rem; }
+    /* How it works */
+    .rq .steps { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; counter-reset: st; }
+    .rq .steps li { counter-increment: st; position: relative; padding-top: 3.25rem; }
+    .rq .steps li::before { content: counter(st); position: absolute; top: 0; left: 0; width: 2.4rem; height: 2.4rem; border: 2px solid #000; border-radius: 50%; display: grid; place-items: center; font-family: 'Bricolage Grotesque', sans-serif; font-size: 18px; }
+    .rq .steps li:not(:last-child)::after { content: ""; position: absolute; top: 1.2rem; left: 3.2rem; right: -1.2rem; border-top: 1px dashed #000; }
+    .rq .ring-sm { min-width: 1.6em; font-family: 'Open Sans Bold', sans-serif; }
+    .rq .steps b { display: block; font-family: 'Open Sans Bold', sans-serif; margin-bottom: .25rem; }
 
-    /* Social proof */
-    .api .ratings { display: flex; justify-content: center; flex-wrap: wrap; gap: 1rem; margin-bottom: 2rem; }
-    .api .rating { display: inline-flex; align-items: center; gap: .7rem; padding: .7rem 1.1rem; background: #fff; border: 1px solid var(--line); border-radius: 999px; color: #111; }
-    .api .rating b { font-family: 'Bricolage Grotesque'; font-size: 1.4rem; }
-    .api .rating .stars { color: #e3a008 !important; letter-spacing: 2px; }
-    .api .rating small { color: #555; }
-    .api .quotes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; text-align: left; }
-    .api .quote-card { display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 1.1rem; padding: 1.4rem; transition: transform .25s ease, box-shadow .25s ease; }
-    .api .quote-card:hover { transform: translateY(-3px); box-shadow: 0 10px 24px rgba(0,0,0,.07); }
-    .api .quote-card blockquote { flex-grow: 1; margin: 0 0 1rem; font-size: 1rem; line-height: 1.55; color: #111; }
-    .api .quote-card blockquote::before { content: "\201C"; display: block; font-family: Georgia, serif; font-size: 2.4rem; line-height: .8; color: var(--green); }
-    .api .quote-card .who { font-size: .88rem; color: #555; }
-    .api .quote-card .who strong { color: #111; }
-    .api .logos { max-width: 34rem; margin: 2.2rem auto 0; display: block; }
+    /* Code tabs */
+    .rq .ship { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 3rem; align-items: start; margin-top: .5rem; }
+    .rq .kv { margin: 1.75rem 0 0; display: grid; gap: .6rem; }
+    .rq .kv div { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+    .rq .kv dt { font-size: 15px; color: var(--muted); min-width: 4.5rem; }
+    .rq .kv dd { margin: 0; font-family: var(--mono); font-size: 15px; background: var(--blush); padding: .1rem .5rem; border-radius: 4px; }
+    .rq .codecard { border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #fff; }
+    .rq .tabbar { display: flex; align-items: center; gap: .5rem; padding-right: .6rem; border-bottom: 1px solid #000; }
+    .rq .tablist { display: flex; flex: 1; min-width: 0; overflow-x: auto; }
+    .rq .tab-btn { min-height: 48px; padding: 0 1rem; border: 0; border-right: 1px solid var(--rule); background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; color: #4d4d4d; cursor: pointer; white-space: nowrap; }
+    .rq .tab-btn[aria-selected="true"] { color: #000; background: var(--blush); box-shadow: inset 0 -3px 0 #000; }
+    .rq .copy-btn { margin-left: auto; min-height: 36px; flex: none; padding: 0 .9rem; border: 1px solid #000; border-radius: 8px; background: #fff; font: 14px 'Open Sans SemiBold', sans-serif; cursor: pointer; }
+    .rq .copy-btn:hover { background: var(--yellow); }
+    .rq pre.code { margin: 0; padding: 1.25rem 1.4rem; background: #fff; color: #000; font-family: var(--mono); font-size: 15px; line-height: 26px; white-space: pre; overflow-x: auto; }
+    .rq pre.code .c { color: #6b6565 !important; }
+    .rq pre.code { counter-reset: cl; padding-left: 0; }
+    .rq pre.code .l { display: block; counter-increment: cl; padding-left: 3.6rem; position: relative; }
+    .rq pre.code .l::before { content: counter(cl); position: absolute; left: 0; width: 2.4rem; text-align: right; color: #8a8585; font-size: 12px; user-select: none; }
+    .rq .code-note { margin: 0; padding: .85rem 1.4rem 1.1rem 1.4rem; border-top: 1px dashed #000; }
 
-    /* Human support */
-    .api .support { background: var(--cream); border-radius: 2rem; padding: 2.5rem; }
-    .api .chat { max-width: 24rem; margin: 0 auto; display: flex; flex-direction: column; gap: .7rem; }
-    .api .bubble-msg { max-width: 85%; padding: .75rem 1rem; border: 1.5px solid #000; border-radius: 1.1rem; background: #fff; color: #111; font-size: .95rem; line-height: 1.45; box-shadow: 2px 3px 0 #000; }
-    .api .bubble-msg.them { align-self: flex-start; border-bottom-left-radius: .3rem; }
-    .api .bubble-msg.you { align-self: flex-end; background: var(--yellow); border-bottom-right-radius: .3rem; }
-    .api .bubble-msg small { display: block; font-size: .75rem; color: #555 !important; margin-bottom: .2rem; }
-    .api .typing { align-self: flex-start; display: inline-flex; gap: .3rem; padding: .7rem .9rem; border: 1.5px solid #000; border-radius: 1.1rem; border-bottom-left-radius: .3rem; background: #fff; }
-    .api .typing i { width: .45rem; height: .45rem; border-radius: 50%; background: #111; opacity: .3; animation: api-dot 1.4s ease-in-out infinite; }
-    .api .typing i:nth-child(2) { animation-delay: .2s; } .api .typing i:nth-child(3) { animation-delay: .4s; }
-    .api .support-points { list-style: none; margin: 1.2rem 0 1.5rem; padding: 0; }
-    .api .support-points li { display: flex; gap: .6rem; align-items: flex-start; margin-bottom: .6rem; color: #222; }
-    .api .support-points span { color: #222 !important; min-width: 0; overflow-wrap: anywhere; }
-    .api .support-points img { width: 18px; height: 18px; margin-top: .2rem; }
-    .api .support-quote { border-left: 3px solid var(--green); padding-left: 1rem; margin: 0 0 .8rem; color: #111; font-size: .98rem; }
-    .api .support-quote cite { display: block; font-style: normal; font-size: .85rem; color: #555; margin-top: .3rem; }
+    /* Endpoints */
+    .rq .routes { margin-top: 2rem; border-top: 1px solid #000; }
+    .rq .route { display: grid; grid-template-columns: 4.5rem minmax(0, 16rem) minmax(0, 1fr) auto; gap: .5rem 1.5rem; align-items: baseline; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); text-decoration: none !important; }
+    .rq .route .m { font-family: var(--mono); font-size: 13px; font-weight: 700; background: #000; color: #fff !important; padding: .1rem .45rem; border-radius: 4px; justify-self: start; }
+    .rq .route .p { font-family: var(--mono); font-size: 16px; }
+    .rq .route .go { font-family: 'Open Sans SemiBold', sans-serif; font-size: 15px; text-decoration: underline; text-underline-offset: .2em; }
+    .rq .route:hover { background: linear-gradient(90deg, var(--blush-top), transparent); }
+
+    /* Reviews */
+    .rq .ratings { display: flex; flex-wrap: wrap; gap: 1rem 2.5rem; margin-top: 1rem; }
+    .rq .ratings a { display: flex; align-items: baseline; gap: .5rem; text-decoration: none; }
+    .rq .ratings b { font-family: 'Bricolage Grotesque', sans-serif; font-size: 40px; line-height: 1; }
+    .rq .ratings span { text-decoration: underline; text-underline-offset: .2em; }
+    .rq .quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; margin-top: 2.5rem; }
+    .rq .quote-box { margin: 0; padding: 1.5rem; border-radius: 14px; background: linear-gradient(var(--blush-top), var(--blush)); display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; }
+    .rq .quote-box blockquote { margin: 0; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 16px; line-height: 26px; text-wrap: pretty; }
+    .rq .quote-box figcaption { font-size: 15px; }
+
+    /* Support transcript */
+    .rq .support { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 3rem; align-items: start; }
+    .rq .support ul { margin: 1.5rem 0 0; padding: 0; list-style: none; display: grid; gap: .75rem; }
+    .rq .support li { padding-left: 1.6rem; position: relative; }
+    .rq .support li::before { content: ""; position: absolute; left: 0; top: .55rem; width: .7rem; height: .7rem; border-radius: 50%; background: var(--green); }
+    .rq .thread { border: 1px solid #000; border-radius: 14px; padding: 1.5rem; display: grid; gap: 1rem; }
+    .rq .msg { max-width: 85%; padding: .85rem 1rem; border-radius: 12px; font-size: 16px; line-height: 24px; }
+    .rq .msg small { display: block; font-size: 13px; margin-bottom: .2rem; font-family: 'Open Sans SemiBold', sans-serif; }
+    .rq .msg.you { background: var(--blush); justify-self: end; }
+    .rq .msg.dev { background: #000; }
+    .rq .msg.dev, .rq .msg.dev small, .rq .msg.dev code { color: #fff !important; }
+    .rq .thread .aside { font-family: 'Open Sans Italic', sans-serif; font-style: italic; font-size: 16px; line-height: 26px; border-top: 1px dashed #000; padding-top: 1rem; }
 
     /* FAQ */
-    .api #faq details { border-bottom: 1px solid #e6e1d6; padding: 1.1rem 0; }
-    .api #faq summary { cursor: pointer; font-weight: 700; font-size: 1.1rem; color: var(--ink); list-style: none; display: flex; justify-content: space-between; gap: 1rem; padding-right: 4px; }
-    .api #faq summary::-webkit-details-marker { display: none; }
-    .api #faq summary::after { content: "+"; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--green); transition: transform .25s ease; }
-    .api #faq details[open] summary::after { transform: rotate(45deg); }
-    .api #faq summary:focus-visible { outline: 3px solid #f2d98a; outline-offset: 4px; }
-    .api #faq details p { margin: .7rem 0 0; color: #333; }
+    .rq .faq { max-width: 52rem; margin-top: 1.5rem; border-top: 1px solid #000; }
+    .rq .faq details { border-bottom: 1px solid var(--rule); }
+    .rq .faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; gap: 1.5rem; padding: 1.25rem 0; font-family: 'Open Sans Bold', sans-serif; }
+    .rq .faq summary::-webkit-details-marker { display: none; }
+    .rq .faq summary::after { content: ""; flex: none; width: 16px; height: 16px; margin-top: 5px; background: #000; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5 V 13.5 M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5 V 13.5 M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .rq .faq details[open] summary::after { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .rq .faq details p { margin: 0 0 1.25rem; max-width: 70ch; }
 
-    /* Scroll reveal */
-    .api .reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; transition-delay: calc(var(--i, 0) * 70ms); }
-    .api .reveal.is-visible { opacity: 1; transform: none; }
+    /* Close: the one dark panel, black into green */
+    .rq .close { margin-top: 7rem; background: linear-gradient(160deg, #000 0%, #000 52%, var(--green) 100%); color: #fff; }
+    .rq .close .wrap { padding-top: 5.5rem; padding-bottom: 5.5rem; }
+    .rq .close h2 { color: #fff; max-width: 14ch; }
+    .rq .close p, .rq .close span { color: #fff !important; }
+    .rq .close .fine { color: #d8d8d8 !important; }
+    .rq .close a:not(.btn) { color: #fff; }
+    .rq .close :focus-visible { outline-color: var(--yellow); }
+    .rq .logos { display: block; max-width: 520px; width: 100%; height: auto; margin-top: 3rem; }
 
-    @keyframes api-in { to { opacity: 1; transform: none; } }
-    @keyframes api-fade { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
-    @keyframes api-dot { 0%, 100% { opacity: .25; transform: translateY(0); } 50% { opacity: .9; transform: translateY(-2px); } }
-    @keyframes api-twinkle { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(.82); opacity: .75; } }
-    @keyframes api-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-4px); } }
-    @keyframes api-bump { 0% { transform: scale(1); } 40% { transform: scale(1.06); } 100% { transform: scale(1); } }
-    @keyframes api-spin { 0% { transform: scaleX(1); } 50% { transform: scaleX(-1); } 100% { transform: scaleX(1); } }
-    @keyframes api-ring { from { transform: scale(.4); opacity: .7; } to { transform: scale(3.2); opacity: 0; } }
-    @keyframes api-core { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
-    #pricing .container { padding: 2.5rem 2rem !important; border-radius: 2rem; }
 
-    @media screen and (max-width: 1023px) {
-      .api h1.api-title { font-size: 46px !important; }
-      .api .flow { margin: 2.5rem auto 0; }
-      .api .quotes { grid-template-columns: 1fr; }
-      .api .support { padding: 1.5rem; }
-      .api .steps { grid-template-columns: 1fr; }
+    .rq .opts { margin: 2rem 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; border-top: 1px solid #000; }
+    .rq .opts div { display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1.25rem; padding: .9rem 0; border-bottom: 1px solid var(--rule); }
+    .rq .opts dt { font-family: var(--mono); font-size: 16px; min-width: 11rem; }
+    .rq .opts dd { margin: 0; }
+    .rq .pillars { margin: 0; display: grid; gap: 1.75rem; }
+    .rq .pillars dt { font-family: 'Open Sans Bold', sans-serif; margin-bottom: .25rem; }
+    .rq .pillars dd { margin: 0; }
+    .rq .pillars-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem; margin-top: 3rem; }
+    .rq .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; margin-top: 1.5rem; padding: 1.5rem 0; border-top: 1px solid #000; border-bottom: 1px solid #000; }
+    .rq .stats p { margin: 0; }
+    .rq .stats b { display: block; font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 50px; font-weight: 700; }
+    .rq .status { display: inline-flex; align-items: center; gap: .5rem; margin-top: .4rem; }
+    .rq .status img { height: 20px; width: auto; }
+    .rq .proof-band { padding-top: 5rem; }
+    .rq .proof-band .proof { margin-top: 0; align-items: center; }
+    .rq .used-by { margin: 0 0 2rem; }
+    .rq .used-by .logos { margin: 0; max-width: 440px; }
+    .rq .used-by figcaption { margin-top: .6rem; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 15px; line-height: 22px; color: var(--muted); }
+    .rq .support-line { margin-top: 3rem; }
+    .rq .proof { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); gap: 3rem; align-items: center; margin-top: 3.5rem; }
+    .rq .proof .ratings { margin-top: 0; flex-direction: column; gap: 1.25rem; }
+    .rq .plugin-note { margin-top: 2rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 2.5rem; padding: 1.25rem 1.5rem; border: 1px solid #000; border-radius: 14px; background: linear-gradient(var(--blush-top), var(--blush)); }
+    .rq .plugin-note p { margin: 0; max-width: 44rem; }
+    .rq .plugin-note b { font-family: 'Open Sans Bold', sans-serif; font-weight: normal; }
+    .rq .plugin-links { display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; }
+    .rq .plugin-links a { display: inline-flex; align-items: center; white-space: nowrap; }
+    .rq .plugin-links .arr { margin-left: .45rem; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    .rq .plugin-links a:hover .arr { transform: translateX(3px); }
+    .rq .shot { margin: 2rem 0 0; border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #f9fafb; }
+    .rq .shot img { display: block; width: 100%; height: auto; }
+    /* Where spam gets in: use-case list + live flow */
+    .rq .uses-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 3rem; align-items: start; margin-top: 2rem; }
+    .rq ul.uses { list-style: none; margin: 0; padding: 0; display: block; border-top: 1px solid #000; }
+    .rq ul.uses li { border-bottom: 1px solid var(--rule); }
+    .rq .use { position: relative; display: block; width: 100%; padding: 1rem .5rem 1rem 0; border: 0; background: transparent; text-align: left; font: inherit; color: #000; cursor: pointer; }
+    .rq .use > span { display: block; }
+    .rq .use .use-name { display: inline; font-family: 'Open Sans Bold', sans-serif; padding: 0 .2em; margin-left: -.2em;
+      background: linear-gradient(100deg, rgba(252,221,86,0) 0, var(--yellow) .25em calc(100% - .05em), rgba(252,221,86,0) 100%) no-repeat 0 60% / 0% 78%;
+      transition: background-size .45s cubic-bezier(.16,1,.3,1); }
+    .rq .use[aria-pressed="true"] .use-name { background-size: 100% 78%; }
+    .rq .use:hover .use-name { text-decoration: underline; text-underline-offset: .2em; }
+    .rq .use .use-desc { margin-top: .15rem; }
+    .rq .use .send { margin-top: .45rem; font-size: 14px; line-height: 22px; color: var(--muted) !important; }
+    .rq .use .send code { font-size: 13px; }
+    .rq .use:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+    .rq .use .use-timer { position: absolute; left: 0; bottom: -1px; height: 2px; width: 0; background: #000; }
+    .rq .use.timing .use-timer { animation: fl-timer var(--dwell, 4.2s) linear forwards; }
+    .rq .uses-grid.is-paused .use-timer { animation-play-state: paused; }
+    @keyframes fl-timer { from { width: 0; } to { width: 100%; } }
+
+    .rq .flow { position: sticky; top: 6rem; border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #fff; }
+    .rq .flow-head { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: .85rem 1.25rem; border-bottom: 1px solid #000; }
+    .rq .flow-head .what { font-family: var(--mono); font-size: 15px; }
+    .rq .flow-head .what b { background: #000; color: #fff !important; padding: .1rem .45rem; border-radius: 4px; margin-right: .5rem; font-weight: 600; }
+    .rq .flow-tag { font-size: 13px; line-height: 18px; padding: .1rem .55rem; border: 1px solid var(--rule); border-radius: 999px; color: var(--muted) !important; }
+    .rq .flow-body { display: flex; flex-direction: column; align-items: center; padding: 1.5rem 1.5rem 1.75rem; background: linear-gradient(#fff 60%, var(--blush-top)); }
+    .rq .flow-in { width: 100%; padding: 1rem 1.15rem; border: 1px solid #000; border-radius: 10px; background: #fff; }
+    .rq .flow-in p { margin: 0; }
+    .rq .flow-src { font-family: 'Open Sans Bold', sans-serif; font-size: 14px; line-height: 20px; }
+    .rq .flow-msg { margin-top: .35rem !important; font-size: 16px; line-height: 24px; min-height: 48px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .rq .flow-meta { display: flex; flex-wrap: wrap; gap: .15rem 1.25rem; margin-top: .6rem !important; font-family: var(--mono); font-size: 13px; line-height: 20px; }
+    .rq .flow-meta span { color: var(--muted) !important; }
+    .rq .wire { position: relative; width: 0; height: 2.25rem; border-left: 1px dashed #000; }
+    .rq .pkt { position: absolute; left: -5px; top: -5px; width: 9px; height: 9px; border-radius: 50%; background: var(--green); opacity: 0; }
+    .rq .flow.is-spam .wire-2 .pkt { background: #000; }
+    .rq .flow-api { display: inline-flex; align-items: center; gap: 1.25rem; padding: .45rem .6rem .45rem 1.1rem; border: 1px solid #000; border-radius: 999px; background: #fff; }
+    .rq .api-name { font-family: 'Open Sans Bold', sans-serif; font-size: 15px; }
+    .rq .flow-score { display: inline-flex; align-items: center; gap: .1rem; padding: .2rem .75rem; border-radius: 999px; background: var(--blush); font-size: 15px; }
+    .rq .flow-score .ring { font-size: 18px; margin: 0 .3em 0 .5em; }
+    .rq .flow-score .of { font-size: 13px; color: var(--muted) !important; }
+    .rq .flow-why { margin: .55rem 0 0; min-height: 22px; text-align: center; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 15px; line-height: 22px; }
+    .rq .flow-why span { color: var(--green) !important; }
+    .rq .flow-out { margin: 0; }
+    .rq .verdict { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.1rem; border-radius: 10px; border: 1px solid #000; font-family: 'Open Sans Bold', sans-serif; font-size: 16px; }
+    .rq .verdict span { color: inherit !important; }
+    .rq .verdict::before { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; }
+    .rq .flow.is-spam .verdict { background: #000; color: #fff !important; }
+    .rq .flow.is-real .verdict { background: var(--green); color: #fff !important; border-color: var(--green); }
+    .rq .flow.is-spam .verdict::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 3.5 L12.5 12.5 M12.5 3.5 L3.5 12.5' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    .rq .flow.is-real .verdict::before { -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 L6.3 12 L13.5 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8.5 L6.3 12 L13.5 4' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
+    /* One pass: message arrives, travels to the API, gets a score, then the verdict lands */
+    .rq .flow.run .flow-in { animation: fl-in .45s cubic-bezier(.16,1,.3,1) both; }
+    .rq .flow.run .wire-1 .pkt { animation: fl-pkt .5s .4s cubic-bezier(.5,0,.75,0) both; }
+    .rq .flow.run .flow-api { animation: fl-pulse .5s .85s cubic-bezier(.16,1,.3,1) both; }
+    .rq .flow.run .score-val { animation: fl-fade .25s .95s both; }
+    .rq .flow.run .ring path { animation: rq-ring .7s cubic-bezier(.16,1,.3,1) 1s both; }
+    .rq .flow.run .flow-why span { animation: fl-fade .35s 1.25s both; }
+    .rq .flow.run .wire-2 .pkt { animation: fl-pkt .45s 1.45s cubic-bezier(.5,0,.75,0) both; }
+    .rq .flow.run .verdict { animation: fl-stamp .4s 1.85s cubic-bezier(.16,1,.3,1) both; }
+    @keyframes fl-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+    @keyframes fl-pkt { 0% { top: -5px; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: calc(100% - 4px); opacity: 0; } }
+    @keyframes fl-pulse { 0% { box-shadow: 0 0 0 0 rgba(22,98,57,.35); } 100% { box-shadow: 0 0 0 10px rgba(22,98,57,0); } }
+    @keyframes fl-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fl-stamp { from { opacity: 0; transform: scale(1.08); } to { opacity: 1; transform: none; } }
+
+    /* Trust: a slowly turning globe behind the section */
+    .rq .trust { position: relative; overflow: hidden; }
+    .rq .trust > .wrap { position: relative; z-index: 1; }
+    .rq .trust-top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem 3rem; align-items: center; }
+    .rq .trust-top .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2rem; }
+    .rq .globe-slot { position: relative; min-height: 500px; pointer-events: none; }
+    .rq .globe-slot canvas { position: absolute; top: 50%; left: 50%; width: 780px; height: 780px; transform: translate(-46%, -50%); }
+    @media (max-width: 1023px) {
+      .rq .uses-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+      .rq .trust-top { grid-template-columns: minmax(0, 1fr); }
+      .rq .flow { position: relative; top: 0; order: -1; }
+      .rq .lines li { grid-template-columns: 2.5rem minmax(0, 1fr); }
+      .rq .hero-head { grid-template-columns: minmax(0, 1fr); }
+      .rq .hero-head h1 { max-width: none; }
+      .rq .lines .note { grid-column: 2; padding-top: 0; padding-bottom: .5rem; }
+      .rq .response-head { padding-left: 3.75rem; }
+      .rq .signal { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
+      .rq .ship, .rq .support { grid-template-columns: minmax(0, 1fr); }
+      .rq .quotes, .rq .proof, .rq .pillars-3 { grid-template-columns: minmax(0, 1fr); }
+      .rq .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .rq .route { grid-template-columns: 4.5rem minmax(0, 1fr); }
+      .rq .route .d, .rq .route .go { grid-column: 2; }
     }
-    @media screen and (max-width: 600px) {
-      .api .tray { width: calc(50% - 10px); }
-      .api h1.api-title { font-size: 38px !important; }
-      .api .section-title { font-size: 1.9rem; }
-      .api .flow { height: 430px; }
-      .api .msg { width: 200px; height: 54px; font-size: .8rem; padding-left: 3.1rem; }
-      .api .msg.out { width: 180px; }
-      .api .msg .ico { width: 56px; height: 56px; left: -16px; }
-      .api .filter-art, .api .filter-art.mesh { left: 6%; width: 94%; }
-      #pricing .container { padding: 1.5rem 1rem !important; }
-      .api .result .amount { font-size: 2.6rem; }
-      .api pre.code { font-size: .78rem; }
+    @media (max-width: 768px) {
+      .rq .wrap { padding: 0 1.25rem; }
+      .rq .block-gap { padding-top: 4.5rem; }
+      .rq .lines .code { font-size: 14px; line-height: 24px; }
+      .rq pre.code { font-size: 13px; }
+      .rq .tab-btn { padding: 0 .6rem; font-size: 14px; }
+      .rq .copy-btn { padding: 0 .65rem; }
+      .rq .hero-head .lede { font-size: 16px; line-height: 24px; }
+      .rq .hero-head .cta { margin-top: 1rem; gap: .75rem 1.25rem; }
+      .rq .hero-head .btn { min-height: 48px; padding: 0 1.1rem; font-size: 16px; }
+      .rq .hero-head .fine { margin-top: .6rem; font-size: 14px; }
+      .rq section.wrap:first-child { padding-top: 1.25rem !important; }
+      .rq .listing { margin-top: 1.25rem; }
+      .rq .hero-head { gap: .75rem; }
+      .rq .lines .note { font-size: 14px; line-height: 19px; padding: 0 0 .35rem; }
+      .rq .lines .note::before { width: 18px; margin-top: 3px; }
+      .rq .lines { padding: .6rem 0; }
+      .rq .lines li::before { line-height: 24px; font-size: 12px; }
+      .rq .lines li { grid-template-columns: 2rem minmax(0, 1fr); column-gap: .75rem; padding-right: .85rem; }
+      .rq .response-head { padding-left: 2.85rem; }
+      .rq .listing-head { padding: .75rem .85rem; }
+      .rq .ledger { font-size: 28px; line-height: 36px; }
+      .rq .steps { grid-template-columns: minmax(0, 1fr); }
+      .rq .opts { grid-template-columns: minmax(0, 1fr); }
+        .rq .plugin-note { padding: 1.1rem 1.25rem; }
+      .rq .flow-body { padding: 1.1rem 1rem 1.25rem; }
+      .rq .flow-head { padding: .75rem .85rem; }
+      .rq .flow-api { gap: .75rem; padding-left: .85rem; }
+      .rq .globe-slot { min-height: 330px; }
+      .rq .globe-slot canvas { width: 500px; height: 500px; transform: translate(-50%, -50%); }
+      .rq .stats b { font-size: 32px; line-height: 38px; }
+      .rq .steps li:not(:last-child)::after { display: none; }
+      .rq .close { margin-top: 4.5rem; }
+      .rq .proof-band { padding-top: 3.5rem; }
+      .rq .proof-band .proof { gap: 2rem; }
     }
+    @media (max-width: 380px) { .rq .tab-btn { padding: 0 .45rem; } .rq .copy-btn { padding: 0 .5rem; } }
     @media (prefers-reduced-motion: reduce) {
-      .api *, .api *::before, .api *::after { animation: none !important; transition: none !important; }
-      .api .reveal { opacity: 1 !important; transform: none !important; }
+      .rq .is-drawing .hl, .rq .is-drawing .ring path { animation: none; }
+      .rq .btn, .rq .plugin-links .arr { transition: none; }
+      .rq .flow.run *, .rq .use .use-timer, .rq .use .use-name { animation: none !important; transition: none !important; }
     }
   </style>
-  <noscript><style>.api .reveal { opacity: 1; transform: none; }</style></noscript>
 </head>
 <body>
-<div class="app-container api">
-  {% include "partials/navigation.njk" %}
-  <main class="app-content">
+{% include "partials/navigation.njk" %}
+<div class="rq">
 
-    <!-- Hero -->
-    <section id="main" class="section" style="background-color: #fbf6ed;">
-      <div class="container is-fluid px-0 hero-container">
-        <div class="columns is-vcentered">
-          <div class="column is-6">
-            <h1 class="api-title has-text-black">Spam detection API</h1>
-            <p class="lead">Privacy-first spam detection. One call checks the message, IP and email behind every form submission, sign-up, review or comment, and returns a spam score. No CAPTCHA. No logs by default.</p>
-            <div class="buttons mt-5">
-              <a class="button-has-shadow button has-text-black is-rounded is-bg-orange is-medium" style="border: solid 1px;" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key →</a>
-              <a class="button-has-shadow button has-text-black is-rounded has-background-white is-medium" style="border: solid 1px; background-image: unset;" href="/docs/">Read the docs</a>
-            </div>
-            <p class="mt-3 has-text-grey-dark">40 free checks a month. No credit card.</p>
-          </div>
-          <div class="column is-6">
-            <div class="flow" id="flow" role="img" aria-label="Comments, reviews, sign-ups and form messages pass into the oopspam filter. Spam is blocked and genuine messages are delivered.">
-              <div class="in-layer" id="in-layer" aria-hidden="true"></div>
-              <img class="filter-art" id="filter-art" src="/assets/api/filter-scene.webp" width="862" height="398" alt="">
-              <img class="filter-art mesh" src="/assets/api/mesh-lines.webp" width="862" height="398" alt="" aria-hidden="true">
-              <div class="out-layer" id="out-layer" aria-hidden="true"></div>
-              <div class="tray blocked" aria-hidden="true"><b id="n-blocked">0</b>Blocked</div>
-              <div class="tray delivered" aria-hidden="true"><b id="n-delivered">0</b>Delivered</div>
-            </div>
-          </div>
+  <!-- First viewport: the request itself -->
+  <section class="wrap" style="padding-top: 3rem;" aria-labelledby="rq-title">
+    <div class="hero-head">
+    <h1 id="rq-title">Spam detection API</h1>
+    <div>
+    <p class="lede">Privacy-first spam detection. One call checks the message, IP and email behind every form submission, sign-up, review or comment, and returns a spam score. No CAPTCHA. No logs by default.</p>
+    <div class="cta">
+      <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a class="link-arrow" href="/docs/">Read the docs</a>
+    </div>
+    <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+    </div>
+
+    <figure class="listing" id="demo" aria-label="Example request and response">
+      <div class="listing-head">
+        <span class="what"><b>POST</b>/v1/spamdetection · example</span>
+        <div class="switch" role="group" aria-label="Example submission">
+          <button type="button" data-set="spam" aria-pressed="true">Spam message</button>
+          <button type="button" data-set="real" aria-pressed="false">Real message</button>
         </div>
       </div>
-    </section>
 
-    <!-- Stats -->
-    <section class="section has-background-white">
-      <div class="container">
-        <div class="columns is-mobile is-multiline is-centered has-text-centered">
-          <div class="column is-4-tablet reveal" style="--i:0"><p class="stat-value"><span data-count="1">0</span>B+</p><p class="stat-label">Spam caught</p></div>
-          <div class="column is-4-tablet reveal" style="--i:1"><p class="stat-value"><span data-count="3.5" data-decimals="1">0</span>M+</p><p class="stat-label">Protected websites</p></div>
-          <div class="column is-4-tablet reveal" style="--i:2"><p class="stat-value">24/7</p><p class="stat-label">Human support</p></div>
-        </div>
+      <ol class="lines" aria-label="Request">
+        <li><span class="code">curl --request POST \</span></li>
+        <li><span class="code">  --url <span class="hl" style="--d:0">https://<wbr>api.oopspam.com/<wbr>v1/<wbr>spamdetection</span> \</span><span class="note"><span>One endpoint, from your backend.</span></span></li>
+        <li><span class="code">  --header 'X-Api-Key: <span class="hl" style="--d:1">YOUR_API_KEY</span>' \</span><span class="note"><span>One header. The key is free.</span></span></li>
+        <li><span class="code">  --data '{</span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Dear Agent, we are unable to follow up payments..."</span>,</span><span class="note"><span>Machine learning trained on real spam reads the message.</span></span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Hi, could you send a quote for 40 units?"</span>,</span><span class="note"><span>Machine learning trained on real spam reads the message.</span></span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"185.234.219.246"</span>,</span><span class="note"><span>Checked against multiple IP denylists.</span></span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"203.0.113.24"</span>,</span><span class="note"><span>Checked against multiple IP denylists.</span></span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"testing@example.com"</span></span><span class="note"><span>Checked against multiple email denylists.</span></span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"maria@example.com"</span></span><span class="note"><span>Checked against multiple email denylists.</span></span></li>
+        <li><span class="code">  }'</span></li>
+      </ol>
+
+      <div class="tear" aria-hidden="true"></div>
+      <div class="response">
+        <p class="response-head"><span class="ok">200 OK</span><span>· response</span></p>
+        <ol class="lines" aria-label="Response" style="--start: 8; padding-bottom: 1.5rem;">
+          <li><span class="code">{</span></li>
+          <li><span class="code">  <span class="k">"Score"</span>: <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span>,</span><span class="note"><span class="score-note">0–6. We recommend treating 3 and above as spam. This one is spam.</span></span></li>
+          <li><span class="code">  <span class="k">"Details"</span>: {</span><span class="note"><span>The reason for each check comes back with the score.</span></span></li>
+          <li><span class="code">    "isIPBlocked": <span data-v="ip">false</span>,</span></li>
+          <li><span class="code">    "isEmailBlocked": <span data-v="email">true</span>,</span></li>
+          <li><span class="code">    "isContentSpam": <span data-v="content">"spam"</span>,</span></li>
+          <li><span class="code">    "spamWords": <span data-v="words">["dear"]</span></span></li>
+          <li><span class="code">  }</span></li>
+          <li><span class="code">}</span></li>
+        </ol>
       </div>
-    </section>
+    </figure>
+  </section>
 
-    <!-- Global blocklist -->
-    <section id="blocklist" class="section">
-      <div class="container">
-        <div class="columns is-vcentered is-variable is-8-desktop">
-          <div class="column is-6">
-            <div class="globe-wrap reveal">
-              <svg class="globe" id="globe" viewBox="0 0 400 400" role="img" aria-label="Globe with spam sources being flagged around the world">
-                <defs><clipPath id="globe-clip"><circle cx="200" cy="200" r="160"/></clipPath></defs>
-                <circle cx="200" cy="200" r="160" fill="#fff" stroke="#000" stroke-width="3"/>
-                <g clip-path="url(#globe-clip)" fill="none" stroke="#000" stroke-width="1.2" opacity=".28">
-                  <ellipse cx="200" cy="200" rx="160" ry="48"/><ellipse cx="200" cy="200" rx="160" ry="104"/>
-                  <line x1="40" y1="200" x2="360" y2="200"/>
-                  <ellipse class="meridian" cx="200" cy="200" rx="40" ry="160"/><ellipse class="meridian" cx="200" cy="200" rx="90" ry="160"/><ellipse class="meridian" cx="200" cy="200" rx="130" ry="160"/><ellipse class="meridian" cx="200" cy="200" rx="155" ry="160"/>
-                  <line x1="200" y1="40" x2="200" y2="360"/>
-                </g>
-                <g id="pings" clip-path="url(#globe-clip)"></g>
-                <ellipse cx="200" cy="378" rx="120" ry="10" fill="#000" opacity=".08"/>
-              </svg>
-            </div>
+  <!-- Social proof, straight after the hero -->
+  <section class="wrap proof-band" aria-label="What customers say">
+    <div class="proof">
+      <div class="proof-left">
+      <figure class="used-by"><img class="logos" src="/assets/api/used-by-logos.webp" width="934" height="83" alt="Webflow, Harvard Medical School and Better Business Bureau"><figcaption>Used by institutions you trust.</figcaption></figure>
+      <div class="ratings">
+        <a href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener"><b>4.9</b><span>49 reviews on WordPress.org</span></a>
+        <a href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener"><b>4.7</b><span>23 reviews on Trustpilot</span></a>
+      </div>
+      </div>
+      <figure class="quote-box">
+        <blockquote>The platform does a great job of filtering out spam in a multitude of ways from location, language, email, and more! They also have a top notch client success team to help troubleshoot any integration issues that may arise.</blockquote>
+        <figcaption><b>Jade Earnhardt</b> · <a href="https://www.trustpilot.com/reviews/670d672c69f9b809f7ccbfa0" target="_blank" rel="nofollow noopener">Trustpilot</a></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Use cases: where spam gets in, played through one live example at a time -->
+  <section class="wrap block-gap" aria-labelledby="rq-uses">
+    <h2 id="rq-uses">Where spam gets in</h2>
+    <p class="lede">One endpoint covers every place a stranger can send you text. Call it before you save, send or publish.</p>
+    <div class="uses-grid" id="uses-grid">
+      <ul class="uses" role="list">
+        <li><button type="button" class="use" aria-pressed="true" aria-controls="flow"><span class="use-name">Contact and lead forms</span><span class="use-desc">Check each submission before it reaches your inbox or CRM.</span><span class="send">Send <code>content</code> <code>senderIP</code> <code>email</code></span><span class="use-timer" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="use" aria-pressed="false" aria-controls="flow"><span class="use-name">Sign-ups</span><span class="use-desc">Stop fake and throwaway accounts at registration.</span><span class="send">Send <code>email</code> <code>senderIP</code>, add <code>blockTempEmail</code></span><span class="use-timer" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="use" aria-pressed="false" aria-controls="flow"><span class="use-name">Live chat</span><span class="use-desc">Screen messages before they reach your team.</span><span class="send">Send <code>content</code> <code>senderIP</code></span><span class="use-timer" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="use" aria-pressed="false" aria-controls="flow"><span class="use-name">Reviews and comments</span><span class="use-desc">Hold spam back before it goes public.</span><span class="send">Send <code>content</code> <code>senderIP</code> <code>email</code></span><span class="use-timer" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="use" aria-pressed="false" aria-controls="flow"><span class="use-name">Checkout and card testing</span><span class="use-desc">Screen orders before you charge the card, to cut fake orders and card testing bots.</span><span class="send">Send <code>senderIP</code> <code>email</code>, add <code>blockVPN</code> <code>blockDC</code></span><span class="use-timer" aria-hidden="true"></span></button></li>
+        <li><button type="button" class="use" aria-pressed="false" aria-controls="flow"><span class="use-name">Email and anything else with text</span><span class="use-desc">Filter incoming mail, support tickets and any other message.</span><span class="send">Send <code>content</code>, plus <code>email</code> if you have it</span><span class="use-timer" aria-hidden="true"></span></button></li>
+      </ul>
+      <div class="flow is-spam" id="flow">
+        <div class="flow-head"><span class="what"><b>POST</b>/v1/spamdetection</span><span class="flow-tag">Example</span></div>
+        <div class="flow-body">
+          <div class="flow-in">
+            <p class="flow-src" data-k="src">Contact form</p>
+            <p class="flow-msg" data-k="msg">Dear Agent, we are unable to follow up payments for your website. Click here to claim your free SEO audit.</p>
+            <p class="flow-meta"><span data-k="email">growth@seo-boost.example</span><span data-k="ip">185.234.219.246</span></p>
           </div>
-          <div class="column is-6">
-            <h2 class="section-title reveal">A global blocklist behind every check</h2>
-            <p class="section-sub reveal">An up-to-date database of malicious emails and IPs from around the world, looked up on every request.</p>
-            <div class="reveal">
-              <div class="bubble"><b><span data-count="200">0</span>M+</b><span>blocked emails</span></div>
-              <div class="bubble"><b><span data-count="150">0</span>M+</b><span>blocked IPs</span></div>
-            </div>
+          <div class="wire wire-1" aria-hidden="true"><i class="pkt"></i></div>
+          <div class="flow-api">
+            <span class="api-name">oopspam API</span>
+            <span class="flow-score">Score <span class="ring"><span class="score-val" data-k="score">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span><span class="of">of 6</span></span>
           </div>
+          <p class="flow-why"><span data-k="why">Spam content · sender IP on our blocklist</span></p>
+          <div class="wire wire-2" aria-hidden="true"><i class="pkt"></i></div>
+          <p class="flow-out"><span class="verdict"><span data-k="verdict">Blocked before your inbox</span></span></p>
         </div>
       </div>
-    </section>
+    </div>
+    <div class="plugin-note">
+      <p><b>On WordPress or WooCommerce?</b> Skip the code: install our plugin and paste your API key. It covers your forms, comments and checkout.</p>
+      <p class="plugin-links"><a class="link-arrow" href="/wordpress">WordPress plugin<svg class="arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="link-arrow" href="/woocommerce">WooCommerce<svg class="arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </section>
 
-    <!-- What it checks -->
-    <section id="checks" class="section">
-      <div class="container">
-        <h2 class="section-title reveal">Every signal in one request</h2>
-        <p class="section-sub reveal">Send what you have. Turn on the filters you need.</p>
-        <div class="signals">
-          <div class="signal reveal" style="--i:0"><h3>Message content</h3><p>Machine learning trained on real spam.</p><span class="param">content</span></div>
-          <div class="signal reveal" style="--i:1"><h3>IP reputation</h3><p>Checked against multiple IP denylists.</p><span class="param">senderIP</span></div>
-          <div class="signal reveal" style="--i:2"><h3>Email reputation</h3><p>Checked against multiple email denylists.</p><span class="param">email</span></div>
-          <div class="signal reveal" style="--i:3"><h3>Disposable emails</h3><p>Block temporary inboxes.</p><span class="param">blockTempEmail</span></div>
-          <div class="signal reveal" style="--i:4"><h3>VPN, proxy &amp; Tor</h3><p>Stop senders hiding their location.</p><span class="param">blockVPN</span></div>
-          <div class="signal reveal" style="--i:5"><h3>Data center IPs</h3><p>Filter bots running on cloud servers.</p><span class="param">blockDC</span></div>
-          <div class="signal reveal" style="--i:6"><h3>Countries</h3><p>Allow or block by country.</p><span class="param">allowedCountries</span> <span class="param">blockedCountries</span></div>
-          <div class="signal reveal" style="--i:7"><h3>Languages</h3><p>Accept only the languages you support.</p><span class="param">allowedLanguages</span></div>
-          <div class="signal reveal" style="--i:8"><h3>Context-aware detection</h3><p>Judge each message against what your business expects.</p><span class="param">context</span></div>
-        </div>
-      </div>
-    </section>
+  <!-- Signals: every option, equal weight -->
+  <section class="wrap block-gap" aria-labelledby="rq-signals">
+    <h2 id="rq-signals">One request, every signal</h2>
+    <p class="lede">Send the message, IP and email you have. Add any of these fields to the same request to filter harder.</p>
+    <dl class="opts">
+      <div><dt>blockTempEmail</dt><dd>Block disposable inboxes</dd></div>
+      <div><dt>blockVPN</dt><dd>Block VPN, proxy and Tor traffic</dd></div>
+      <div><dt>blockDC</dt><dd>Block data center IPs</dd></div>
+      <div><dt>allowedCountries</dt><dd>Accept only these countries</dd></div>
+      <div><dt>blockedCountries</dt><dd>Reject these countries</dd></div>
+      <div><dt>allowedLanguages</dt><dd>Accept only these languages</dd></div>
+      <div><dt>context</dt><dd>Judge the message against what your site is for</dd></div>
+    </dl>
+    <p class="fine">Full parameter list in the <a href="/docs/#spam-detection">docs</a>.</p>
+  </section>
 
-    <!-- How it works -->
-    <section id="how-it-works" class="section has-background-white">
-      <div class="container">
-        <h2 class="section-title reveal">How it works</h2>
-        <p class="section-sub reveal">Three steps, server-side, invisible to your visitors.</p>
-        <div class="steps">
-          <div class="step reveal" style="--i:0"><h3>Send the submission</h3><p>POST the message, IP and email from your backend.</p></div>
-          <div class="step reveal" style="--i:1"><h3>Get a score</h3><p>A 0–6 <code>Score</code> plus the reason for each check.</p></div>
-          <div class="step reveal" style="--i:2"><h3>Decide</h3><p>Treat 3 and above as spam, or set your own threshold.</p></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Code -->
-    <section id="code" class="section">
-      <div class="container">
-        <div class="columns is-variable is-6-desktop">
-          <div class="column is-4">
-            <h2 class="section-title reveal">Ship it in minutes</h2>
-            <p class="section-sub reveal">One endpoint, one header. Examples in shell, Ruby, Python, PHP, JavaScript, Java, C# and Go are in the <a href="/docs/#spam-detection">docs</a>.</p>
-            <ul class="reveal" style="list-style: none; margin: 0; padding: 0; line-height: 2.1;">
-              <li><span class="param">https://api.oopspam.com/v1</span></li>
-              <li><span class="param">X-Api-Key: YOUR_API_KEY</span></li>
-            </ul>
+  <!-- Developer experience -->
+  <section class="wrap block-gap" aria-labelledby="rq-dx">
+    <h2 id="rq-dx">Built for developers</h2>
+    <div class="ship">
+      <dl class="pillars">
+        <div><dt>Documentation</dt><dd>Every endpoint and field, with request and response examples. <a href="/docs/">Read the docs</a></dd></div>
+        <div><dt>Code samples, no SDK needed</dt><dd>Plain REST with one header. Copy-paste samples in shell, Ruby, Python, PHP, JavaScript, Java, C# and Go, plus <a href="https://god.gw.postman.com/run-collection/14518409-422afe44-9793-4a24-aaee-e0d47e083234?action=collection%2Ffork&amp;source=rip_markdown&amp;collection-url=entityId%3D14518409-422afe44-9793-4a24-aaee-e0d47e083234%26entityType%3Dcollection%26workspaceId%3D73b5fac9-5b29-4680-9bb8-47a1a4768457">Postman</a> and Insomnia collections.</dd></div>
+        <div><dt>Integrations</dt><dd>The <a href="/wordpress">WordPress plugin</a>, <a href="https://help.oopspam.com/other-integrations/zapier/">Zapier</a>, <a href="https://help.oopspam.com/other-integrations/make/">Make</a> and <a href="https://help.oopspam.com/other-integrations/bubble-io/">Bubble.io</a>. <a href="/integrations/">All integrations</a></dd></div>
+        <div><dt>Test before you code</dt><dd><a href="https://app.oopspam.com/#test-with-your-data">Try requests in the dashboard</a> with your own data.</dd></div>
+      </dl>
+      <div class="codecard">
+        <div class="tabbar">
+          <div role="tablist" aria-label="Code examples" class="tablist">
+            <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-curl" id="t-curl">cURL</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-php" id="t-php" tabindex="-1">PHP</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-python" id="t-python" tabindex="-1">Python</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-js" id="t-js" tabindex="-1">JavaScript</button>
           </div>
-          <div class="column is-8">
-            <div class="code-card reveal">
-              <div class="tabs-row" role="tablist" aria-label="Code examples">
-                <button class="tab-btn" role="tab" aria-selected="true" aria-controls="tab-curl" id="t-curl">cURL</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-php" id="t-php" tabindex="-1">PHP</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-python" id="t-python" tabindex="-1">Python</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-js" id="t-js" tabindex="-1">JavaScript</button>
-                <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-response" id="t-response" tabindex="-1">Response</button>
-                <button class="copy-btn" type="button" id="copy-code">Copy</button>
-              </div>
-<div class="tab-panel" role="tabpanel" id="tab-curl" aria-labelledby="t-curl"><pre class="code">curl --request POST \
-  --url https://api.oopspam.com/v1/spamdetection \
-  --header <span class="s">'Content-Type: application/json'</span> \
-  --header <span class="s">'X-Api-Key: YOUR_API_KEY'</span> \
-  --data <span class="s">'{
-    "content": "Dear Agent, we are unable to follow up payments...",
-    "senderIP": "185.234.219.246",
-    "email": "testing@example.com",
-    "blockTempEmail": true,
-    "allowedLanguages": ["en"]
-  }'</span></pre></div>
-<div class="tab-panel" role="tabpanel" id="tab-php" aria-labelledby="t-php" hidden><pre class="code"><span class="k">$ch</span> = curl_init(<span class="s">'https://api.oopspam.com/v1/spamdetection'</span>);
-curl_setopt_array(<span class="k">$ch</span>, [
-    CURLOPT_POST           => <span class="n">true</span>,
-    CURLOPT_RETURNTRANSFER => <span class="n">true</span>,
-    CURLOPT_HTTPHEADER     => [<span class="s">'Content-Type: application/json'</span>, <span class="s">'X-Api-Key: YOUR_API_KEY'</span>],
-    CURLOPT_POSTFIELDS     => json_encode([
-        <span class="s">'content'</span>  => <span class="k">$_POST</span>[<span class="s">'message'</span>],
-        <span class="s">'senderIP'</span> => <span class="k">$_SERVER</span>[<span class="s">'REMOTE_ADDR'</span>],
-        <span class="s">'email'</span>    => <span class="k">$_POST</span>[<span class="s">'email'</span>],
-    ]),
-]);
-<span class="k">$result</span> = json_decode(curl_exec(<span class="k">$ch</span>), <span class="n">true</span>);
-
-<span class="k">if</span> (<span class="k">$result</span>[<span class="s">'Score'</span>] >= <span class="n">3</span>) { <span class="c">/* treat as spam */</span> }</pre></div>
-<div class="tab-panel" role="tabpanel" id="tab-python" aria-labelledby="t-python" hidden><pre class="code"><span class="k">import</span> requests
-
-result = requests.post(
-    <span class="s">"https://api.oopspam.com/v1/spamdetection"</span>,
-    headers={<span class="s">"X-Api-Key"</span>: <span class="s">"YOUR_API_KEY"</span>},
-    json={
-        <span class="s">"content"</span>: message,
-        <span class="s">"senderIP"</span>: ip,
-        <span class="s">"email"</span>: email,
-    },
-).json()
-
-is_spam = result[<span class="s">"Score"</span>] >= <span class="n">3</span></pre></div>
-<div class="tab-panel" role="tabpanel" id="tab-js" aria-labelledby="t-js" hidden><pre class="code"><span class="k">const</span> res = <span class="k">await</span> fetch(<span class="s">"https://api.oopspam.com/v1/spamdetection"</span>, {
-  method: <span class="s">"POST"</span>,
-  headers: { <span class="s">"Content-Type"</span>: <span class="s">"application/json"</span>, <span class="s">"X-Api-Key"</span>: process.env.OOPSPAM_KEY },
-  body: JSON.stringify({ content: message, senderIP: ip, email }),
-});
-<span class="k">const</span> { Score } = <span class="k">await</span> res.json();
-
-<span class="k">const</span> isSpam = Score >= <span class="n">3</span>; <span class="c">// run on your server, never in the browser</span></pre></div>
-<div class="tab-panel" role="tabpanel" id="tab-response" aria-labelledby="t-response" hidden><pre class="code">{
-  <span class="k">"Score"</span>: <span class="n">6</span>,
-  <span class="k">"Details"</span>: {
-    <span class="k">"isIPBlocked"</span>: <span class="n">false</span>,
-    <span class="k">"isEmailBlocked"</span>: <span class="n">true</span>,
-    <span class="k">"isContentSpam"</span>: <span class="s">"spam"</span>,
-    <span class="k">"langMatch"</span>: <span class="n">true</span>,
-    <span class="k">"countryMatch"</span>: <span class="n">false</span>,
-    <span class="k">"numberOfSpamWords"</span>: <span class="n">1</span>,
-    <span class="k">"spamWords"</span>: [<span class="s">"dear"</span>],
-    <span class="k">"isContentTooShort"</span>: <span class="n">false</span>
-  }
-}</pre></div>
-            </div>
-            <p class="mt-3 is-size-7 has-text-grey-dark reveal">Prefer clicking to coding? Try requests in the <a href="https://app.oopspam.com/#test-with-your-data">dashboard</a>, or import the <a href="https://god.gw.postman.com/run-collection/14518409-422afe44-9793-4a24-aaee-e0d47e083234?action=collection%2Ffork&amp;source=rip_markdown&amp;collection-url=entityId%3D14518409-422afe44-9793-4a24-aaee-e0d47e083234%26entityType%3Dcollection%26workspaceId%3D73b5fac9-5b29-4680-9bb8-47a1a4768457">Postman collection</a>.</p>
-          </div>
+          <button class="copy-btn" type="button" id="copy-code">Copy</button>
         </div>
+<div class="tab-panel" role="tabpanel" id="tab-curl" aria-labelledby="t-curl" tabindex="0"><pre class="code"><span class="l">curl --request POST \</span><span class="l">  --url <span class="hl">https://api.oopspam.com/v1/spamdetection</span> \</span><span class="l">  --header 'Content-Type: application/json' \</span><span class="l">  --header 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>' \</span><span class="l">  --data '{</span><span class="l">    "content": "Dear Agent, we are unable to follow up payments...",</span><span class="l">    "senderIP": "185.234.219.246",</span><span class="l">    "email": "testing@example.com"</span><span class="l">  }'</span></pre><p class="note code-note"><span>Swap in your key and run it from a terminal. The response comes back as JSON.</span></p></div>
+<div class="tab-panel" role="tabpanel" id="tab-php" aria-labelledby="t-php" tabindex="0" hidden><pre class="code"><span class="l">$ch = curl_init('<span class="hl">https://api.oopspam.com/v1/spamdetection</span>');</span><span class="l">curl_setopt_array($ch, [</span><span class="l">    CURLOPT_POST           => true,</span><span class="l">    CURLOPT_RETURNTRANSFER => true,</span><span class="l">    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>'],</span><span class="l">    CURLOPT_POSTFIELDS     => json_encode([</span><span class="l">        'content'  => $_POST['message'],</span><span class="l">        'senderIP' => $_SERVER['REMOTE_ADDR'],</span><span class="l">        'email'    => $_POST['email'],</span><span class="l">    ]),</span><span class="l">]);</span><span class="l">$result = json_decode(curl_exec($ch), true);</span><span class="l">if ($result['Score'] >= 3) { <span class="c">/* treat as spam */</span> }</span></pre><p class="note code-note"><span>Reads the submission from &#36;_POST and the IP from the server, then treats 3 and above as spam.</span></p></div>
+<div class="tab-panel" role="tabpanel" id="tab-python" aria-labelledby="t-python" tabindex="0" hidden><pre class="code"><span class="l">import requests</span><span class="l"> </span><span class="l">result = requests.post(</span><span class="l">    "<span class="hl">https://api.oopspam.com/v1/spamdetection</span>",</span><span class="l">    headers={"X-Api-Key": "<span class="hl">YOUR_API_KEY</span>"},</span><span class="l">    json={</span><span class="l">        "content": message,</span><span class="l">        "senderIP": ip,</span><span class="l">        "email": email,</span><span class="l">    },</span><span class="l">).json()</span><span class="l">is_spam = result["Score"] >= 3</span></pre><p class="note code-note"><span>Send what you have: content, IP and email. Treat 3 and above as spam.</span></p></div>
+<div class="tab-panel" role="tabpanel" id="tab-js" aria-labelledby="t-js" tabindex="0" hidden><pre class="code"><span class="l">const res = await fetch("<span class="hl">https://api.oopspam.com/v1/spamdetection</span>", {</span><span class="l">  method: "POST",</span><span class="l">  headers: { "Content-Type": "application/json", "X-Api-Key": <span class="hl">process.env.OOPSPAM_KEY</span> },</span><span class="l">  body: JSON.stringify({ content: message, senderIP: ip, email }),</span><span class="l">});</span><span class="l">const { Score } = await res.json();</span><span class="l">const isSpam = Score >= 3; <span class="c">// run on your server, never in the browser</span></span></pre><p class="note code-note"><span>Run on your server, never in the browser, so your key stays private.</span></p></div>
       </div>
-    </section>
+    </div>
+  </section>
 
-    <!-- More endpoints -->
-    <section id="endpoints" class="section has-background-white">
-      <div class="container">
-        <h2 class="section-title reveal">More than a spam check</h2>
-        <p class="section-sub reveal">Same key, same plan.</p>
-        <div class="columns is-multiline">
-          <div class="column is-4 reveal" style="--i:0"><a class="endpoint" href="/docs/#spam-detection"><span class="method"><b>POST</b>/spamdetection</span><h3>Spam detection</h3><p>Score a message, IP and email.</p></a></div>
-          <div class="column is-4 reveal" style="--i:1"><a class="endpoint" href="/docs/#report"><span class="method"><b>POST</b>/spamdetection/report</span><h3>Report mistakes</h3><p>Send false positives and missed spam; detection adapts to your site.</p></a></div>
-          <div class="column is-4 reveal" style="--i:2"><a class="endpoint" href="/docs/#domain-reputation"><span class="method"><b>POST</b>/reputation/domain</span><h3>Domain reputation</h3><p>Check a domain against Google, Microsoft, Mozilla and other security lists.</p></a></div>
-        </div>
+  <!-- After the call: the dashboard -->
+  <section class="wrap block-gap" aria-labelledby="rq-dash">
+    <h2 id="rq-dash">See every check after you ship</h2>
+    <p class="lede">Your dashboard shows what the API is doing on your sites, without you building any reporting.</p>
+    <figure class="shot">
+      <img src="/assets/api/dashboard-overview-v3-1800.webp" srcset="/assets/api/dashboard-overview-v3-1100.webp 1100w, /assets/api/dashboard-overview-v3-1800.webp 1800w" sizes="(max-width: 1240px) 100vw, 1136px" width="1800" height="962" loading="lazy" decoding="async" alt="oopspam dashboard Overview, with the sidebar showing Dashboard, Reported, Domain Watch, Logs, Statistics, Integrations and Moderation. API usage of 38,960 of 100,000 checks on a rolling 30-day window, 14,106 spam blocked this month, the API key, top spam sources with spam rates, and top countries by submissions.">
+    </figure>
+  </section>
+
+  <!-- Trust -->
+  <section class="trust block-gap" aria-labelledby="rq-trust">
+    <div class="wrap">
+    <div class="trust-top">
+      <div>
+      <h2 id="rq-trust">Safe to build on</h2>
+    <div class="stats">
+      <p><b>1B+</b>spam caught</p>
+      <p><b>3.5M+</b>protected websites</p>
+      <p><b>350M+</b>emails and IPs in our blocklist</p>
+      <p><b>2017</b>running since</p>
+    </div>
       </div>
-    </section>
+      <div class="globe-slot" aria-hidden="true"><canvas id="globe"></canvas></div>
+    </div>
+    <dl class="pillars pillars-3">
+      <div><dt>Uptime</dt><dd>The API runs in six regions worldwide and fails over automatically if a region goes down. <a class="status" href="https://status.oopspam.com/" target="_blank" rel="noopener">Live status <img src="https://status.oopspam.com/api/status-page/default/badge" alt="" width="90" height="20" loading="lazy"></a></dd></div>
+      <div><dt>Privacy</dt><dd>Requests are processed in memory and not stored unless you turn logging on. EU requests are normally served in Frankfurt. A DPA with EU Standard Contractual Clauses covers every account. <a href="/gdpr">GDPR</a></dd></div>
+      <div><dt>Infrastructure</dt><dd>TLS for all traffic, data encrypted at rest, CSA STAR Level 1. <a href="/security">Security details</a></dd></div>
+    </dl>
+    <p class="fine support-line">Questions? Real humans answer 24/7: a small, independent team that has run this API since 2017. <a href="mailto:contact@oopspam.com">contact@oopspam.com</a> · <a href="/about">Our story</a></p>
+    </div>
+  </section>
 
-    <!-- Social proof -->
-    <section id="reviews" class="section">
-      <div class="container has-text-centered">
-        <h2 class="section-title reveal">Trusted by developers and site owners</h2>
-        <p class="section-sub center reveal">Real reviews, linked to the originals.</p>
-        <div class="ratings reveal">
-          <a class="rating" href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener"><b>4.9</b><span class="stars" aria-hidden="true">★★★★★</span><small>49 reviews on WordPress.org</small></a>
-          <a class="rating" href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener"><b>4.7</b><span class="stars" aria-hidden="true">★★★★★</span><small>23 reviews on Trustpilot</small></a>
-        </div>
-        <div class="quotes">
-          <figure class="quote-card reveal" style="--i:0">
-            <blockquote>I'm coming from CleanTalk, who just had a major outage&hellip; I was desperate&hellip; I found OOPSpam and got this set up in 15mins, cannot be happier!</blockquote>
-            <figcaption class="who"><strong>scialabbas</strong> &middot; <a href="https://wordpress.org/support/topic/set-this-up-in-my-app-in-15mins/" target="_blank" rel="nofollow noopener">WordPress.org</a></figcaption>
-          </figure>
-          <figure class="quote-card reveal" style="--i:1">
-            <blockquote>The platform does a great job of filtering out spam in a multitude of ways from location, language, email, and more! They also have a top notch client success team to help troubleshoot any integration issues that may arise.</blockquote>
-            <figcaption class="who"><strong>Jade Earnhardt</strong> &middot; <a href="https://www.trustpilot.com/reviews/670d672c69f9b809f7ccbfa0" target="_blank" rel="nofollow noopener">Trustpilot</a></figcaption>
-          </figure>
-          <figure class="quote-card reveal" style="--i:2">
-            <blockquote>Very clean and functional plugin. Easy to setup, quick API calls, and runs very smooth. It has caught a number of spam orders and has helped our shop tremendously.</blockquote>
-            <figcaption class="who"><strong>rainingbrains</strong> &middot; <a href="https://wordpress.org/support/topic/great-plugin-40019/" target="_blank" rel="nofollow noopener">WordPress.org</a></figcaption>
-          </figure>
-        </div>
-        <img class="logos reveal" loading="lazy" src="/assets/home/UsedByLogos2026-white.webp" alt="Used by Webflow, Harvard Medical School and Better Business Bureau">
-        <p class="mt-4 reveal"><a href="/reviews/">Read more reviews</a></p>
+  <!-- Pricing: shared template (templates/partials/pricing.njk) -->
+  {% set pricingSub = "1 API call = 1 spam check. Start with 40 free checks a month, no credit card required." %}
+  {% include "partials/pricing.njk" %}
+
+  <!-- FAQ -->
+  <section class="wrap block-gap" id="faq" aria-labelledby="rq-faq">
+    <h2 id="rq-faq">Spam detection API: common questions</h2>
+    <div class="faq">
+      <details open><summary>What score counts as spam?</summary><p>The Score runs from 0 to 6. We recommend treating 3 and above as spam, then adjusting to your use case.</p></details>
+      <details><summary>What happens when I hit my rate limit?</summary><p>Once you've used all the checks in your plan, new requests are blocked: the API returns a 429 Too Many Requests error instead of a score. We notify you when this happens, so you can upgrade or wait for checks to free up. Every response also includes rate-limit headers showing how many checks you have left.</p></details>
+      <details><summary>When does my rate limit reset?</summary><p>There's no single reset date. We use a sliding 30-day window: your limit counts the checks you made in the last 30 days. Each check stops counting 30 days after you made it, so capacity comes back gradually, day by day, instead of all at once.</p><p>For example, if you used 5,000 checks on 1 March, those 5,000 become available again on 31 March.</p></details>
+      <details><summary>Do you store the submissions I send?</summary><p>No, not by default. Logging is off unless you set <code>logIt</code> to <code>true</code>.</p></details>
+      <details><summary>Is there a free plan?</summary><p>Yes: 40 spam checks a month, no credit card. Paid plans start at $23 a month for 25,000 checks.</p></details>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="close" aria-labelledby="rq-close">
+    <div class="wrap">
+      <h2 id="rq-close">Stop spam with one API call.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a class="link-arrow" href="/docs/">Read the docs</a>
       </div>
-    </section>
-
-    <!-- Human support -->
-    <section id="support" class="section">
-      <div class="container">
-        <div class="support columns is-vcentered is-variable is-8-desktop mx-0">
-          <div class="column is-6">
-            <h2 class="section-title reveal">Real humans, 24/7</h2>
-            <p class="reveal">Stuck on an integration? Talk directly to the developers who build the API.</p>
-            <ul class="support-points reveal">
-              <li><img src="/assets/home/check.webp" alt=""><span>Developer-to-developer support, not a ticket queue</span></li>
-              <li><img src="/assets/home/check.webp" alt=""><span>Chat with us from the <a href="/docs/">docs</a>, or email <a href="mailto:contact@oopspam.com">contact@oopspam.com</a></span></li>
-              <li><img src="/assets/home/check.webp" alt=""><span>Email support on every plan; priority support and live chat on higher plans</span></li>
-            </ul>
-            <blockquote class="support-quote reveal">I noticed a missing country in this amazing indispensable plugin, but wasn't expecting an almost instant reply &ndash; and a fix !! The next day an update was issued and the problem sorted. Incredible support.<cite>Woodcock02 &middot; <a href="https://wordpress.org/support/topic/amazing-service-support-2/" target="_blank" rel="nofollow noopener">WordPress.org</a></cite></blockquote>
-          </div>
-          <div class="column is-6">
-            <div class="chat reveal" aria-hidden="true">
-              <div class="bubble-msg you"><small>You</small>Getting a 429 on staging. Is that my key?</div>
-              <div class="bubble-msg them"><small>oopspam developer</small>That's the rate limit. Staging and production use the same key, so they share one limit. The X-RateLimit-Remaining header shows what's left.</div>
-              <div class="typing"><i></i><i></i><i></i></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing -->
-    <section id="pricing" class="section" style="background-color: #FCDD56;">
-      <div class="container">
-        <h2 class="section-title has-text-centered reveal">Pay per check</h2>
-        <p class="section-sub center has-text-centered reveal" style="color:#222;">1 API call = 1 spam check.<br>Pick your volume.</p>
-        <div class="price-card reveal">
-          <div class="billing" role="group" aria-label="Billing period">
-            <button type="button" data-billing="monthly" aria-pressed="false">Monthly</button>
-            <button type="button" data-billing="yearly" aria-pressed="true">Yearly: 2 months free</button>
-          </div>
-          <label class="vol-label" for="vol">How many spam checks a month?</label>
-          <div class="vol-value" id="vol-value" aria-hidden="true">25,000</div>
-          <input class="vol" id="vol" type="range" min="0" max="5" step="1" value="1" aria-valuetext="25,000 checks a month">
-          <div class="vol-ticks" aria-hidden="true"><span>40</span><span>25K</span><span>100K</span><span>300K</span><span>1M</span><span>1M+</span></div>
-          <div class="result" aria-live="polite">
-            <span class="plan-name" id="plan-name">Starter</span>
-            <span class="amount" id="plan-price">$19.17</span>
-            <span class="per" id="plan-per">/mo</span>
-          </div>
-          <div class="billing-note" id="billing-note">$230 billed once a year. <b>You save $46.</b></div>
-          <p class="price-includes">Every plan: unlimited websites · no logs by default · all filters · domain reputation checks</p>
-          <a class="button has-text-black is-medium is-rounded button-has-shadow is-bg-orange" style="border: solid 1px #000;" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start free →</a>
-          <p class="mt-3 is-size-7"><a class="has-text-black" style="text-decoration: underline;" href="/pricing">See full plan details</a></p>
-        </div>
-      </div>
-    </section>
-
-    <!-- FAQ (the build turns this into FAQPage structured data) -->
-    <section id="faq" class="section">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-8">
-            <h2 class="section-title reveal">Spam detection API: common questions</h2>
-            <details open>
-              <summary>What does the spam detection API check?</summary>
-              <p>The message content with machine learning, plus the sender's IP and email against denylists. Optional filters block disposable emails, VPNs, data center IPs, countries and languages.</p>
-            </details>
-            <details>
-              <summary>What score counts as spam?</summary>
-              <p>The <code>Score</code> runs from 0 to 6. We recommend treating 3 and above as spam, then adjusting to your use case.</p>
-            </details>
-            <details>
-              <summary>What happens when I hit my rate limit?</summary>
-              <p>Once you've used all the checks in your plan, new requests are blocked: the API returns a <code>429 Too Many Requests</code> error instead of a score. We notify you when this happens, so you can upgrade or wait for checks to free up. Every response also includes rate-limit headers showing how many checks you have left.</p>
-            </details>
-            <details>
-              <summary>When does my rate limit reset?</summary>
-              <p>There's no single reset date. We use a sliding 30-day window: your limit counts the checks you made in the last 30 days. Each check stops counting 30 days after you made it, so capacity comes back gradually, day by day, instead of all at once.</p>
-              <p>For example, if you used 5,000 checks on 1 March, those 5,000 become available again on 31 March.</p>
-            </details>
-            <details>
-              <summary>Do you store the submissions I send?</summary>
-              <p>No, not by default. Logging is off unless you set <code>logIt</code> to true.</p>
-            </details>
-            <details>
-              <summary>Is there a free plan?</summary>
-              <p>Yes: 40 spam checks a month, no credit card. Paid plans start at $23 a month for 25,000 checks.</p>
-            </details>
-            <details>
-              <summary>Can I use it without writing code?</summary>
-              <p>Yes. Use the <a href="/wordpress">WordPress plugin</a>, or add oopspam to <a href="https://help.oopspam.com/other-integrations/zapier/">Zapier</a>, <a href="https://help.oopspam.com/other-integrations/make/">Make</a> or <a href="https://help.oopspam.com/other-integrations/bubble-io/">Bubble.io</a> workflows.</p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- CTA -->
-    <section id="get-started" class="section">
-      <div class="container">
-        <div class="columns is-centered">
-          <div class="column is-10 p-6 has-text-centered reveal" style="background-color: rgb(255, 221, 87); border-radius: 2em;">
-            <p class="has-text-black is-brico has-text-weight-bold" style="font-size: 48px; line-height: 1.15em;">Stop spam with one API call.</p>
-            <div class="buttons is-centered mt-4">
-              <a style="border-style: solid; border-color: black;" class="button has-text-black is-medium is-rounded button-has-shadow" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key →</a>
-              <a style="border-style: solid; border-color: black; background-image: unset;" class="button has-text-black is-medium is-rounded has-background-white" href="/docs/">Read the docs</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    {% include "partials/contact.njk" %}
-  </main>
-  {% include "partials/footer.njk" %}
-  {% include "partials/footerScript.njk" %}
+      <p class="fine">40 free checks a month. No credit card.</p>
+      <p class="fine">Sending more than 1 million checks a month? <a href="mailto:contact@oopspam.com?subject=High-volume%20API%20plan">Talk to us</a> about volume pricing and custom limits.</p>
+    </div>
+  </section>
 </div>
+
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
 
 <script>
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // Scroll reveal + number count-up
-  var countUp = function (el) {
-    var target = parseFloat(el.dataset.count), dec = parseInt(el.dataset.decimals || '0', 10);
-    if (reduce) { el.textContent = target.toFixed(dec); return; }
-    var start = null, dur = 1200;
-    var step = function (t) {
-      if (!start) start = t;
-      var p = Math.min((t - start) / dur, 1), eased = 1 - Math.pow(1 - p, 3);
-      el.textContent = (target * eased).toFixed(dec);
-      if (p < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
+  // Hero: draw the highlights and the score ring once, and again on each switch
+  var demo = document.getElementById('demo');
+  var draw = function () {
+    if (reduce || !demo) return;
+    demo.classList.remove('is-drawing'); void demo.offsetWidth; demo.classList.add('is-drawing');
   };
-  var items = document.querySelectorAll('.api .reveal');
-  if ('IntersectionObserver' in window && !reduce) {
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (e) {
-        if (!e.isIntersecting) return;
-        e.target.classList.add('is-visible');
-        e.target.querySelectorAll('[data-count]').forEach(countUp);
-        io.unobserve(e.target);
-      });
-    }, { threshold: 0.15 });
-    items.forEach(function (el) { io.observe(el); });
-  } else {
-    items.forEach(function (el) { el.classList.add('is-visible'); el.querySelectorAll('[data-count]').forEach(countUp); });
-  }
-
-  // Hero: messages slide into the filter (hidden behind it) and come out sorted below the grid
-  var flow = document.getElementById('flow');
-  var inLayer = document.getElementById('in-layer'), outLayer = document.getElementById('out-layer'), art = document.getElementById('filter-art');
-  var spamPool = [
-    { icon: '/assets/home/Icon_SignUps.svg', text: 'x8f2@tempmail.dev' },
-    { icon: '/assets/home/Icon_LiveChat.svg', text: 'Cheap followers, click here' },
-    { icon: '/assets/home/Icon_Reviews.svg', text: 'Dear Agent, we are unable to…' },
-    { icon: '/assets/home/Icon_ContactForm.svg', text: 'SEO services, page 1 guaranteed' },
-    { icon: '/assets/home/Icon_email.svg', text: 'win-prize@claim-now.biz' },
-    { icon: '/assets/home/Icon_CardTesting.svg', text: 'Order #4471 · card declined ×9' },
-    { icon: '/assets/home/Icon_Other.svg', text: 'Crypto profits 300% weekly' }
-  ];
-  var hamPool = [
-    { icon: '/assets/home/Icon_Reviews.svg', text: 'Great service, fast delivery' },
-    { icon: '/assets/home/Icon_ContactForm.svg', text: 'Quote request for 40 units' },
-    { icon: '/assets/home/Icon_email.svg', text: 'maria@acme-supplies.com' },
-    { icon: '/assets/home/Icon_LiveChat.svg', text: 'Is the blue one in stock?' },
-    { icon: '/assets/home/Icon_SignUps.svg', text: 'j.okafor@northwind.io' },
-    { icon: '/assets/home/Icon_Other.svg', text: 'Booking for Saturday, 4 people' }
-  ];
-  // Random outcome and message each time, never the same message twice in a row
-  var last = null;
-  var pick = function () {
-    var spam = Math.random() < .5, pool = spam ? spamPool : hamPool, it;
-    do { it = pool[Math.floor(Math.random() * pool.length)]; } while (it === last);
-    last = it;
-    return { icon: it.icon, text: it.text, spam: spam };
+  var sets = {
+    spam: { score: '6', note: '0–6. We recommend treating 3 and above as spam. This one is spam.', ip: 'false', email: 'true', content: '"spam"', words: '["dear"]' },
+    real: { score: '0', note: '0–6. We recommend treating 3 and above as spam. This one gets through.', ip: 'false', email: 'false', content: '"nospam"', words: '[]' }
   };
-  var SVGNS = 'http://www.w3.org/2000/svg';
-  var skull = '<span class="skull"><img src="/assets/api/skull.webp" alt=""></span>';
-  var gem = '<img class="gem" src="/assets/api/gem.webp" alt="">';
-  var badX = '<img class="badge" src="/assets/api/badge-x.webp" alt="">';
-  var badOk = '<img class="badge" src="/assets/api/badge-check.webp" alt="">';
-  var counts = { blocked: 0, delivered: 0 };
-  var geo = {};
-  var measure = function () {
-    var f = flow.getBoundingClientRect(), a = art.getBoundingClientRect();
-    geo.w = f.width;
-    geo.cloudX = a.left - f.left + a.width * 0.5;        // middle of the filter
-    geo.gridTop = a.top - f.top + a.height * (297 / 398);    // back edge of the mesh
-    geo.gridBottom = a.top - f.top + a.height * (393 / 398); // front edge of the mesh
-    // Cards move over the cloud and are cut off where they reach the mesh
-    geo.gridMid = geo.gridTop + (geo.gridBottom - geo.gridTop) * 0.45;
-    geo.inCut = geo.gridTop + 12; // incoming cards disappear 15px below the mesh back edge
-    inLayer.style.clipPath = 'inset(0 0 ' + Math.round(f.height - geo.inCut) + 'px 0)';
-    geo.outTop = geo.gridTop + 25; // sorted cards start showing 25px below the mesh back edge
-    outLayer.style.top = Math.round(geo.outTop) + 'px';
-    // Centre the two trays under the graphic, 16px apart
-    var tw = flow.querySelector('.tray.blocked').offsetWidth;
-    var mid = Math.min(Math.max(geo.cloudX, tw + 8), f.width - tw - 8); // keep both trays on screen
-    flow.querySelector('.tray.blocked').style.left = Math.round(mid - tw - 8) + 'px';
-    flow.querySelector('.tray.delivered').style.left = Math.round(mid + 8) + 'px';
-    geo.trayMid = mid;
-    geo.trayOffset = tw / 2 + 8;
-  };
-  var make = function (html, cls, layer) {
-    var el = document.createElement('div'); el.className = 'msg ' + cls; el.innerHTML = html; layer.appendChild(el); return el;
-  };
-  var bump = function (kind) {
-    counts[kind] += 1;
-    document.getElementById('n-' + kind).textContent = counts[kind];
-    var tray = flow.querySelector('.tray.' + kind);
-    tray.classList.remove('bump'); void tray.offsetWidth; tray.classList.add('bump');
-  };
-  var ease = 'cubic-bezier(.45,.05,.3,1)';
-  var run = function (item, done) {
-    // In: glide from the left into the cloud; the cloud covers it, so it is cut off as it enters
-    var inEl = make('<img class="ico" src="' + item.icon + '" alt=""><span class="t"></span>', '', inLayer);
-    inEl.querySelector('.t').textContent = item.text;
-    var w = inEl.offsetWidth, h = inEl.offsetHeight;
-    var fromRight = Math.random() < .45;
-    var startX = fromRight ? geo.w - w - (0.02 + Math.random() * 0.16) * geo.w // right side of the hero
-                           : (0.02 + Math.random() * 0.24) * geo.w;          // left side
-    var endX = geo.cloudX - w / 2, endY = geo.inCut + 11;
-    var a = inEl.animate([
-      { transform: 'translate(' + startX + 'px, -10px)', opacity: 0 },
-      { transform: 'translate(' + startX + 'px, 10px)', opacity: 1, offset: .2 },
-      { transform: 'translate(' + endX + 'px,' + endY + 'px)', opacity: 1 }
-    ], { duration: 3000, easing: ease, fill: 'forwards' });
-    a.onfinish = function () {
-      inEl.remove();
-      // Out: rises out from under the grid edge, then settles towards its tray
-      var outEl = item.spam ? make(skull + '<span class="t">SPAM</span>' + badX, 'out is-spam', outLayer)
-                            : make(gem + '<span class="t">Delivered</span>' + badOk, 'out is-ok', outLayer);
-      var ow = outEl.offsetWidth, oh = outEl.offsetHeight;
-      var cx = geo.trayMid - ow / 2, layerH = outLayer.offsetHeight;
-      var side = item.spam ? -1 : 1, dx = side * geo.trayOffset;
-      dx = Math.min(Math.max(cx + dx, 14), geo.w - ow - 8) - cx; // keep the card (and its icon/shadow) inside the hero
-      var b = outEl.animate([
-        { transform: 'translate(' + cx + 'px,' + (-oh - 4) + 'px)', opacity: 1 },
-        { transform: 'translate(' + cx + 'px,' + (geo.gridBottom - geo.outTop + 24) + 'px)', opacity: 1, offset: .42 },
-        { transform: 'translate(' + (cx + dx) + 'px,' + (layerH - oh - 120) + 'px)', opacity: 1, offset: .82 },
-        { transform: 'translate(' + (cx + dx) + 'px,' + (layerH - oh - 100) + 'px)', opacity: 0 }
-      ], { duration: 2600, easing: ease, fill: 'forwards' });
-      setTimeout(function () { bump(item.spam ? 'blocked' : 'delivered'); }, 2150);
-      b.onfinish = function () { outEl.remove(); if (done) done(); };
-    };
-  };
-  if (flow) {
-    measure();
-    window.addEventListener('resize', measure);
-    if (!art.complete) art.addEventListener('load', measure);
-    if (reduce || !flow.animate) {
-      counts = { blocked: 2, delivered: 3 };
-      document.getElementById('n-blocked').textContent = 2;
-      document.getElementById('n-delivered').textContent = 3;
-    } else {
-      // One item at a time: the next starts only after the previous one reaches its tray
-      var next = function () {
-        if (document.hidden) { setTimeout(next, 1000); return; }
-        run(pick(), function () { setTimeout(next, 400); });
-      };
-      setTimeout(next, 400);
-    }
-  }
-
-  // Globe: spam sources light up around the world
-  var pings = document.getElementById('pings');
-  if (pings && !reduce) {
-    var NS = 'http://www.w3.org/2000/svg';
-    var ping = function () {
-      if (document.hidden) return;
-      var ang = Math.random() * Math.PI * 2, r = Math.sqrt(Math.random()) * 140;
-      var x = 200 + Math.cos(ang) * r, y = 200 + Math.sin(ang) * r * .9;
-      var color = Math.random() < .5 ? '#a33a2b' : '#111';
-      var g = document.createElementNS(NS, 'g'); g.setAttribute('class', 'ping');
-      var ring = document.createElementNS(NS, 'circle');
-      ring.setAttribute('class', 'ring'); ring.setAttribute('cx', x); ring.setAttribute('cy', y); ring.setAttribute('r', 6);
-      ring.setAttribute('fill', 'none'); ring.setAttribute('stroke', color); ring.setAttribute('stroke-width', 1.5);
-      var core = document.createElementNS(NS, 'circle');
-      core.setAttribute('class', 'core'); core.setAttribute('cx', x); core.setAttribute('cy', y); core.setAttribute('r', 4); core.setAttribute('fill', color);
-      g.appendChild(ring); g.appendChild(core); pings.appendChild(g);
-      setTimeout(function () { g.remove(); }, 2500);
-    };
-    setInterval(ping, 650);
-  }
-
-  // Pricing: volume slider + billing toggle
-  var tiers = [
-    { checks: '40', name: 'Free', monthly: 0, yearly: 0 },
-    { checks: '25,000', name: 'Starter', monthly: 23, yearly: 19.17 },
-    { checks: '100,000', name: 'Freelance', monthly: 49, yearly: 40.83 },
-    { checks: '300,000', name: 'Agency', monthly: 69, yearly: 57.5 },
-    { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8 },
-    { checks: '1,000,000+', name: 'Enterprise', enterprise: true }
-  ];
-  var vol = document.getElementById('vol'), billing = 'yearly';
-  var fmt = function (n) { return '$' + n.toLocaleString('en-US', { minimumFractionDigits: n % 1 ? 2 : 0, maximumFractionDigits: 2 }); };
-  var renderPrice = function () {
-    var t = tiers[+vol.value];
-    vol.style.setProperty('--fill', (vol.value / vol.max * 100) + '%');
-    vol.setAttribute('aria-valuetext', t.checks + ' checks a month, ' + t.name + ' plan');
-    document.getElementById('vol-value').textContent = t.checks;
-    document.getElementById('plan-name').textContent = t.name;
-    var cta = document.getElementById('plan-cta');
-    document.getElementById('plan-per').style.display = t.enterprise ? 'none' : '';
-    if (t.enterprise) {
-      // Above the Scale plan: custom pricing, talk to us
-      document.getElementById('plan-price').textContent = 'Custom';
-      document.getElementById('billing-note').textContent = 'Volume pricing, custom limits and dedicated support.';
-      cta.textContent = 'Reach out →';
-      cta.href = 'mailto:contact@oopspam.com?subject=Enterprise%20plan';
-      return;
-    }
-    cta.href = 'https://app.oopspam.com/Identity/Account/Register';
-    document.getElementById('plan-price').textContent = fmt(t[billing]);
-    // Yearly = 10 months' price (2 months free)
-    var note = t.monthly === 0 ? 'Free forever. No credit card needed.'
-      : billing === 'yearly' ? fmt(t.monthly * 10) + ' billed once a year. <b>You save ' + fmt(t.monthly * 2) + '.</b>'
-      : 'Billed monthly. Pay yearly to get 2 months free.';
-    document.getElementById('billing-note').innerHTML = note;
-    cta.textContent = t.monthly === 0 ? 'Start free →' : 'Start with ' + t.name + ' →';
-  };
-  if (vol) {
-    vol.addEventListener('input', renderPrice);
-    document.querySelectorAll('.api .billing button').forEach(function (b) {
+  if (demo) {
+    demo.querySelectorAll('.switch button').forEach(function (b) {
       b.addEventListener('click', function () {
-        billing = b.dataset.billing;
-        document.querySelectorAll('.api .billing button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-        renderPrice();
+        var key = b.dataset.set, s = sets[key];
+        demo.querySelectorAll('.switch button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
+        demo.querySelectorAll('li[data-set]').forEach(function (li) { li.hidden = li.dataset.set !== key; });
+        demo.querySelector('.score-val').textContent = s.score;
+        demo.querySelector('.score-note').textContent = s.note;
+        ['ip', 'email', 'content', 'words'].forEach(function (k) { demo.querySelector('[data-v="' + k + '"]').textContent = s[k]; });
+        draw();
       });
     });
-    renderPrice();
+    draw();
+  }
+
+  // Where spam gets in: play one example per use case, in turn
+  var flow = document.getElementById('flow'), usesGrid = document.getElementById('uses-grid');
+  var useBtns = Array.prototype.slice.call(document.querySelectorAll('.rq .use'));
+  if (flow && useBtns.length) {
+    var FLOWS = [
+      { src: 'Contact form', msg: 'Dear Agent, we are unable to follow up payments for your website. Click here to claim your free SEO audit.', email: 'growth@seo-boost.example', ip: '185.234.219.246', score: 6, why: 'Spam content · sender IP on our blocklist', spam: true, dest: 'your inbox' },
+      { src: 'Sign-up', msg: 'New account request for username "k8d3x"', email: 'k8d3x@tempmail.example', ip: '203.0.113.42', score: 5, why: 'Disposable email address (blockTempEmail)', spam: true, dest: 'your user database' },
+      { src: 'Live chat', msg: 'Hi, does the Pro plan include phone support?', email: 'maria@northwind.example', ip: '198.51.100.23', score: 0, why: 'Clean message, trusted IP and email', spam: false, dest: 'your support team' },
+      { src: 'Product review', msg: 'Great product!! Visit cheap-pills.example for 80% off, today only', email: 'promo4u@mail.example', ip: '192.0.2.77', score: 6, why: 'Spam link in the message', spam: true, dest: 'your site' },
+      { src: 'Checkout', msg: 'Order #10482 · $1.00 · card ending 4417', email: 'x7q2@mail.example', ip: '203.0.113.9', score: 5, why: 'Data center IP (blockDC) · throwaway email', spam: true, dest: 'your payment processor' },
+      { src: 'Support email', msg: 'My invoice shows the wrong VAT number. Could you send a corrected one?', email: 'li.wei@acme.example', ip: '198.51.100.140', score: 1, why: 'Clean message', spam: false, dest: 'your inbox' }
+    ];
+    var DWELL = 4200, cur = 0, auto = !reduce, inView = false, hovering = false, flowTimer = null;
+    usesGrid.style.setProperty('--dwell', DWELL + 'ms');
+    var slot = function (k) { return flow.querySelector('[data-k="' + k + '"]'); };
+    var showFlow = function (i, animate) {
+      cur = i;
+      var d = FLOWS[i];
+      useBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); b.classList.remove('timing'); });
+      ['src', 'msg', 'email', 'ip', 'score', 'why'].forEach(function (k) { slot(k).textContent = d[k]; });
+      slot('verdict').textContent = (d.spam ? 'Blocked before ' : 'Delivered to ') + d.dest;
+      flow.classList.toggle('is-spam', d.spam);
+      flow.classList.toggle('is-real', !d.spam);
+      flow.classList.remove('run');
+      if (animate && !reduce) { void flow.offsetWidth; flow.classList.add('run'); }
+      if (auto && inView && !hovering) { void useBtns[i].offsetWidth; useBtns[i].classList.add('timing'); }
+    };
+    var schedule = function () {
+      clearTimeout(flowTimer);
+      if (!auto || !inView || hovering) return;
+      flowTimer = setTimeout(function () { showFlow((cur + 1) % FLOWS.length, true); schedule(); }, DWELL);
+    };
+    useBtns.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        auto = false; clearTimeout(flowTimer);
+        flow.setAttribute('aria-live', 'polite');
+        showFlow(i, true);
+        var r = flow.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) flow.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' });
+      });
+    });
+    usesGrid.addEventListener('mouseenter', function () { hovering = true; clearTimeout(flowTimer); usesGrid.classList.add('is-paused'); });
+    usesGrid.addEventListener('mouseleave', function () { hovering = false; usesGrid.classList.remove('is-paused'); if (auto && inView) { showFlow(cur, false); schedule(); } });
+    usesGrid.addEventListener('focusin', function () { auto = false; clearTimeout(flowTimer); useBtns.forEach(function (b) { b.classList.remove('timing'); }); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) {
+        var was = inView; inView = es[0].isIntersecting;
+        if (inView && !was) { showFlow(cur, true); schedule(); }
+        if (!inView) { clearTimeout(flowTimer); useBtns.forEach(function (b) { b.classList.remove('timing'); }); }
+      }, { threshold: 0.35 }).observe(flow);
+    } else { inView = true; showFlow(0, true); schedule(); }
+  }
+
+  // Trust: a slowly turning dotted globe with request traffic arriving at our regions
+  var globe = document.getElementById('globe');
+  if (globe && globe.getContext) {
+    var gx = globe.getContext('2d');
+    var LAND = 'AAAAAAAAHwAfvAAAAAAAAAAAAAAAAAAAAAAAAx37///+AAAAAGoABAAAAAAAAAAAAAIe8P///wAA8AAAAAA0AAAAAAAAAAAwADw////4AAIAAAAAAHAAAAAAAAAAALivwAf//wAAAAADAAP/wAHIAAAAAADsj38AH/+gAAAAAEAH///OAAAAgBgAAfw3/gB/+gAAAgAMHe///+/9gBAP/7/nbdrwD/+AAAH/Ag7H////////8H//////g8H/gAAAf/6//f////////Mf/////9H4D4A+AA+ev///////////AP/////4A0B4AAAD5/////////////Af1////gHgA4AAAP5///////////LwAHgD///gH0AAAAAG4/////////+AMAABAC///4D+AAAAGCx/////////4A4AAAAB////n/gAAAOCR/////////4A4AAAAAf///3/wAAAbH//////////9AgAAAAAP/////gAAADf//////////9AAAAAAAF////0YAAAB///////////8AAAAAAAD////8EAAAB///v///////5AAAAAAAD////+AAAAB/f5f///////wAAAAAAAD////gAAAAfxnwP///////jgAAAAAAD///+AAAAAPCb3///////+AAAAAAAAD///8AAAAAfCJf//////+ECAAAAAAAB///8AAAAAGDRf///////mMAAAAAAAA///8AAAAAH+Ai///////E8AAAAAAAAf//wAAAAAP/AA///////BgAAAAAAAAP//gAAAAAf/73///////gAAAAAAAAAD/AQAAAAAf//9/f/////gAAAAAAAAAF+AQAAAAB///+/n/////AAAAAAAAAAC+AAAAAAB///+fwH///+AAAAAAAAAAAeAwAAAAD////f/D///8gAAAAAAAAAAeGEAAAAD////v+B/j/AAAAAAAAAAAAPMAwAAAD////n+AfB+gAAAAAAAAAAAD8AAAAAD////34AeBfAgAAAAAAAAAAAPAAAAAH////3gAcAfAgAAAAAAAAAAADAAAAAD////6AAcAfgwAAAAAAAAAAABBwAAAD////8wAMATAIAAAAAAAAAAAAr/AAAB/////gAIASAAAAAAAAAAAAAAH/gAAA/////gACAAAIAAAAAAAAAAAAH/8AAAYH///AAAAsGAAAAAAAAAAAAAH/+AAAAB//+AAAAUOAAAAAAAAAAAAAP/+AAAAB//8AAAAc+gAAAAAAAAAAAAP//gAAAD//4AAAAMeBgAAAAAAAAAAAP//8AAAB//wAAAAGdCuAAAAAAAAAAAf///AAAA//wAAAACAAHgAAAAAAAAAAP///gAAA//wAAAAB4AHggAAAAAAAAAH///AAAAf/wAAAAACIDQIAAAAAAAAAH//+AAAAf/wAAAAAAAAAAAAAAAAAAAD//+AAAA//wgAAAAABxAAAAAAAAAAAD//8AAAA//wgAAAAAHxgBAAAAAAAAAA//8AAAA//zgAAAAAf/gAAAAAAAAAAAf/8AAAA//DgAAAAAf/gAAAAAAAAAAAf/8AAAAf/DAAAAAD//4CAAAAAAAAAAf/wAAAAf/DAAAAAH//4AAAAAAAAAAAf/AAAAAf+DAAAAAH//8AAAAAAAAAAAf/AAAAAP8AAAAAAH//+AAAAAAAAAAA/+AAAAAP8AAAAAAH//+AAAAAAAAAAA/8AAAAAH4AAAAAAD//+AAAAAAAAAAA/8AAAAAHwAAAAAADwf8AAAAAAAAAAA/gAAAAAAAAAAAAACAP4AAAAAAAAAAB/wAAAAAAAAAAAAAAAD4AEAAAAAAAAB+AAAAAAAAAAAAAAAAAAAGAAAAAAAAB6AAAAAAAAAAAAAAAAAwAMAAAAAAAAA8AAAAAAAAAAAAAAAAAQAYAAAAAAAAB4AAAAAAAAAAAAAAAAAAAwAAAAAAAAB4AAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAACAAAAAAAAAAAAAAAAADgAAAAAAAAAAAAAAAAAAAAAAAAAAAABwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=', COLS = 180, ROWS = 71;
+    var bytes = atob(LAND), pts = [];
+    for (var r = 0; r < ROWS; r++) for (var c = 0; c < COLS; c++) {
+      var k = r * COLS + c;
+      if ((bytes.charCodeAt(k >> 3) >> (7 - (k & 7))) & 1) {
+        var la = (83 - r * 2) * Math.PI / 180, lo = (-179 + c * 2) * Math.PI / 180;
+        pts.push(Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo));
+      }
+    }
+    var vec = function (la, lo) { la *= Math.PI / 180; lo *= Math.PI / 180; return [Math.cos(la) * Math.sin(lo), Math.sin(la), Math.cos(la) * Math.cos(lo)]; };
+    var CITIES = [[40.7,-74],[37.8,-122.4],[-23.5,-46.6],[51.5,-0.1],[48.9,2.35],[6.5,3.4],[19.1,72.9],[1.35,103.8],[35.7,139.7],[-33.9,151.2],[55.8,37.6],[21,105.8],[-26.2,28],[19.4,-99.1],[43.7,-79.4],[41,29],[37.6,127],[-6.2,106.8],[25.2,55.3],[41.9,-87.6],[-34.6,-58.4],[40.4,49.9],[30,31.2],[52.2,21],[59.3,18.1],[13.8,100.5],[-1.3,36.8],[4.7,-74.1],[49.3,-123.1],[33.7,-84.4]].map(function (p) { return vec(p[0], p[1]); });
+    var HUBS = [[50.1,8.7],[39,-77.5],[37.3,-121.9],[1.35,103.8],[-33.9,151.2],[-23.5,-46.6]].map(function (p) { return vec(p[0], p[1]); });
+    var dot = function (a, b) { return a[0] * b[0] + a[1] * b[1] + a[2] * b[2]; };
+    var TILT = 0.38, ct = Math.cos(TILT), st = Math.sin(TILT);
+    var rot = 0.1, W = 0, H = 0, R = 0, CX = 0, CY = 0, DPR = 1, arcs = [], rings = [], last = 0, spawnAt = 0, raf = 0, running = false;
+    var proj = function (x, y, z, cr, sr, out) {
+      var x1 = x * cr + z * sr, z1 = -x * sr + z * cr;
+      var y2 = y * ct - z1 * st, z2 = y * st + z1 * ct;
+      out[0] = CX + R * x1; out[1] = CY - R * y2; out[2] = z2; out[3] = x1 * x1 + y2 * y2;
+      return out;
+    };
+    var size = function () {
+      var b = globe.getBoundingClientRect();
+      DPR = Math.min(2, window.devicePixelRatio || 1);
+      W = globe.width = Math.round(b.width * DPR); H = globe.height = Math.round(b.height * DPR);
+      R = W * 0.36; CX = W / 2; CY = H / 2;
+    };
+    var spawn = function (cr, sr) {
+      var tmp = [0, 0, 0, 0], tries = 0, a;
+      do { a = CITIES[(Math.random() * CITIES.length) | 0]; proj(a[0], a[1], a[2], cr, sr, tmp); tries++; } while (tmp[2] < 0.2 && tries < 12);
+      if (tmp[2] < 0.2) return;
+      var best = null, bd = -2;
+      HUBS.forEach(function (h) { proj(h[0], h[1], h[2], cr, sr, tmp); var d = dot(a, h); if (tmp[2] > 0.05 && d > bd && d < 0.995) { bd = d; best = h; } });
+      if (!best) return;
+      var om = Math.acos(Math.max(-1, Math.min(1, bd)));
+      arcs.push({ a: a, b: best, om: om, so: Math.sin(om), t: 0, dur: 1.3 + om * 0.9, lift: 0.06 + om * 0.16, hit: false });
+    };
+    var arcPt = function (A, t, cr, sr, out) {
+      var s1 = Math.sin((1 - t) * A.om) / A.so, s2 = Math.sin(t * A.om) / A.so, h = 1 + A.lift * Math.sin(Math.PI * t);
+      return proj((A.a[0] * s1 + A.b[0] * s2) * h, (A.a[1] * s1 + A.b[1] * s2) * h, (A.a[2] * s1 + A.b[2] * s2) * h, cr, sr, out);
+    };
+    var draw = function (dt) {
+      rot += dt * 0.05;
+      var cr = Math.cos(rot), sr = Math.sin(rot), p = [0, 0, 0, 0];
+      gx.clearRect(0, 0, W, H);
+      var g = gx.createRadialGradient(CX - R * 0.3, CY - R * 0.35, R * 0.1, CX, CY, R);
+      g.addColorStop(0, 'rgba(22,98,57,0.07)'); g.addColorStop(1, 'rgba(22,98,57,0.015)');
+      gx.fillStyle = g; gx.beginPath(); gx.arc(CX, CY, R, 0, 6.2832); gx.fill();
+      gx.strokeStyle = 'rgba(22,98,57,0.22)'; gx.lineWidth = DPR; gx.stroke();
+      var buckets = [[], [], [], []];
+      for (var i = 0; i < pts.length; i += 3) {
+        proj(pts[i], pts[i + 1], pts[i + 2], cr, sr, p);
+        if (p[2] > 0.02) buckets[Math.min(3, (p[2] * 4) | 0)].push(p[0], p[1]);
+      }
+      var ds = 1.5 * DPR;
+      buckets.forEach(function (bk, n) {
+        gx.fillStyle = 'rgba(22,98,57,' + (0.2 + n * 0.14) + ')';
+        gx.beginPath();
+        for (var j = 0; j < bk.length; j += 2) { gx.moveTo(bk[j] + ds, bk[j + 1]); gx.arc(bk[j], bk[j + 1], ds, 0, 6.2832); }
+        gx.fill();
+      });
+      HUBS.forEach(function (h) {
+        proj(h[0], h[1], h[2], cr, sr, p);
+        if (p[2] > 0) { gx.fillStyle = '#166239'; gx.beginPath(); gx.arc(p[0], p[1], 3 * DPR, 0, 6.2832); gx.fill(); }
+      });
+      gx.lineCap = 'round'; gx.lineWidth = 2 * DPR;
+      var N = 28, prev = [0, 0, 0, 0], cu = [0, 0, 0, 0];
+      arcs = arcs.filter(function (A) {
+        A.t += dt / A.dur;
+        var head = Math.min(1, A.t), tail = Math.max(0, A.t - 0.55);
+        if (tail >= 1) return false;
+        arcPt(A, tail, cr, sr, prev);
+        for (var s = 1; s <= N; s++) {
+          var tt = tail + (head - tail) * s / N;
+          arcPt(A, tt, cr, sr, cu);
+          var vis = (cu[2] > 0 || cu[3] > 1) && (prev[2] > 0 || prev[3] > 1);
+          if (vis) {
+            gx.strokeStyle = 'rgba(22,98,57,' + (s / N).toFixed(3) + ')';
+            gx.beginPath(); gx.moveTo(prev[0], prev[1]); gx.lineTo(cu[0], cu[1]); gx.stroke();
+          }
+          var sw = prev; prev = cu; cu = sw;
+        }
+        if (A.t < 1 && (prev[2] > 0 || prev[3] > 1)) {
+          gx.fillStyle = '#FCDD56'; gx.strokeStyle = '#166239'; gx.lineWidth = 1.2 * DPR;
+          gx.beginPath(); gx.arc(prev[0], prev[1], 3.5 * DPR, 0, 6.2832); gx.fill(); gx.stroke(); gx.lineWidth = 2 * DPR;
+        }
+        if (A.t >= 1 && !A.hit) { A.hit = true; rings.push({ h: A.b, t: 0 }); }
+        return true;
+      });
+      rings = rings.filter(function (q) {
+        q.t += dt / 0.9; if (q.t >= 1) return false;
+        proj(q.h[0], q.h[1], q.h[2], cr, sr, p);
+        if (p[2] > 0) { gx.strokeStyle = 'rgba(22,98,57,' + (0.6 * (1 - q.t)).toFixed(3) + ')'; gx.lineWidth = 1.4 * DPR; gx.beginPath(); gx.arc(p[0], p[1], (3 + 13 * q.t) * DPR, 0, 6.2832); gx.stroke(); }
+        return true;
+      });
+      return [cr, sr];
+    };
+    var frame = function (now) {
+      if (!running) return;
+      var dt = last ? Math.min(0.05, (now - last) / 1000) : 0.016; last = now;
+      var cs = draw(dt);
+      spawnAt -= dt;
+      if (spawnAt <= 0 && arcs.length < 18) { spawn(cs[0], cs[1]); spawnAt = 0.15 + Math.random() * 0.2; }
+      raf = requestAnimationFrame(frame);
+    };
+    var start = function () { if (running || reduce) return; running = true; last = 0; raf = requestAnimationFrame(frame); };
+    var stop = function () { running = false; cancelAnimationFrame(raf); };
+    size();
+    if (reduce) {
+      // One still frame with traffic mid-flight
+      var c0 = Math.cos(rot), s0 = Math.sin(rot);
+      for (var q = 0; q < 10; q++) spawn(c0, s0);
+      arcs.forEach(function (A) { A.t = 0.55 + Math.random() * 0.35; });
+      draw(0);
+    } else {
+      draw(0);
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (es) { if (es[0].isIntersecting && !document.hidden) start(); else stop(); }).observe(globe.parentNode);
+      } else start();
+      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (globe.getBoundingClientRect().top < window.innerHeight) start(); });
+    }
+    var rsz; window.addEventListener('resize', function () { clearTimeout(rsz); rsz = setTimeout(function () { size(); if (!running) draw(0); }, 150); });
   }
 
   // Code tabs
-  var tabs = Array.prototype.slice.call(document.querySelectorAll('.api .tab-btn'));
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.rq .tab-btn'));
   var select = function (tab) {
     tabs.forEach(function (t) {
       var on = t === tab;
@@ -812,8 +813,8 @@ is_spam = result[<span class="s">"Score"</span>] >= <span class="n">3</span></pr
     });
   });
   var copy = document.getElementById('copy-code');
-  copy.addEventListener('click', function () {
-    var panel = document.querySelector('.api .tab-panel:not([hidden]) pre');
+  if (copy) copy.addEventListener('click', function () {
+    var panel = document.querySelector('.rq .tab-panel:not([hidden]) pre');
     if (!panel || !navigator.clipboard) return;
     navigator.clipboard.writeText(panel.innerText).then(function () {
       copy.textContent = 'Copied'; setTimeout(function () { copy.textContent = 'Copy'; }, 1500);
