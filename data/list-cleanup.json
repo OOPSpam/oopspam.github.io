@@ -1,0 +1,288 @@
+{
+ "activecampaign": {
+  "slug": "activecampaign",
+  "name": "ActiveCampaign",
+  "list": "list",
+  "lists": "lists",
+  "title": "oopspam for ActiveCampaign: Clean spammy and risky email lists",
+  "description": "Clean your ActiveCampaign email lists by detecting spammy, risky and suspicious contacts with oopspam. Review flagged emails and unsubscribe or delete them from ActiveCampaign.",
+  "apiKey": "In ActiveCampaign, open <b>Settings → Developer</b>. Copy your API URL and API key into oopspam and click Connect.",
+  "guide": {
+   "url": "/blog/how-to-verify-and-clean-up-your-activecampaign-email-list",
+   "title": "How to verify and clean up your ActiveCampaign email list"
+  },
+  "shots": {
+   "hero": {
+    "src": "/assets/activecampaign/results.webp",
+    "w": 1576,
+    "h": 1264,
+    "alt": "oopspam scan results for an ActiveCampaign list, with risky contacts flagged and Unsubscribe and Delete actions"
+   },
+   "jobs": {
+    "src": "/assets/activecampaign/scan-jobs.webp",
+    "w": 1600,
+    "h": 665,
+    "alt": "The Scan Jobs tab in oopspam showing a list scan in progress"
+   },
+   "s1": {
+    "src": "/assets/activecampaign/connect.webp",
+    "w": 1600,
+    "h": 840,
+    "alt": "The ActiveCampaign card on the oopspam Integrations page with a Connect button"
+   },
+   "s2": {
+    "src": "/assets/activecampaign/lists.webp",
+    "w": 1600,
+    "h": 841,
+    "alt": "Selecting an ActiveCampaign list in oopspam"
+   },
+   "s3": {
+    "src": "/assets/activecampaign/review.webp",
+    "w": 1600,
+    "h": 1636,
+    "alt": "Preview of the contacts in a list before the scan starts"
+   },
+   "s4": {
+    "src": "/assets/activecampaign/cleaned.webp",
+    "w": 1556,
+    "h": 794,
+    "alt": "A cleaned ActiveCampaign list after flagged contacts were removed"
+   },
+   "risk": {
+    "src": "/assets/activecampaign/risk-criteria.webp",
+    "w": 1482,
+    "h": 832,
+    "alt": "Optional scan settings in oopspam for soft bounces and non-openers"
+   }
+  }
+ },
+ "mailchimp": {
+  "slug": "mailchimp",
+  "name": "Mailchimp",
+  "list": "audience",
+  "lists": "audiences",
+  "title": "oopspam for Mailchimp: Clean spammy and risky contacts from your audiences",
+  "description": "Scan your Mailchimp audiences for spammy, risky and fake contacts with oopspam. Review what is flagged, then unsubscribe or delete it in Mailchimp. No CSV exports.",
+  "apiKey": "In Mailchimp, go to <b>Account → Extras → API keys</b> and create a key. Paste it into oopspam and click Connect.",
+  "guide": {
+   "url": "/blog/how-to-verify-and-clean-up-your-mailchimp-email-list",
+   "title": "How to verify and clean up your Mailchimp email list"
+  },
+  "shots": {
+   "hero": {
+    "src": "/assets/mailchimp/results.webp",
+    "w": 1244,
+    "h": 1032,
+    "alt": "oopspam scan results for a Mailchimp audience, with risky contacts tagged Spam and Unsubscribe and Delete actions"
+   },
+   "jobs": {
+    "src": "/assets/activecampaign/scan-jobs.webp",
+    "w": 1600,
+    "h": 665,
+    "alt": "The Scan Jobs tab in oopspam showing a list scan in progress"
+   },
+   "s1": {
+    "src": "/assets/mailchimp/connect.webp",
+    "w": 1600,
+    "h": 823,
+    "alt": "The Mailchimp card on the oopspam Integrations page with a Connect button"
+   },
+   "s2": {
+    "src": "/assets/mailchimp/lists.webp",
+    "w": 1562,
+    "h": 796,
+    "alt": "Selecting a Mailchimp audience to scan in oopspam"
+   },
+   "s3": {
+    "src": "/assets/mailchimp/risk-criteria.webp",
+    "w": 1482,
+    "h": 832,
+    "alt": "Optional risk criteria before a Mailchimp scan: soft bounces and non-openers"
+   },
+   "s4": {
+    "src": "/assets/mailchimp/results.webp",
+    "w": 1244,
+    "h": 1032,
+    "alt": "Mailchimp scan results with risky contacts tagged Spam and Unsubscribe and Delete actions"
+   },
+   "risk": {
+    "src": "/assets/mailchimp/ip-filters.webp",
+    "w": 1178,
+    "h": 856,
+    "alt": "Optional scan settings: soft bounces, non-openers, VPN, proxy and Tor IPs, data center IPs, and allowed or blocked countries",
+    "caption": "Optional checks before a scan, including IP filters when Mailchimp has the sign-up IP."
+   }
+  }
+ },
+ "beehiiv": {
+  "slug": "beehiiv",
+  "name": "beehiiv",
+  "list": "publication",
+  "lists": "publications",
+  "title": "oopspam for beehiiv: Clean spammy and fake subscribers",
+  "description": "Scan your beehiiv publications for spammy, risky and fake subscribers with oopspam. Review what is flagged, then unsubscribe or delete it in beehiiv. No CSV exports.",
+  "apiKey": "In beehiiv, go to <b>Settings → Integrations → API</b> and create a key with read and write access to subscriptions, so oopspam can unsubscribe or delete contacts. Paste it into oopspam and click Connect.",
+  "guide": {
+   "url": "/blog/how-to-verify-and-clean-up-your-beehiiv-email-list",
+   "title": "How to verify and clean up your beehiiv email list"
+  },
+  "shots": {
+   "hero": {
+    "src": "/assets/beehiiv/results.webp",
+    "w": 1268,
+    "h": 1004,
+    "alt": "oopspam scan results for a beehiiv publication, with risky subscribers and Unsubscribe and Delete actions"
+   },
+   "jobs": {
+    "src": "/assets/activecampaign/scan-jobs.webp",
+    "w": 1600,
+    "h": 665,
+    "alt": "The Scan Jobs tab in oopspam showing a list scan in progress"
+   },
+   "s1": {
+    "src": "/assets/beehiiv/connect.webp",
+    "w": 1600,
+    "h": 892,
+    "alt": "The beehiiv card on the oopspam Integrations page with a Connect link"
+   },
+   "s2": {
+    "src": "/assets/beehiiv/lists.webp",
+    "w": 1600,
+    "h": 867,
+    "alt": "Selecting a beehiiv publication to scan in oopspam"
+   },
+   "s3": {
+    "src": "/assets/beehiiv/review.webp",
+    "w": 1280,
+    "h": 1516,
+    "alt": "Preview of a beehiiv publication before the scan, with optional risk criteria"
+   },
+   "s4": {
+    "src": "/assets/beehiiv/results.webp",
+    "w": 1268,
+    "h": 1004,
+    "alt": "beehiiv scan results with risky subscribers and Unsubscribe and Delete actions"
+   },
+   "risk": {
+    "src": "/assets/beehiiv/risk-criteria.webp",
+    "w": 1482,
+    "h": 832,
+    "alt": "Optional scan settings in oopspam for soft bounces and non-openers"
+   }
+  }
+ },
+ "emailoctopus": {
+  "slug": "emailoctopus",
+  "name": "EmailOctopus",
+  "list": "list",
+  "lists": "lists",
+  "title": "oopspam for EmailOctopus: Clean spammy and risky email lists",
+  "description": "Scan your EmailOctopus lists for spammy, risky and fake contacts with oopspam. Review what is flagged, then unsubscribe or delete it in EmailOctopus. No CSV exports.",
+  "apiKey": "In EmailOctopus, go to <b>Developer → API Keys</b> and create or copy a key (the integration uses the v2 API). Paste it into oopspam and click Connect.",
+  "guide": {
+   "url": "/blog/how-to-verify-and-clean-up-your-emailoctopus-email-list",
+   "title": "How to verify and clean up your EmailOctopus email list"
+  },
+  "shots": {
+   "hero": {
+    "src": "/assets/emailoctopus/results.webp",
+    "w": 1416,
+    "h": 1138,
+    "alt": "oopspam scan results for an EmailOctopus list, with risky contacts and Unsubscribe and Delete actions"
+   },
+   "jobs": {
+    "src": "/assets/activecampaign/scan-jobs.webp",
+    "w": 1600,
+    "h": 665,
+    "alt": "The Scan Jobs tab in oopspam showing a list scan in progress"
+   },
+   "s1": {
+    "src": "/assets/emailoctopus/connect.webp",
+    "w": 1600,
+    "h": 680,
+    "alt": "The EmailOctopus card on the oopspam Integrations page with a Connect button"
+   },
+   "s2": {
+    "src": "/assets/emailoctopus/lists.webp",
+    "w": 1430,
+    "h": 742,
+    "alt": "Selecting an EmailOctopus list to scan in oopspam"
+   },
+   "s3": {
+    "src": "/assets/emailoctopus/review.webp",
+    "w": 1430,
+    "h": 1554,
+    "alt": "A large EmailOctopus list loading and scanning in two steps"
+   },
+   "s4": {
+    "src": "/assets/emailoctopus/cleaned.webp",
+    "w": 1440,
+    "h": 726,
+    "alt": "An EmailOctopus list after the risky contacts were deleted"
+   },
+   "risk": {
+    "src": "/assets/emailoctopus/risk-criteria.webp",
+    "w": 1482,
+    "h": 832,
+    "alt": "Optional scan settings in oopspam for soft bounces and non-openers"
+   }
+  }
+ },
+ "brevo": {
+  "slug": "brevo",
+  "name": "Brevo",
+  "list": "list",
+  "lists": "lists",
+  "title": "oopspam for Brevo: Clean spammy and risky email lists",
+  "description": "Scan your Brevo lists for spammy, risky and fake contacts with oopspam. Review what is flagged, then unsubscribe or delete it in Brevo. No CSV exports.",
+  "apiKey": "In Brevo, go to <b>Account Settings → SMTP &amp; API</b> and create an API key. Paste it into oopspam and click Connect.",
+  "guide": {
+   "url": "/blog/how-to-verify-and-clean-up-your-brevo-email-list",
+   "title": "How to verify and clean up your Brevo email list"
+  },
+  "shots": {
+   "hero": {
+    "src": "/assets/brevo/results.webp",
+    "w": 1582,
+    "h": 1120,
+    "alt": "oopspam scan results for a Brevo list, with risky contacts and Unsubscribe and Delete actions"
+   },
+   "jobs": {
+    "src": "/assets/activecampaign/scan-jobs.webp",
+    "w": 1600,
+    "h": 665,
+    "alt": "The Scan Jobs tab in oopspam showing a list scan in progress"
+   },
+   "s1": {
+    "src": "/assets/brevo/connect.webp",
+    "w": 1600,
+    "h": 798,
+    "alt": "The Brevo card on the oopspam Integrations page with a Connect button"
+   },
+   "s2": {
+    "src": "/assets/brevo/lists.webp",
+    "w": 1578,
+    "h": 820,
+    "alt": "Selecting a Brevo list to scan in oopspam"
+   },
+   "s3": {
+    "src": "/assets/brevo/review.webp",
+    "w": 1600,
+    "h": 1213,
+    "alt": "Preview of the contacts in a Brevo list before the scan"
+   },
+   "s4": {
+    "src": "/assets/brevo/cleaned.webp",
+    "w": 1562,
+    "h": 792,
+    "alt": "A Brevo list after the risky contacts were unsubscribed"
+   },
+   "risk": {
+    "src": "/assets/brevo/risk-criteria.webp",
+    "w": 1482,
+    "h": 832,
+    "alt": "Optional scan settings in oopspam for soft bounces and non-openers"
+   }
+  }
+ }
+}

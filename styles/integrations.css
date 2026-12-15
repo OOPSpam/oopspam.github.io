@@ -76,6 +76,7 @@
 .zp .switch { display: inline-flex; border: 1px solid #000; border-radius: 999px; padding: 3px; gap: 2px; }
 .zp .switch button { min-height: 38px; padding: 0 .95rem; border: 0; border-radius: 999px; background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; color: #000; cursor: pointer; }
 .zp .switch button[aria-pressed="true"] { background: #000; color: #fff; }
+.zp .switch button[aria-pressed="true"] span { color: #fff !important; }
 .zp .switch button:not([aria-pressed="true"]):hover { background: var(--blush); }
 .zp .pause { width: 40px; height: 40px; border: 1px solid #000; border-radius: 50%; background: #fff; display: grid; place-items: center; cursor: pointer; padding: 0; }
 .zp .pause:hover { background: var(--blush); }
@@ -297,7 +298,7 @@
   .zp .station { display: block; }
   .zp .hero .cta { gap: .6rem; }
   .zp .hero .lede { font-size: 16px; line-height: 24px; }
-  .zp .zap-foot span + span { display: none; }
+  .zp .zap-foot { display: none; }
 }
 
 /* Flat printout: no Bulma card shadow; blush is what OOPSpam returns; the score is highlighted */
@@ -313,3 +314,55 @@
   .zp .station-3 .card-head .app, .zp .station-4 .card-head .app, .zp .step.m, .zp .station-4 .step { white-space: normal; }
   .zp .hero .cta .go { font-size: 16px; }
 }
+/* Zapier landing page: app search */
+.zp .app-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1rem; }
+.zp .app-search { flex: 1 1 18rem; min-height: 48px; padding: 0 1rem; border: 1px solid #000; border-radius: 10px; font: 17px 'Open Sans Regular', sans-serif; color: #000; background: #fff; }
+.zp .app-search:focus-visible { outline: 3px solid #000; outline-offset: 2px; }
+.zp .app-tools .switch { flex-wrap: wrap; border-radius: 14px; }
+.zp .apps a[hidden] { display: none; }
+@media (min-width: 1024px) { .zp ul.guides.cats { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+/* Real screenshots from our blog, framed as printed sheets */
+.zp .shot { margin: 1.5rem 0 0; max-width: 46rem; }
+.zp .shot .frame { border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #f9fafb; }
+.zp .shot img { display: block; width: 100%; height: auto; }
+.zp .shot figcaption { margin-top: .6rem; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 15px; line-height: 22px; color: var(--green) !important; }
+.zp .shot figcaption a { color: var(--green); }
+
+/* Guide cards: the article's own share image on top */
+.zp ul.guides a { padding: 0; overflow: hidden; gap: 0; justify-content: flex-start; }
+.zp ul.guides .img { display: block; aspect-ratio: 1200 / 630; background: #f9fafb; border-bottom: 1px solid #000; overflow: hidden; }
+.zp ul.guides .img img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.zp ul.guides .body { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; flex: 1; padding: 1.1rem 1.35rem 1.25rem; }
+.zp ul.guides.cats a { padding: 1.25rem 1.35rem; gap: 1.25rem; justify-content: space-between; }
+/* Zapier landing: app list pages */
+.zp .pager { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1rem; margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--rule); }
+.zp .pager button { min-height: 44px; padding: 0 1rem; border: 1px solid #000; border-radius: 10px; background: #fff; font: 15px 'Open Sans SemiBold', sans-serif; color: #000; cursor: pointer; }
+.zp .pager button:hover:not(:disabled) { background: var(--blush); }
+.zp .pager button:disabled { border-style: dashed; color: var(--muted); cursor: default; }
+.zp .pager .pos { font-size: 15px; color: var(--muted) !important; font-variant-numeric: tabular-nums; }
+.zp .pager[hidden] { display: none; }
+/* Setup steps: a drawn mock-up of each Zapier panel (printout style, not a screenshot) */
+.zp .mock { margin-top: 1.5rem; max-width: 30rem; border: 1px solid #000; border-radius: 12px; background: #fff; padding: 0 0 .9rem; font-size: 15px; line-height: 21px; }
+.zp .mock-head { display: flex; align-items: center; gap: .65rem; padding: .7rem .9rem; border-bottom: 1px dashed #000; margin-bottom: .75rem; }
+.zp .mock-head img, .zp .mock-head .glyph { width: 28px; height: 28px; flex: none; border-radius: 6px; object-fit: contain; }
+.zp .mock-head .glyph { display: grid; place-items: center; border: 1px solid #000; }
+.zp .mock-head .glyph svg { width: 16px; height: 16px; }
+.zp .mock-head p { min-width: 0; }
+.zp .mock-head .t { display: block; font-family: 'Open Sans Bold', sans-serif; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.zp .mock-head .s { display: block; font-size: 13px; line-height: 18px; color: var(--muted) !important; }
+.zp .mock-row { padding: 0 .9rem; margin-top: .55rem; }
+.zp .mock-l { display: block; font-family: 'Open Sans SemiBold', sans-serif; font-size: 13px; line-height: 18px; margin-bottom: .25rem; }
+.zp .mock-f { display: flex; align-items: center; gap: .5rem; min-height: 38px; padding: .3rem .55rem; border: 1px solid #cfc9c9; border-radius: 8px; background: #fff; font-size: 14px; }
+.zp .mock > .mock-f { margin: .45rem .9rem 0; }
+.zp .mock-f.is-empty { color: var(--muted) !important; font-family: 'Open Sans Italic', sans-serif; font-style: italic; }
+.zp .mock .chip { display: inline-flex; align-items: center; gap: .35rem; padding: .1rem .55rem; border-radius: 999px; background: var(--blush); border: 1px solid #e7c9c9; font-family: 'Open Sans SemiBold', sans-serif; font-size: 13px; }
+.zp .mock .chip img { width: 16px; height: 16px; }
+.zp .mock .radio { display: inline-flex; align-items: center; gap: .35rem; margin-right: .9rem; font-size: 14px; }
+.zp .mock .radio::before { content: ""; width: 14px; height: 14px; border: 1.5px solid #000; border-radius: 50%; box-sizing: border-box; }
+.zp .mock .radio.on::before { background: radial-gradient(#000 0 3px, #fff 3.5px); }
+.zp .mock-cap { padding: 0 .9rem; font-family: 'Open Sans SemiBold', sans-serif; font-size: 14px; }
+.zp .mock-foot { padding: .75rem .9rem 0; }
+.zp .mock .stamp { margin-top: 0; }
+.zp .shot.tall { max-width: 26rem; }
+.zp ol.setup .shot { max-width: 30rem; }
+@media (max-width: 768px) { .zp .lbl { white-space: normal; } .zp .zap-head .what { overflow: hidden; } }

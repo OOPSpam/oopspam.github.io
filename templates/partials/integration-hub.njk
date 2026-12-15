@@ -31,7 +31,7 @@
 {% set setup = {
   name: "your " + hubNoun + " app", triggerApp: "your " + hubNoun + " app", triggerStep: cat.trigger, triggerExact: false, item: cat.item,
   contentHint: "The message, comments or description field of the " + cat.item + ".", emailHint: "The sender's email address.",
-  noIP: false, context: cat.context, template: false,
+  noIP: false, context: cat.context, template: false, appImage: false, dest: cat.dest,
   zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "OOPSpam on Zapier"
 } %}
 {% set guides = [] %}
@@ -42,13 +42,14 @@
   "@type": "BreadcrumbList",
   "itemListElement": [
     { "@type": "ListItem", "position": 1, "name": "Integrations", "item": "https://www.oopspam.com/integrations/" },
-    { "@type": "ListItem", "position": 2, "name": "{{ hubName }}", "item": "https://www.oopspam.com{{ hubPath }}" }
+    { "@type": "ListItem", "position": 2, "name": "Zapier", "item": "https://www.oopspam.com/integrations/zapier/" },
+    { "@type": "ListItem", "position": 3, "name": "{{ hubName }}", "item": "https://www.oopspam.com{{ hubPath }}" }
   ]
 }
 </script>
 <main class="zp hub">
   <header class="wrap hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">{{ hubName }}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><a href="/integrations/zapier/">Zapier</a><span aria-hidden="true">/</span><span aria-current="page">{{ hubName }}</span></nav>
     <div class="hero-head">
       <h1>{{ hubTitle }}</h1>
       <div>
@@ -57,7 +58,7 @@
           <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
           <a class="go" href="#apps">Find your app{{ arr() }}</a>
         </div>
-        <p class="fine">40 free checks a month. No credit card.</p>
+        <p class="fine">40 free checks a month. No credit card. Not using Zapier? <a href="#alt-h">Other ways to run the check</a>.</p>
       </div>
     </div>
   </header>
@@ -75,9 +76,9 @@
 
   <section class="wrap block-gap" id="apps" aria-labelledby="apps-h">
     <h2 id="apps-h">Apps</h2>
-    <p class="lede">{{ hubApps.length }} of the {{ hubAllList.length }} {{ hubNoun }} apps on Zapier have a page here. They all work the same way; the full list is on the <a href="/integrations/">integrations page</a>.</p>
+    <p class="lede">{{ hubApps.length }} of the {{ hubAllList.length }} {{ hubNoun }} apps on Zapier have a page here. They all work the same way; the full list is on the <a href="/integrations/zapier/">Zapier integrations page</a>.</p>
     <div class="apps">
-      {% for app in hubApps %}<a href="/integrations/spam-protection-for-{{ app.slug }}"><img src="{{ app.image }}" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="name">{{ app.title }}</span>{% if app.slug in hubFeatured %}<span class="guide-tag">Setup notes</span>{% endif %}</span></a>
+      {% for app in hubApps %}<a href="/integrations/zapier/spam-protection-for-{{ app.slug }}"><img src="{{ app.image }}" alt="" width="32" height="32" loading="lazy" decoding="async"><span><span class="name">{{ app.title }}</span>{% if app.slug in hubFeatured %}<span class="guide-tag">Setup notes</span>{% endif %}</span></a>
       {% endfor %}
     </div>
   </section>
@@ -96,7 +97,7 @@
       <h2 id="close-h">Keep spam out of your {{ hubNoun }} Zaps.</h2>
       <div class="cta">
         <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
-        <a href="/integrations/">All integrations</a>
+        <a href="/integrations/zapier/">All Zapier integrations</a>
       </div>
       <p class="fine">40 free checks a month. No credit card.</p>
     </div>

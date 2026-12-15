@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zapier Spam Protection for {{ appsData1.length | string }} Apps | oopspam</title>
+  <meta name="description" content="Add the OOPSpam step to any Zap. Form, CRM, help desk, website and review apps get a 0–6 spam score, and a Filter stops spam before your next step.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/" />
+  <meta property="og:title" content="Zapier Spam Protection | oopspam" />
+  <meta property="og:description" content="Add the OOPSpam step to any Zap. A 0–6 spam score and a Filter stop spam before your next step." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  {% include "partials/headScript.njk" %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Integrations", "item": "https://www.oopspam.com/integrations/" },
+    { "@type": "ListItem", "position": 2, "name": "Zapier", "item": "https://www.oopspam.com/integrations/zapier/" }
+  ]
+}
+  </script>
+</head>
+<body>
+{% include "partials/navigation.njk" %}
+{% from "partials/zap-macros.njk" import arr %}
+{% set cat = integrationCategories.forms %}
+{% set flow = {
+  label: "Your app → OOPSpam → Filter → your next step",
+  item: cat.item, itemPlural: cat.itemPlural,
+  trigger: { app: "Your app", image: false, step: "New submission, lead or ticket" },
+  dest: cat.dest, examples: cat.examples, templateNote: ""
+} %}
+{% set setup = {
+  name: "your app", triggerApp: "your app", triggerStep: "New Form Submission", triggerExact: false, item: "message",
+  contentHint: "The message, comments or description field.", emailHint: "The sender's email address.",
+  noIP: false, context: cat.context, template: false,
+  appImage: false, dest: cat.dest,
+  zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "OOPSpam on Zapier",
+  shots: {
+    check: { src: "/assets/zapier/check-for-spam.webp", w: 816, h: 1326, alt: "The OOPSpam Check for Spam step in Zapier with Content, Context, Sender IP and Email mapped, and short-message and disposable-email blocking turned on", caption: "The OOPSpam step in Zapier, with example data mapped." },
+    filter: { src: "/assets/zapier/filter.webp", w: 810, h: 626, alt: "Filter by Zapier set to only continue if 2. Spam Score, Number, is less than 3", caption: "The Filter: only continue if Spam Score is less than 3." }
+  }
+} %}
+{% set guides = [] %}
+{% for k in ["common", "contextual", "vpn"] %}{% set _ = guides.push(integrationGuides.articles[k]) %}{% endfor %}
+{% set hubs = [["forms", "Forms and surveys"], ["crm", "CRM"], ["customer-support", "Customer support"], ["cms", "Website builders"], ["reviews", "Reviews"]] %}
+<main class="zp hub">
+  <header class="wrap hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">Zapier</span></nav>
+    <div class="hero-head">
+      <h1>Stop spam in your Zaps</h1>
+      <div>
+        <p class="lede">Add the <b>OOPSpam</b> step after any trigger. It works with {{ appsData1.length }} form, CRM, help desk, website and review apps on Zapier.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+          <a class="go" href="#apps">Find your app{{ arr() }}</a>
+        </div>
+        <p class="fine">40 free checks a month. No credit card.</p>
+      </div>
+    </div>
+  </header>
+
+  {% include "partials/zap-flow.njk" %}
+
+  <section class="wrap block-gap" aria-labelledby="cats-h">
+    <h2 id="cats-h">By category</h2>
+    <ul class="guides cats">
+      {% for h in hubs %}{% set c = integrationCategories[h[0]] %}{% set cnt = [] %}{% for app in appsData1 %}{% for x in app.categories %}{% if x.slug == h[0] %}{% set _ = cnt.push(1) %}{% endif %}{% endfor %}{% endfor %}
+      <li><a href="{{ c.hub.url }}"><span class="t">{{ h[1] }}</span><span class="k">{{ cnt.length }} apps · spam {{ c.itemPlural }}{{ arr() }}</span></a></li>
+      {% endfor %}
+    </ul>
+  </section>
+
+  {% include "partials/zap-setup.njk" %}
+
+  <section class="wrap block-gap" id="apps" aria-labelledby="apps-h">
+    <h2 id="apps-h">All Zapier apps</h2>
+    <div class="app-tools">
+      <label class="sr-only" for="app-q">Search apps</label>
+      <input id="app-q" class="app-search" type="search" placeholder="Search {{ appsData1.length }} apps" autocomplete="off">
+      <div class="switch" role="group" aria-label="Category">
+        <button type="button" data-cat="" aria-pressed="true">All</button>
+        {% for h in hubs %}<button type="button" data-cat="{{ h[0] }}" aria-pressed="false">{{ h[1] }}</button>{% endfor %}
+      </div>
+    </div>
+    <p class="fine" id="app-count" aria-live="polite">{{ appsData1.length }} apps</p>
+    <div class="apps" id="app-list">
+      {% for app in appsData1 | sort(false, false, 'title') %}<a href="/integrations/zapier/spam-protection-for-{{ app.slug }}" data-c="{% for c in app.categories %}{{ c.slug }} {% endfor %}"><img src="{{ app.image }}" alt="" width="32" height="32" loading="lazy" decoding="async"><span class="name">{{ app.title }}</span></a>
+      {% endfor %}
+    </div>
+    <nav class="pager" id="app-pager" aria-label="App list pages">
+      <button type="button" id="app-prev">Previous</button>
+      <span class="pos" id="app-pos"></span>
+      <button type="button" id="app-next">Next</button>
+    </nav>
+    <p class="fine" id="app-none" hidden>No app matches. Every app with a trigger works the same way: <a href="https://zapier.com/apps/oopspam/integrations">find it on Zapier</a>.</p>
+  </section>
+
+  {% set altName = false %}
+  {% include "partials/zap-alternatives.njk" %}
+  {% include "partials/zap-guides.njk" %}
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>Does my app need its own oopspam integration?</summary><p>No. Any app with a Zapier trigger works: the OOPSpam step reads the fields you map from that trigger.</p></details>
+      <details><summary>What does the OOPSpam step return?</summary><p>A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.</p></details>
+      <details><summary>Does it cost extra?</summary><p>oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.</p></details>
+      <details><summary>Does oopspam store the messages it checks?</summary><p>No, unless you turn on <b>Log submissions to oopspam</b> in the step. Then you can review them in your oopspam dashboard.</p></details>
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Keep spam out of your Zaps.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+        <a href="/integrations/">All integrations</a>
+      </div>
+      <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+  </section>
+</main>
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
+<script src="/scripts/integrations.js" defer></script>
+<script>
+  (function () {
+    var q = document.getElementById('app-q'), list = document.getElementById('app-list');
+    if (!q || !list) return;
+    var PER = 60, page = 0, cat = '', hits = [];
+    var items = Array.prototype.slice.call(list.querySelectorAll('a')), btns = document.querySelectorAll('[data-cat]');
+    var count = document.getElementById('app-count'), none = document.getElementById('app-none');
+    var pager = document.getElementById('app-pager'), prev = document.getElementById('app-prev'), next = document.getElementById('app-next'), pos = document.getElementById('app-pos');
+    var fmt = function (n) { return n.toLocaleString('en-US'); };
+    function filter() {
+      var t = q.value.trim().toLowerCase();
+      hits = items.filter(function (a) {
+        return (!t || a.textContent.toLowerCase().indexOf(t) > -1) && (!cat || (' ' + a.getAttribute('data-c')).indexOf(' ' + cat + ' ') > -1);
+      });
+      page = 0; show();
+    }
+    function show() {
+      var pages = Math.max(1, Math.ceil(hits.length / PER)), from = page * PER, to = Math.min(hits.length, from + PER);
+      items.forEach(function (a) { a.hidden = true; });
+      for (var i = from; i < to; i++) hits[i].hidden = false;
+      count.textContent = fmt(hits.length) + (hits.length === 1 ? ' app' : ' apps');
+      none.hidden = hits.length > 0;
+      pager.hidden = pages < 2;
+      pos.textContent = fmt(from + 1) + '–' + fmt(to) + ' of ' + fmt(hits.length);
+      prev.disabled = page === 0; next.disabled = page >= pages - 1;
+    }
+    function go(d) {
+      page += d; show();
+      var h = document.getElementById('apps-h');
+      if (h.getBoundingClientRect().top < 0) h.scrollIntoView({ block: 'start' });
+    }
+    prev.addEventListener('click', function () { go(-1); });
+    next.addEventListener('click', function () { go(1); });
+    q.addEventListener('input', filter);
+    for (var i = 0; i < btns.length; i++) btns[i].addEventListener('click', function () {
+      cat = this.getAttribute('data-cat');
+      for (var j = 0; j < btns.length; j++) btns[j].setAttribute('aria-pressed', btns[j] === this ? 'true' : 'false');
+      filter();
+    });
+    filter();
+  })();
+</script>
+</body>
+</html>

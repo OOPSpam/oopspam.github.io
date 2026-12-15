@@ -67,6 +67,6 @@
       </li>
     </ol>
     <p class="sr-only" role="status" data-k="status"></p>
-    <p class="zap-foot"><span>Example messages, not real data.</span>{% if flow.templateNote %}<span>{{ flow.templateNote }}</span>{% endif %}</p>
+    {% if flow.templateNote %}<p class="zap-foot"><span>{{ flow.templateNote }}</span></p>{% endif %}
   </div>
 </section>

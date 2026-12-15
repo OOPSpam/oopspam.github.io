@@ -110,7 +110,8 @@ gulp.task('build', function () {
                 appsData1: zapierApps,
                 integrationsHidden: Array.from(loadIntegrationsNoindex()).concat(Object.keys(loadIntegrationsCanonical())),
                 integrationCategories: readJson('integrations-categories.json', {}),
-                integrationGuides: readJson('integrations-guides.json', { articles: {}, hubs: {} })
+                integrationGuides: readJson('integrations-guides.json', { articles: {}, hubs: {} }),
+                listCleanup: readJson('list-cleanup.json', {})
             };
         }))
         // Renders template with nunjucks
@@ -133,6 +134,7 @@ gulp.task('sitemap', function () {
         './tools/*.html',
         './compare/*.html',
         './integrations/*.html',
+        './integrations/zapier/*.html',
         './reviews/*.html'
     ];
     const through2 = require('through2');
@@ -154,6 +156,8 @@ gulp.task('sitemap', function () {
 
 
 // ---- Zapier integration pages (/integrations/spam-protection-for-<app>) ----
+// Pages live under /integrations/zapier/. Cloudflare 301s the old /integrations/spam-protection-for-*
+// addresses there with one wildcard redirect rule.
 // Every page is rendered from data by `npx gulp integrationsBuild`:
 //   data/zapier-apps.json             apps from the Zapier API (saved by integrationsFetch)
 //   data/zapier-templates.json        each app's first OOPSpam Zap template, or null
@@ -165,7 +169,7 @@ gulp.task('sitemap', function () {
 //   data/integrations-renamed.json    old slug -> new slug, for apps Zapier renamed
 // `npx gulp integrationMulti` fetches the apps, then builds the pages, hubs and sitemap.
 const DATA_DIR = path.join(__dirname, 'data');
-const INTEGRATIONS_DIR = path.join(__dirname, 'integrations');
+const INTEGRATIONS_DIR = path.join(__dirname, 'integrations', 'zapier');
 function readJson(name, fallback) {
     const file = path.join(__dirname, 'data', name);
     return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
@@ -200,7 +204,7 @@ function integrationPageContext(app, d) {
     const content = d.content[app.slug] || null;
     const name = (content && content.name) || app.title;
     const tpl = d.templates[app.slug] || null;
-    const ownUrl = `${SITE_URL}/integrations/spam-protection-for-${app.slug}`;
+    const ownUrl = `${SITE_URL}/integrations/zapier/spam-protection-for-${app.slug}`;
     const zapierUrl = `https://zapier.com/apps/${app.slug}/integrations/oopspam`;
     const steps = tpl && tpl.steps || [];
     const trig = steps[0];
@@ -227,6 +231,8 @@ function integrationPageContext(app, d) {
         emailHint: content ? capitalise(content.emailHint) + '.' : `The sender's email address.`,
         noIP: !!(content && content.noIP),
         context: cat.context,
+        appImage: app.image,
+        dest: flow.dest,
         template: tpl ? { url: tpl.url, title: tpl.title } : null,
         zapierUrl
     };
@@ -234,12 +240,12 @@ function integrationPageContext(app, d) {
     faq.push(
         [`Does this delete spam from ${name}?`, `No. ${name} keeps every ${cat.item}. The Zap only decides what goes on to your other tools.`],
         ['What does the OOPSpam step return?', 'A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.'],
-        ['Does oopspam store the messages it checks?', 'No, unless you turn on <b>Log submissions to OOPSpam</b> in the step. Then you can review them in your oopspam dashboard.']
+        ['Does oopspam store the messages it checks?', 'No, unless you turn on <b>Log submissions to oopspam</b> in the step. Then you can review them in your oopspam dashboard.']
     );
     if (!content) faq.unshift(['Does it cost extra?', 'oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.']);
 
     const guideKeys = (d.guides.byApp[app.slug] || []).concat(d.guides.byCategory[catKey] || d.guides.byCategory.other);
-    const crumbs = [{ name: 'Integrations', item: `${SITE_URL}/integrations/` }];
+    const crumbs = [{ name: 'Integrations', item: `${SITE_URL}/integrations/` }, { name: 'Zapier', item: `${SITE_URL}/integrations/zapier/` }];
     if (hub) crumbs.push({ name: hub.name, item: SITE_URL + hub.url });
     crumbs.push({ name, item: ownUrl });
 
@@ -298,7 +304,7 @@ gulp.task('integrationsBuild', function (done) {
         const target = d.apps.find(a => a.slug === to);
         if (!target) continue;
         const file = `spam-protection-for-${from}.html`;
-        fs.writeFileSync(path.join(INTEGRATIONS_DIR, file), env.render('integration-moved.njk', { name: target.title, to: `${SITE_URL}/integrations/spam-protection-for-${to}` }));
+        fs.writeFileSync(path.join(INTEGRATIONS_DIR, file), env.render('integration-moved.njk', { name: target.title, to: `${SITE_URL}/integrations/zapier/spam-protection-for-${to}` }));
         keep.add(file);
     }
     const orphans = fs.readdirSync(INTEGRATIONS_DIR).filter(f => f.startsWith('spam-protection-for-') && !keep.has(f));

@@ -29,7 +29,7 @@
 {% include "partials/navigation.njk" %}
 <main class="zp">
   <header class="wrap hero">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a>{% if hub %}<span aria-hidden="true">/</span><a href="{{ hub.url }}">{{ hub.name }}</a>{% endif %}<span aria-hidden="true">/</span><span aria-current="page">{{ name }}</span></nav>
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><a href="/integrations/zapier/">Zapier</a>{% if hub %}<span aria-hidden="true">/</span><a href="{{ hub.url }}">{{ hub.name }}</a>{% endif %}<span aria-hidden="true">/</span><span aria-current="page">{{ name }}</span></nav>
     <div class="hero-head">
       <h1>Spam protection for {{ name }}</h1>
       <div>
@@ -75,7 +75,7 @@
       <h2 id="close-h">Keep spam out of your {{ name }} Zaps.</h2>
       <div class="cta">
         <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
-        {% if hub %}<a href="{{ hub.url }}">More {{ hub.noun }} apps</a>{% else %}<a href="/integrations/">All integrations</a>{% endif %}
+        {% if hub %}<a href="{{ hub.url }}">More {{ hub.noun }} apps</a>{% else %}<a href="/integrations/zapier/">All Zapier integrations</a>{% endif %}
       </div>
       <p class="fine">40 free checks a month. No credit card.</p>
     </div>

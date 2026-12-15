@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check form submissions from your website builder for spam in Zapier before they reach your inbox or CRM. Works with Squarespace, Wix, Webflow and more.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/website-builders" />
+  <meta property="og:title" content="Spam protection for Zapier Website Builder Integrations | oopspam" />
+  <meta property="og:description" content="Check form submissions from your website builder for spam in Zapier before they reach your inbox or CRM. Works with Squarespace, Wix, Webflow and more." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Spam protection for Zapier Website Builder Integrations | oopspam</title>
+  {% include "partials/headScript.njk" %}
+</head>
+<body>
+  {% include "partials/navigation.njk" %}
+  {% set hubCat = "cms" %}
+  {% set hubPath = "/integrations/zapier/website-builders" %}
+  {% set hubName = "Website builders" %}
+  {% set hubTitle = "Stop website form spam with Zapier" %}
+  {% set hubLead = "CAPTCHAs stop bots, but typed spam still gets through. Route submissions through Zapier and let oopspam decide what reaches you." %}
+  {% set hubNoun = "website builder" %}
+  {% set hubTrigger = "a new form submission from your site" %}
+  {% set hubFeatured = ["squarespace-forms","wix"] %}
+  {% set hubSpam %}<li>Contact-form sales pitches and fake partnership requests</li><li>Link drops and SEO spam</li><li>Newsletter sign-ups with disposable email addresses</li><li>Bot floods on public forms</li>{% endset %}
+  {% set hubFaq %}<details><summary>Will this stop my site’s own email notifications?</summary><p>No. Turn off the form’s built-in notification and let your Zap email you clean submissions instead.</p></details>
+<details><summary>Do I need to edit my site?</summary><p>No. The check runs in Zapier on submissions your site already sends there.</p></details>
+<details><summary>Can I block countries?</summary><p>Yes, if your builder’s trigger includes the visitor’s IP address. Map it to <b>Sender IP</b>, then use <b>Allow entries only from these countries</b> or <b>Block entries from these countries</b>.</p></details>{% endset %}
+  {% include "partials/integration-hub.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+  <script src="/scripts/integrations.js" defer></script>
+</body>
+</html>

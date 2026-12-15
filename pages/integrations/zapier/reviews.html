@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Check new reviews and comments for spam in Zapier before you publish, reply to or sync them.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/reviews" />
+  <meta property="og:title" content="Spam protection for Zapier Review Integrations | oopspam" />
+  <meta property="og:description" content="Check new reviews and comments for spam in Zapier before you publish, reply to or sync them." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Spam protection for Zapier Review Integrations | oopspam</title>
+  {% include "partials/headScript.njk" %}
+</head>
+<body>
+  {% include "partials/navigation.njk" %}
+  {% set hubCat = "reviews" %}
+  {% set hubPath = "/integrations/zapier/reviews" %}
+  {% set hubName = "Reviews" %}
+  {% set hubTitle = "Keep spam out of your reviews with Zapier" %}
+  {% set hubLead = "Spam reviews carry links and fake praise. Check each one with oopspam in your Zap before it reaches your site or your team." %}
+  {% set hubNoun = "review" %}
+  {% set hubTrigger = "a new review or comment" %}
+  {% set hubFeatured = [] %}
+  {% set hubSpam %}<li>Reviews that exist to drop a link</li><li>Fake or nonsense reviews</li><li>Comment spam in other languages</li><li>Reviews sent from disposable email addresses</li>{% endset %}
+  {% set hubFaq %}<details><summary>Can oopspam remove a review from a review site?</summary><p>No. It scores the review so your Zap can decide what to do, such as not publishing or syncing it.</p></details>
+<details><summary>Does it understand other languages?</summary><p>Yes. You can also use <b>Allow messages only in these languages</b> to flag reviews in languages you don’t expect.</p></details>
+<details><summary>What does the check return?</summary><p>A spam score from 0 to 6 plus a detailed report. Treat 3 and above as spam.</p></details>{% endset %}
+  {% include "partials/integration-hub.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+  <script src="/scripts/integrations.js" defer></script>
+</body>
+</html>

@@ -1,6 +1,6 @@
 {
   "forms": {
-    "hub": { "url": "/integrations/forms", "name": "Forms", "noun": "form" },
+    "hub": { "url": "/integrations/zapier/forms", "name": "Forms", "noun": "form" },
     "item": "submission", "itemPlural": "submissions", "trigger": "New Form Submission", "destShort": "your inbox or CRM",
     "dest": { "app": "Your next step", "step": "Email, CRM or Slack", "what": "Sends the submission on", "done": "Delivered" },
     "context": "Quote requests for our custom T-shirt printing shop",
@@ -10,7 +10,7 @@
     }
   },
   "crm": {
-    "hub": { "url": "/integrations/crm", "name": "CRM", "noun": "CRM" },
+    "hub": { "url": "/integrations/zapier/crm", "name": "CRM", "noun": "CRM" },
     "item": "lead", "itemPlural": "leads", "trigger": "New Lead", "destShort": "your sales team",
     "dest": { "app": "Your next step", "step": "Notify sales", "what": "Hands the lead to sales", "done": "Lead assigned" },
     "context": "Demo requests for our scheduling software for dental clinics",
@@ -20,7 +20,7 @@
     }
   },
   "customer-support": {
-    "hub": { "url": "/integrations/customer-support", "name": "Customer support", "noun": "support" },
+    "hub": { "url": "/integrations/zapier/customer-support", "name": "Customer support", "noun": "support" },
     "item": "ticket", "itemPlural": "tickets", "trigger": "New Ticket", "destShort": "your support team",
     "dest": { "app": "Your next step", "step": "Assign to an agent", "what": "Routes the ticket to an agent", "done": "Assigned" },
     "context": "Customer support for our online shoe store",
@@ -30,7 +30,7 @@
     }
   },
   "cms": {
-    "hub": { "url": "/integrations/website-builders", "name": "Website builders", "noun": "website builder" },
+    "hub": { "url": "/integrations/zapier/website-builders", "name": "Website builders", "noun": "website builder" },
     "item": "submission", "itemPlural": "submissions", "trigger": "New Form Submission", "destShort": "your inbox or CRM",
     "dest": { "app": "Your next step", "step": "Email, CRM or Slack", "what": "Sends the enquiry on", "done": "Delivered" },
     "context": "Table bookings and event enquiries for our restaurant",
@@ -40,7 +40,7 @@
     }
   },
   "reviews": {
-    "hub": { "url": "/integrations/reviews", "name": "Reviews", "noun": "review" },
+    "hub": { "url": "/integrations/zapier/reviews", "name": "Reviews", "noun": "review" },
     "item": "review", "itemPlural": "reviews", "trigger": "New Review", "destShort": "your team or site",
     "dest": { "app": "Your next step", "step": "Post to Slack", "what": "Shares the review", "done": "Shared" },
     "context": "Customer reviews of our running shoes",

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+  <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/bulma-pricingtable.min.css" />
   <link rel="stylesheet" href="/styles/main.min.css" />
@@ -105,7 +106,7 @@
           </div>
           <div class="column  is-one-third ">
             <div class="box">
-              <a tabindex="0" href="../activecampaign">
+              <a tabindex="0" href="/integrations/activecampaign">
                 <article class="media" height="320px">
                   <div class="media-left">
                     <figure class="image is-64x64">
@@ -128,7 +129,7 @@
           </div>
           <div class="column  is-one-third ">
             <div class="box">
-              <a tabindex="0" href="https://app.oopspam.com/Identity/Account/Register">
+              <a tabindex="0" href="/integrations/emailoctopus">
                 <article class="media" height="320px">
                   <div class="media-left">
                     <figure class="image is-64x64">
@@ -151,7 +152,7 @@
           </div>
           <div class="column  is-one-third ">
             <div class="box">
-              <a tabindex="0" href="https://app.oopspam.com/Identity/Account/Register">
+              <a tabindex="0" href="/integrations/mailchimp">
                 <article class="media" height="320px">
                   <div class="media-left">
                     <figure class="image is-64x64">
@@ -165,6 +166,52 @@
                       <p>
                         <strong>Mailchimp</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
                         <p>A direct dashboard integration by the oopspam team. Pull Mailchimp audiences into oopspam, review spammy and risky contacts, then unsubscribe or delete them.</p>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </a>
+            </div>
+          </div>
+          <div class="column  is-one-third ">
+            <div class="box">
+              <a tabindex="0" href="/integrations/brevo">
+                <article class="media" height="320px">
+                  <div class="media-left">
+                    <figure class="image is-64x64">
+                      <img src="https://app.oopspam.com/image/brevo.jpeg" alt="Brevo logo" icon/>
+                    </figure>
+                  </div>
+                  <div class="media-content is-clipped" style="display: -webkit-box;
+                    -webkit-line-clamp: 6;
+                    -webkit-box-orient: vertical; height: 160px;">
+                    <div class="content">
+                      <p>
+                        <strong>Brevo</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
+                        <p>A direct dashboard integration by the oopspam team. Connect Brevo with your API key, scan your lists for spammy and risky contacts, then act on the ones flagged.</p>
+                      </p>
+                    </div>
+                  </div>
+                </article>
+              </a>
+            </div>
+          </div>
+          <div class="column  is-one-third ">
+            <div class="box">
+              <a tabindex="0" href="/integrations/beehiiv">
+                <article class="media" height="320px">
+                  <div class="media-left">
+                    <figure class="image is-64x64">
+                      <img src="https://app.oopspam.com/image/beehiiv.svg" alt="beehiiv logo" icon/>
+                    </figure>
+                  </div>
+                  <div class="media-content is-clipped" style="display: -webkit-box;
+                    -webkit-line-clamp: 6;
+                    -webkit-box-orient: vertical; height: 160px;">
+                    <div class="content">
+                      <p>
+                        <strong>beehiiv</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
+                        <p>A direct dashboard integration by the oopspam team. Pull your beehiiv subscribers into oopspam and review spammy and risky contacts.</p>
                       </p>
                     </div>
                   </div>
@@ -197,7 +244,7 @@
           </div>
           <div class="column  is-one-third ">
             <div class="box">
-              <a tabindex="0" href="https://zapier.com/apps/oopspam/integrations">
+              <a tabindex="0" href="/integrations/zapier/">
                 <article class="media" height="320px">
                   <div class="media-left">
                     <figure class="image is-64x64">
@@ -265,6 +312,11 @@
               </a>
             </div>
           </div>
+        </div>
+
+        <h2 class="is-size-5 my-5">Community integrations</h2>
+        <p class="has-text-grey-dark mb-4">Community-built plugins, storefront apps and connector projects.</p>
+        <div class="columns is-multiline">
           <div class="column  is-one-third ">
             <div class="box">
               <a tabindex="0" href="https://plugins.craftcms.com/oopspam?craft5=">
@@ -279,7 +331,7 @@
                     -webkit-box-orient: vertical; height: 160px;">
                     <div class="content">
                       <p>
-                        <strong>Craft CMS</strong>  <span class="tag is-info is-light">unofficial</span>
+                        <strong>Craft CMS</strong> <span class="tag is-info is-light">unofficial</span>
                         <p>The unofficial Craft CMS plugin by Cloud Gray Pty Ltd. Add accessible, privacy-friendly spam protection to your Craft CMS website.</p>
                       </p>
                     </div>
@@ -288,11 +340,6 @@
               </a>
             </div>
           </div>
-        </div>
-
-        <h2 class="is-size-5 my-5">Community integrations</h2>
-        <p class="has-text-grey-dark mb-4">Community-built plugins, storefront apps and connector projects.</p>
-        <div class="columns is-multiline">
           <div class="column  is-one-third ">
             <div class="box">
               <a tabindex="0" href="https://apps.shopify.com/blogcomments">
@@ -364,49 +411,6 @@
           </div>
         </div>
       </div>
-      <div class="mb-5">
-        <h2 class="is-size-5 has-text-black ">Zapier integrations <small class="has-text-grey-dark" id="integration-count"></small></h2>
-        <p class="mt-3 has-text-black">Spam protection by category:
-          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/forms">Forms</a> ·
-          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/crm">CRM</a> ·
-          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/customer-support">Customer support</a> ·
-          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/website-builders">Website builders</a> ·
-          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/reviews">Reviews</a></p>
-        <br>
-        <div class="tags are-large">
-          <a href="javascript:void(0)" onclick="filter(event)" id="forms" class="filter button is-light tag">Forms & Surveys</a>
-          <a href="javascript:void(0)" onclick="filter(event)" id="customer-support" class="filter button is-light tag">Customer Support</a>
-          <a href="javascript:void(0)" onclick="filter(event)" id="reviews" class="filter button is-light tag">Reviews</a>
-        </div>
-      </div>
-      <div class="columns is-multiline">
-      
-        {% for app in appsData1 %}
-          <div class="column integration-box is-one-third {% for category in app.categories %}{{ category.slug }} {% endfor %}">
-            <div class="box">
-              <a tabindex="0" href="spam-protection-for-{{ app.slug }}">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="{{ app.image }}" alt="{{ app.title }} icon" width="64" height="64" loading="lazy" decoding="async">
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>{{ app.title }}</strong> <span class="tag is-danger is-light">Zapier</span> 
-                      <p>{{ app.description }}</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-        {% endfor %}
-</div>
 </div>
   </div>
 </div>
@@ -434,28 +438,7 @@
 </main >
   {% include "partials/footer.njk" %}
   {% include "partials/footerScript.njk" %}
-  <script>
-      function filter(src) {
-          src.preventDefault();
-          document.querySelectorAll('.filter').forEach(btn => btn.style.backgroundColor = "#f5f5f5");
-          document.querySelectorAll('.integration-box').forEach(int => int.classList.remove("is-hidden"));
-          const selectedCategory = src.currentTarget.id;
-            src.currentTarget.style.backgroundColor = "#fcdc56";
-            let count =  0;
-            document.querySelectorAll(".integration-box").forEach(function (box) {
-              if (!box.classList.contains(selectedCategory)) {
-                box.classList.add("is-hidden");
-              } else {
-                count ++;
-              }
-            })
-            document.querySelector("#integration-count").textContent = "(Total: "+ count+ ")";
-        return false;
-      }
-      document.addEventListener("DOMContentLoaded", function(){
-        document.querySelector("#integration-count").textContent =  "(Total: "+ document.querySelectorAll(".integration-box ").length + ")";
-    });
-  </script>
+
 </div>
 </body>
 

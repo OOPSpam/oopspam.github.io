@@ -1,8 +1,13 @@
 {#
   Annotated setup steps, in Zapier's own field labels. Needs `setup`:
-  { name, triggerStep, item, contentHint, emailHint, noIP, countries, context, template: {url, title} | null, zapierUrl }
+  { name, triggerStep, item, contentHint, emailHint, noIP, countries, context, template: {url, title} | null, zapierUrl,
+    appImage, dest: { app, image, step, done } (drawn step mock-ups), shots (optional screenshots: trigger, check, filter) }
 #}
 {% from "partials/zap-macros.njk" import arr, ring %}
+{% from "partials/zap-macros.njk" import glyph %}
+{% macro shot(x) %}<figure class="shot"><div class="frame"><img loading="lazy" decoding="async" src="{{ x.src }}" alt="{{ x.alt }}"{% if x.w %} width="{{ x.w }}" height="{{ x.h }}"{% endif %}></div><figcaption>{{ x.caption }}{% if x.guide %} <a href="{{ x.guide }}">From our guide</a>.{% endif %}</figcaption></figure>{% endmacro %}
+{% macro head(icon, title, sub) %}<div class="mock-head">{{ icon | safe }}<p><span class="t">{{ title }}</span>{% if sub %}<span class="s">{{ sub }}</span>{% endif %}</p></div>{% endmacro %}
+{% macro row(label, value, kind) %}<div class="mock-row"><span class="mock-l">{{ label }}</span><span class="mock-f{% if kind == 'empty' %} is-empty{% endif %}">{% if kind == 'chip' %}<span class="chip">{{ value }}</span>{% elif kind == 'radio' %}<span class="radio on">True</span><span class="radio">False</span>{% else %}{{ value }}{% endif %}</span></div>{% endmacro %}
 <section class="wrap block-gap" aria-labelledby="setup-h">
   <h2 id="setup-h">Set it up in four steps</h2>
   <p class="lede">You need a Zapier account and a free oopspam API key. The OOPSpam app asks for the key the first time you add it to a Zap.</p>
@@ -11,6 +16,13 @@
       <div class="step-main">
         <b>Trigger: {{ setup.triggerApp or setup.name }}</b>
         <p>Choose <span class="lbl">{{ setup.triggerStep }}</span>{% if setup.triggerExact %}{% else %} (or the closest trigger {{ setup.name }} offers){% endif %} and connect your account.</p>
+        {% if setup.shots and setup.shots.trigger %}{{ shot(setup.shots.trigger) }}{% else %}
+        <div class="mock" aria-hidden="true">
+          {{ head(('<img src="' + setup.appImage + '" alt="" width="28" height="28" loading="lazy">') if setup.appImage else glyph('app'), '1. ' + setup.triggerStep, setup.triggerApp or setup.name) }}
+          {{ row('App', setup.triggerApp or setup.name) }}
+          {{ row('Trigger event', setup.triggerStep) }}
+          {{ row('Account', 'Connected') }}
+        </div>{% endif %}
       </div>
       <p class="note"><span>Any trigger that brings in a message works.</span></p>
     </li>
@@ -31,14 +43,30 @@
           {% if not setup.noIP %}<li><span class="lbl">Block IP addresses from VPN Providers</span><span>Also <span class="lbl">Block IP addresses from Cloud Providers</span> for bots on servers.</span></li>
           <li><span class="lbl">Allow entries only from these countries</span><span>Or <span class="lbl">Block entries from these countries</span>. Both need Sender IP.</span></li>{% endif %}
         </ul>
+        {% if setup.shots and setup.shots.check %}{{ shot(setup.shots.check) }}{% else %}
+        <div class="mock" aria-hidden="true">
+          {{ head('<img src="/favicon.svg" alt="" width="28" height="28">', '2. Check for Spam', 'OOPSpam') }}
+          {{ row('Content', '1. Message', 'chip') }}
+          {{ row('Context', 'Enter text or insert data…', 'empty') }}
+          {% if setup.noIP %}{{ row('Sender IP', 'Not available', 'empty') }}{% else %}{{ row('Sender IP', '1. IP Address', 'chip') }}{% endif %}
+          {{ row('Email', '1. Email', 'chip') }}
+          {{ row('Block temporary/disposable emails', '', 'radio') }}
+        </div>{% endif %}
       </div>
-      <p class="note"><span>Nothing is stored unless you turn on <b>Log submissions to OOPSpam</b>.</span></p>
+      <p class="note"><span>Nothing is stored unless you turn on <b>Log submissions to oopspam</b>.</span></p>
     </li>
     <li>
       <div class="step-main">
         <b>Filter by Zapier</b>
-        <p>Add a Filter step after the check.</p>
-        <p class="filter-rule">Only continue if <span class="lbl">Score</span> <span>(Number) Less than</span> {{ ring(3) }}</p>
+        <p>Add a Filter step after the check: only continue if <span class="lbl">Spam Score</span> is less than 3.</p>
+        {% if setup.shots and setup.shots.filter %}{{ shot(setup.shots.filter) }}{% else %}
+        <div class="mock" aria-hidden="true">
+          {{ head(glyph('filter'), '3. Filter conditions', 'Filter by Zapier') }}
+          <p class="mock-cap">Only continue if</p>
+          <div class="mock-f"><span class="chip"><img src="/favicon.svg" alt="" width="16" height="16"> 2. Spam Score</span></div>
+          <div class="mock-f">(Number) Less than</div>
+          <div class="mock-f">3</div>
+        </div>{% endif %}
       </div>
       <p class="note"><span>Scores run from 0 to 6. We recommend treating 3 and above as spam.</span></p>
     </li>
@@ -46,6 +74,11 @@
       <div class="step-main">
         <b>Your next step</b>
         <p>Send the {{ setup.item }} wherever it went before: your inbox, CRM, Slack or a sheet. It only runs for messages that passed the Filter.</p>
+        {% if setup.dest %}<div class="mock" aria-hidden="true">
+          {{ head(('<img src="' + setup.dest.image + '" alt="" width="28" height="28" loading="lazy">') if setup.dest.image else glyph('dest'), '4. ' + setup.dest.step, setup.dest.app) }}
+          {{ row('Runs when', 'The Filter passes') }}
+          <p class="mock-foot"><span class="stamp pass"><span>{{ setup.dest.done }}</span></span></p>
+        </div>{% endif %}
       </div>
       <p class="note"><span>Want a record of spam too? Add a Path instead of a Filter.</span></p>
     </li>
