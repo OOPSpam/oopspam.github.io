@@ -1,0 +1,72 @@
+{#
+  The pipeline band: the reader's Zap across the page, with an example message running through it.
+  Needs `flow`: { label, trigger: {app, image, step}, dest: {app, image, step, done}, examples: {spam, real}, item }
+  Each example: { src, msg, email, score, why }
+#}
+{% from "partials/zap-macros.njk" import ring, glyph %}
+{% set ex = flow.examples.spam %}
+<section class="band wrap" aria-labelledby="zap-label">
+  <div class="zap is-spam no-js" data-zap data-examples='{{ flow.examples | dump }}'>
+    <div class="zap-head">
+      <p class="what" id="zap-label"><b class="tag">Zap</b>{{ flow.label }}</p>
+      <div class="zap-tools">
+        <div class="switch" role="group" aria-label="Example message">
+          <button type="button" data-show="spam" aria-pressed="true">Spam</button>
+          <button type="button" data-show="real" aria-pressed="false">Real<span class="d"> {{ flow.item }}</span></button>
+        </div>
+        <button type="button" class="pause" aria-pressed="false" aria-label="Pause the example">
+          <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 V 11.5 M10 2.5 V 11.5" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 L 11.5 7 L 4 11.5 Z" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+    <ol class="stations">
+      <li class="station station-1">
+        <div class="card">
+          <div class="card-head">{% if flow.trigger.image %}<img src="{{ flow.trigger.image }}" alt="" width="32" height="32" decoding="async">{% else %}{{ glyph('app') }}{% endif %}<p><span class="app">{{ flow.trigger.app }}</span><span class="step">{{ flow.trigger.step }}</span></p></div>
+          <div class="card-body">
+            <p class="meta" data-k="src">{{ ex.src }}</p>
+            <p class="msg" data-k="msg">{{ ex.msg }}</p>
+            <p class="meta" data-k="email">{{ ex.email }}</p>
+          </div>
+        </div>
+        <p class="note"><span>A new {{ flow.item }} starts the Zap.</span></p>
+      </li>
+      <li class="wire wire-1" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-2">
+        <div class="card">
+          <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">OOPSpam</span><span class="step">Check for Spam</span></p></div>
+          <div class="card-body">
+            <p class="scorebox">Score {{ ring(ex.score) }}<span class="of">of 6</span></p>
+            <p class="why" data-k="why">{{ ex.why }}</p>
+          </div>
+        </div>
+        <p class="note"><span>Checks the message and the sender, and returns a score.</span></p>
+      </li>
+      <li class="wire wire-2" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-3">
+        <div class="card">
+          <div class="card-head">{{ glyph('filter') }}<p><span class="app">Filter by Zapier</span><span class="step d">Only continue if…</span><span class="step m">Only if Score is less than 3</span></p></div>
+          <div class="card-body">
+            <p class="rule">Score is less than 3</p>
+            <p class="stamp stop" data-k="gate"><span>Stopped here</span></p>
+          </div>
+        </div>
+        <p class="note"><span>3 or more is spam. The Zap ends here for it.</span></p>
+      </li>
+      <li class="wire wire-3" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-4">
+        <div class="card">
+          <div class="card-head">{% if flow.dest.image %}<img src="{{ flow.dest.image }}" alt="" width="32" height="32" decoding="async">{% else %}{{ glyph('dest') }}{% endif %}<p><span class="app">{{ flow.dest.app }}</span><span class="step">{{ flow.dest.step }}</span></p></div>
+          <div class="card-body">
+            <p class="rule">{{ flow.dest.what }}</p>
+            <p class="stamp idle" data-k="out" data-done="{{ flow.dest.done }}"><span>Nothing sent</span></p>
+          </div>
+        </div>
+        <p class="note"><span>Only real {{ flow.itemPlural }} get this far.</span></p>
+      </li>
+    </ol>
+    <p class="sr-only" role="status" data-k="status"></p>
+    <p class="zap-foot"><span>Example messages, not real data.</span>{% if flow.templateNote %}<span>{{ flow.templateNote }}</span>{% endif %}</p>
+  </div>
+</section>

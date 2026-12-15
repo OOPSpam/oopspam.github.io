@@ -1,0 +1,10 @@
+{# Related articles. Needs `guides`: [{url, title, kind}] #}
+{% from "partials/zap-macros.njk" import arr %}
+{% if guides and guides.length %}
+<section class="wrap block-gap" aria-labelledby="guides-h">
+  <h2 id="guides-h">Guides</h2>
+  <ul class="guides">
+    {% for g in guides %}<li><a href="{{ g.url }}"><span class="t">{{ g.title }}</span><span class="k">{{ g.kind }}{{ arr() }}</span></a></li>{% endfor %}
+  </ul>
+</section>
+{% endif %}

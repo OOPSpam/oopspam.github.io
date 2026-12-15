@@ -1,0 +1,28 @@
+{# Other ways to run the same check. Optional `altName`: the app name, for the lead sentence. #}
+{% from "partials/zap-macros.njk" import arr %}
+<section class="wrap block-gap" aria-labelledby="alt-h">
+  <h2 id="alt-h">Not on Zapier?</h2>
+  <p class="lede">The same check runs in other automation tools{% if altName %} that connect to {{ altName }}{% endif %}, or straight from your own code.</p>
+  <div class="routes">
+    <div class="route">
+      <p class="name">Make<small>Official oopspam app</small></p>
+      <p>Add the oopspam module after your trigger in a scenario, then a filter on the score.</p>
+      <p class="links"><a class="go" href="https://www.make.com/en/register?promo=oopspam-anti-spam-app-partner-program" rel="noopener">Open Make{{ arr() }}</a><a href="https://help.oopspam.com/other-integrations/make/">Setup guide</a></p>
+    </div>
+    <div class="route">
+      <p class="name">n8n<small>Verified oopspam node</small></p>
+      <p>Drop the oopspam node into a workflow and route spam with an If node.</p>
+      <p class="links"><a class="go" href="https://n8n.io/integrations/oopspam/" rel="noopener">oopspam on n8n{{ arr() }}</a></p>
+    </div>
+    <div class="route">
+      <p class="name">API<small>For your own backend</small></p>
+      <p>One request with the message, email and IP returns the same 0–6 score.</p>
+      <p class="links"><a class="go" href="/spam-detection-api">Spam detection API{{ arr() }}</a></p>
+    </div>
+    <div class="route">
+      <p class="name">WordPress<small>Plugin</small></p>
+      <p>If your forms run on WordPress, the plugin checks them before anything reaches a Zap.</p>
+      <p class="links"><a class="go" href="/wordpress">WordPress plugin{{ arr() }}</a></p>
+    </div>
+  </div>
+</section>

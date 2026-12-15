@@ -366,6 +366,12 @@
       </div>
       <div class="mb-5">
         <h2 class="is-size-5 has-text-black ">Zapier integrations <small class="has-text-grey-dark" id="integration-count"></small></h2>
+        <p class="mt-3 has-text-black">Spam protection by category:
+          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/forms">Forms</a> ·
+          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/crm">CRM</a> ·
+          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/customer-support">Customer support</a> ·
+          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/website-builders">Website builders</a> ·
+          <a class="has-text-black" style="text-decoration: underline;" href="/integrations/reviews">Reviews</a></p>
         <br>
         <div class="tags are-large">
           <a href="javascript:void(0)" onclick="filter(event)" id="forms" class="filter button is-light tag">Forms & Surveys</a>
@@ -382,7 +388,7 @@
                 <article class="media" height="320px">
                   <div class="media-left">
                     <figure class="image is-64x64">
-                      <img src="{{ app.image }}" alt="{{ app.title }} icon">
+                      <img src="{{ app.image }}" alt="{{ app.title }} icon" width="64" height="64" loading="lazy" decoding="async">
                     </figure>
                   </div>
                   <div class="media-content is-clipped" style="display: -webkit-box;

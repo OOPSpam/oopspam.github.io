@@ -1,0 +1,89 @@
+{% from "partials/zap-macros.njk" import arr %}<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ page.title }}</title>
+  <meta name="description" content="{{ page.description }}">
+  <link rel="canonical" href="{{ page.canonical }}" />
+  {% if page.noindex %}<meta name="robots" content="noindex, follow" />
+  {% endif %}<meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="{{ page.url }}" />
+  <meta property="og:title" content="{{ page.title }}" />
+  <meta property="og:description" content="{{ page.description }}" />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  {% include "partials/headScript.njk" %}
+  <script type="application/ld+json">
+{{ page.breadcrumbs | dump(2) | safe }}
+  </script>
+</head>
+<body>
+{% include "partials/navigation.njk" %}
+<main class="zp">
+  <header class="wrap hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a>{% if hub %}<span aria-hidden="true">/</span><a href="{{ hub.url }}">{{ hub.name }}</a>{% endif %}<span aria-hidden="true">/</span><span aria-current="page">{{ name }}</span></nav>
+    <div class="hero-head">
+      <h1>Spam protection for {{ name }}</h1>
+      <div>
+        <p class="lede">Add the <b>OOPSpam</b> step to your {{ name }} Zap. Every {{ cat.item }} gets a spam score, and a Filter lets only real {{ cat.itemPlural }} through to {{ cat.destShort }}.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+          {% if template %}<a class="go" href="{{ template.url }}" rel="noopener">Open the Zap template{{ arr() }}</a>{% else %}<a class="go" href="{{ zapierUrl }}" rel="noopener">Connect on Zapier{{ arr() }}</a>{% endif %}
+        </div>
+        <p class="fine">40 free checks a month. No credit card.</p>
+      </div>
+    </div>
+  </header>
+
+  {% include "partials/zap-flow.njk" %}
+  {% include "partials/zap-setup.njk" %}
+
+  {% if content %}
+  <section class="wrap block-gap" aria-labelledby="native-h">
+    <div class="native">
+      <h2 id="native-h">{{ content.heading }}</h2>
+      <div>
+        {% for p in content.native %}<p>{{ p | safe }}</p>{% endfor %}
+        <p class="updated">Last updated {{ content.updated }}</p>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  {% set altName = name %}
+  {% include "partials/zap-alternatives.njk" %}
+  {% include "partials/zap-guides.njk" %}
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      {% for q in faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] | safe }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Keep spam out of your {{ name }} Zaps.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+        {% if hub %}<a href="{{ hub.url }}">More {{ hub.noun }} apps</a>{% else %}<a href="/integrations/">All integrations</a>{% endif %}
+      </div>
+      <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+  </section>
+</main>
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
+<script src="/scripts/integrations.js" defer></script>
+</body>
+</html>

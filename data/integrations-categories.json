@@ -1,0 +1,62 @@
+{
+  "forms": {
+    "hub": { "url": "/integrations/forms", "name": "Forms", "noun": "form" },
+    "item": "submission", "itemPlural": "submissions", "trigger": "New Form Submission", "destShort": "your inbox or CRM",
+    "dest": { "app": "Your next step", "step": "Email, CRM or Slack", "what": "Sends the submission on", "done": "Delivered" },
+    "context": "Quote requests for our custom T-shirt printing shop",
+    "examples": {
+      "spam": { "src": "Contact form", "msg": "We can get your website to page one of Google in 30 days. Reply for a free SEO audit.", "email": "rankfast@mailtemp.example", "score": 6, "why": "SEO pitch from a disposable inbox" },
+      "real": { "src": "Contact form", "msg": "Hi, could you send a quote for 40 printed hoodies by the end of March?", "email": "dana@harbourcafe.example", "score": 0, "why": "Clean message and a trusted email" }
+    }
+  },
+  "crm": {
+    "hub": { "url": "/integrations/crm", "name": "CRM", "noun": "CRM" },
+    "item": "lead", "itemPlural": "leads", "trigger": "New Lead", "destShort": "your sales team",
+    "dest": { "app": "Your next step", "step": "Notify sales", "what": "Hands the lead to sales", "done": "Lead assigned" },
+    "context": "Demo requests for our scheduling software for dental clinics",
+    "examples": {
+      "spam": { "src": "New lead", "msg": "Double your crypto in 7 days with our trading signals. Message me on WhatsApp now.", "email": "profit.now@tempinbox.example", "score": 6, "why": "Scam pattern and a disposable email" },
+      "real": { "src": "New lead", "msg": "We have 12 clinics and want to see the team plan. Can we book a demo next week?", "email": "j.lee@northwind.example", "score": 1, "why": "On-topic request from a trusted domain" }
+    }
+  },
+  "customer-support": {
+    "hub": { "url": "/integrations/customer-support", "name": "Customer support", "noun": "support" },
+    "item": "ticket", "itemPlural": "tickets", "trigger": "New Ticket", "destShort": "your support team",
+    "dest": { "app": "Your next step", "step": "Assign to an agent", "what": "Routes the ticket to an agent", "done": "Assigned" },
+    "context": "Customer support for our online shoe store",
+    "examples": {
+      "spam": { "src": "New ticket", "msg": "Your store account will be suspended. Verify your details here within 24 hours.", "email": "alert@secure-verify.example", "score": 6, "why": "Phishing pattern, sender on blocklists" },
+      "real": { "src": "New ticket", "msg": "My order 4821 arrived with the wrong size. Can I swap it for a 42?", "email": "sam.ortiz@fastmail.example", "score": 0, "why": "Clean message and a trusted email" }
+    }
+  },
+  "cms": {
+    "hub": { "url": "/integrations/website-builders", "name": "Website builders", "noun": "website builder" },
+    "item": "submission", "itemPlural": "submissions", "trigger": "New Form Submission", "destShort": "your inbox or CRM",
+    "dest": { "app": "Your next step", "step": "Email, CRM or Slack", "what": "Sends the enquiry on", "done": "Delivered" },
+    "context": "Table bookings and event enquiries for our restaurant",
+    "examples": {
+      "spam": { "src": "Website form", "msg": "Hello, I noticed a few errors on your website. Can I send you a quote for a redesign?", "email": "webfix.offers@mailtemp.example", "score": 5, "why": "Cold pitch, sender on spam blocklists" },
+      "real": { "src": "Website form", "msg": "Do you have a table for six on Saturday at 7pm? One of us is vegan.", "email": "maria@northwind.example", "score": 0, "why": "Clean message and a trusted email" }
+    }
+  },
+  "reviews": {
+    "hub": { "url": "/integrations/reviews", "name": "Reviews", "noun": "review" },
+    "item": "review", "itemPlural": "reviews", "trigger": "New Review", "destShort": "your team or site",
+    "dest": { "app": "Your next step", "step": "Post to Slack", "what": "Shares the review", "done": "Shared" },
+    "context": "Customer reviews of our running shoes",
+    "examples": {
+      "spam": { "src": "New review", "msg": "Great product!!! Huge discounts on designer watches at our store, link in profile.", "email": "deals4u@tempinbox.example", "score": 6, "why": "Promotional link, unrelated to the product" },
+      "real": { "src": "New review", "msg": "Fast delivery and the fit is spot on. Ordering a second pair for trail runs.", "email": "lee.k@fastmail.example", "score": 0, "why": "On-topic review from a trusted email" }
+    }
+  },
+  "other": {
+    "hub": null,
+    "item": "entry", "itemPlural": "entries", "trigger": "New Entry", "destShort": "your other tools",
+    "dest": { "app": "Your next step", "step": "Email, CRM or Slack", "what": "Sends the entry on", "done": "Delivered" },
+    "context": "Enquiries about our accounting services for small businesses",
+    "examples": {
+      "spam": { "src": "New entry", "msg": "We can get your website to page one of Google in 30 days. Reply for a free SEO audit.", "email": "rankfast@mailtemp.example", "score": 6, "why": "SEO pitch from a disposable inbox" },
+      "real": { "src": "New entry", "msg": "Could you help us set up payroll for five employees from next month?", "email": "dana@harbourcafe.example", "score": 0, "why": "Clean message and a trusted email" }
+    }
+  }
+}

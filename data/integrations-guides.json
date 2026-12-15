@@ -1,0 +1,32 @@
+{
+  "articles": {
+    "typeform": { "url": "/blog/typeform-form-spam", "title": "Stop spam on Typeform using Zapier and oopspam", "kind": "Step-by-step guide" },
+    "webflow": { "url": "/blog/webflow-contactform-spam", "title": "Stop spam on Webflow contact forms using Zapier", "kind": "Step-by-step guide" },
+    "netlify": { "url": "/blog/netlify-contactform-spam", "title": "Stop spam on Netlify forms using Zapier", "kind": "Step-by-step guide" },
+    "hubspot": { "url": "/blog/hubspot-contactform-spam", "title": "Stop spam on HubSpot forms using Zapier", "kind": "Step-by-step guide" },
+    "jotform": { "url": "/blog/stop-spam-on-jotform-using-zapier-and-oopspam", "title": "Stop spam on Jotform using Zapier and oopspam", "kind": "Step-by-step guide" },
+    "embedded": { "url": "/blog/add-spam-protection-to-embedded-forms-using-oopspam-and-zapier", "title": "Add spam protection to embedded forms with Zapier", "kind": "Guide" },
+    "disposable": { "url": "/blog/how-to-block-disposable-and-fake-emails-from-entering-your-crm-via-zapier", "title": "Block disposable and fake emails from entering your CRM via Zapier", "kind": "Guide" },
+    "vpn": { "url": "/blog/how-to-block-ips-from-vpn-and-cloud-providers-in-zapier", "title": "Block IPs from VPN and cloud providers in Zapier", "kind": "Guide" },
+    "language": { "url": "/blog/how-to-automatically-block-spam-form-submissions-in-zapier-based-on-language", "title": "Block spam in Zapier by language", "kind": "Guide" },
+    "contextual": { "url": "/blog/stop-off-topic-submissions-in-zapier-using-contextual-spam-detection", "title": "Stop off-topic submissions in Zapier with contextual detection", "kind": "Guide" },
+    "costs": { "url": "/blog/how-to-reduce-zapier-costs-by-filtering-spam-from-your-contact-forms", "title": "Reduce Zapier costs by filtering spam from contact forms", "kind": "Guide" },
+    "common": { "url": "/blog/5-common-spam-problems-in-zapier-how-to-fix-them", "title": "5 common spam problems in Zapier and how to fix them", "kind": "Guide" }
+  },
+  "byApp": { "typeform": ["typeform"], "webflow": ["webflow"], "netlify": ["netlify"], "jotform": ["jotform"], "hubspot": ["hubspot"] },
+  "byCategory": {
+    "forms": ["embedded", "contextual", "common"],
+    "crm": ["disposable", "vpn", "common"],
+    "customer-support": ["vpn", "costs", "common"],
+    "cms": ["embedded", "costs", "contextual"],
+    "reviews": ["contextual", "language", "common"],
+    "other": ["common", "contextual", "vpn"]
+  },
+  "hubs": {
+    "forms": ["embedded", "typeform", "jotform"],
+    "crm": ["disposable", "hubspot", "vpn"],
+    "customer-support": ["vpn", "costs", "common"],
+    "cms": ["webflow", "netlify", "embedded"],
+    "reviews": ["contextual", "language", "common"]
+  }
+}

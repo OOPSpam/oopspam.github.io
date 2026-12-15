@@ -86,6 +86,12 @@ function addSeoTags(html, relPath) {
 // Zapier apps listed on /integrations/. Saved by the integrationMulti task so that
 // `gulp build` can render the full list without calling the Zapier API.
 const ZAPIER_APPS_FILE = path.join(__dirname, 'data', 'zapier-apps.json');
+
+// Zapier's imgix host (zapier-images.imgix.net) now answers most hotlinked logos with
+// HTTP 402. The same files are served from cdn.zapier.com, so always point there.
+function zapierImg(url) {
+    return (url || '').replace(/^https:\/\/zapier-images\.imgix\.net(\/storage\/[^?]+).*$/, 'https://cdn.zapier.com$1');
+}
 function loadZapierApps() {
     if (!fs.existsSync(ZAPIER_APPS_FILE)) {
         console.warn('[build] data/zapier-apps.json not found: /integrations/ will have no Zapier apps');
@@ -100,7 +106,12 @@ gulp.task('build', function () {
     return gulp.src('pages/**/*.+(html|nunjucks)')
         // Data for templates (the Zapier app list on pages/integrations/index.html)
         .pipe(data(function () {
-            return { appsData1: zapierApps };
+            return {
+                appsData1: zapierApps,
+                integrationsHidden: Array.from(loadIntegrationsNoindex()).concat(Object.keys(loadIntegrationsCanonical())),
+                integrationCategories: readJson('integrations-categories.json', {}),
+                integrationGuides: readJson('integrations-guides.json', { articles: {}, hubs: {} })
+            };
         }))
         // Renders template with nunjucks
         .pipe(nunjucksRender({
@@ -114,6 +125,7 @@ gulp.task('build', function () {
         .pipe(gulp.dest('./'))
 });
 
+
 // Generate Sitemap.xml
 gulp.task('sitemap', function () {
     var sources = [
@@ -123,7 +135,16 @@ gulp.task('sitemap', function () {
         './integrations/*.html',
         './reviews/*.html'
     ];
+    const through2 = require('through2');
     return gulp.src(sources, { base: './' })
+        // Leave out pages that ask search engines not to index them
+        .pipe(through2.obj(function (file, enc, cb) {
+            const html = file.contents.toString('utf8');
+            if (/<meta name="robots" content="noindex/i.test(html)) return cb();
+            const canon = html.match(/<link[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i);
+            if (canon && canon[1] !== canonicalUrlFor(file.relative)) return cb();
+            cb(null, file);
+        }))
         .pipe(sitemap({
             siteUrl: 'https://www.oopspam.com'
         }))
@@ -131,478 +152,213 @@ gulp.task('sitemap', function () {
         .pipe(gulp.dest('./'))
 });
 
-gulp.task('integrationMulti', async function () {
-    try {
-        const clientId = process.env.CLIENT_ID;
-        console.log('Starting integrationMulti task');
 
-        let integrations = [];
+// ---- Zapier integration pages (/integrations/spam-protection-for-<app>) ----
+// Every page is rendered from data by `npx gulp integrationsBuild`:
+//   data/zapier-apps.json             apps from the Zapier API (saved by integrationsFetch)
+//   data/zapier-templates.json        each app's first OOPSpam Zap template, or null
+//   data/integrations-categories.json wording and example messages per Zapier category
+//   data/integrations-content.json    hand-written sections for some apps
+//   data/integrations-guides.json     blog guides shown on the pages and hubs
+//   data/integrations-noindex.json    apps whose page asks search engines not to index it
+//   data/integrations-canonical.json  apps whose page points to one of our own pages instead
+//   data/integrations-renamed.json    old slug -> new slug, for apps Zapier renamed
+// `npx gulp integrationMulti` fetches the apps, then builds the pages, hubs and sitemap.
+const DATA_DIR = path.join(__dirname, 'data');
+const INTEGRATIONS_DIR = path.join(__dirname, 'integrations');
+function readJson(name, fallback) {
+    const file = path.join(__dirname, 'data', name);
+    return fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : fallback;
+}
+const writeJson = (name, value) => fs.writeFileSync(path.join(DATA_DIR, name), JSON.stringify(value, null, 1) + '\n');
+function loadIntegrationsNoindex() { return new Set(readJson('integrations-noindex.json', [])); }
+function loadIntegrationsCanonical() { return readJson('integrations-canonical.json', {}); }
 
-        async function generatePagesFor(category, page) {
-            console.log(`Generating pages for category: ${category}, page: ${page}`);
-            const url = `https://api.zapier.com/v1/apps?client_id=${clientId}&category=${category}&page=${page}`;
-            
-            const response = await requestPromise(url);
-            if (response.statusCode !== 200) {
-                throw new Error(`Failed to fetch data from Zapier API: ${response.statusCode}`);
-            }
+const HUB_CATEGORIES = ['forms', 'crm', 'customer-support', 'cms', 'reviews'];
+function categoryOf(app) {
+    return (app.categories || []).map(c => c.slug).find(c => HUB_CATEGORIES.includes(c)) || 'other';
+}
 
-            const responseFromZapier = JSON.parse(response.body);
-            integrations.push(...responseFromZapier.objects);
+function integrationNunjucks() {
+    const env = new nunjucksRender.nunjucks.Environment(new nunjucksRender.nunjucks.FileSystemLoader(path.join(__dirname, 'templates')), { autoescape: true });
+    return env;
+}
 
-            console.log(`Processing ${responseFromZapier.objects.length} apps for ${category}`);
-
-            for (const app of responseFromZapier.objects) {
-                await processApp(app);
-            }
-        }
-
-        async function processApp(app) {
-            console.log(`Processing app: ${app.title}`);
-            const fileName = `spam-protection-for-${app.slug}.html`;
-            const filePath = path.join('./integrations', fileName);
-
-            // Check if the file already exists
-            if (fs.existsSync(filePath)) {
-                console.log(`File already exists for ${app.title}. Skipping.`);
-                return;
-            }
-
-            let templates = app.links['mutual:zap_templates'].replace("referer=None", `client_id=${clientId}`);
-
-            let retries = 3;
-            while (retries > 0) {
-                try {
-                    const getTemplate = syncRequest('GET', templates);
-                    if (getTemplate.statusCode === 429) {
-                        console.log(`Rate limited when processing ${app.title}. Retrying in 6 seconds...`);
-                        await delay(6000);
-                        retries--;
-                        continue;
-                    }
-                    if (getTemplate.statusCode !== 200) {
-                        throw new Error(`Failed to fetch template: ${getTemplate.statusCode}`);
-                    }
-
-                    const responseBody = getTemplate.getBody('utf8');
-                    let templateData = { htmlContent: "", url: "", title: "" };
-
-                    if (responseBody && responseBody.trim() !== '') {
-                        const template = JSON.parse(responseBody);
-                        if (template && Array.isArray(template) && template.length > 0 && template[0].steps) {
-                            templateData = processTemplate(template[0]);
-                        }
-                    }
-
-                    const htmlContent = generateHtmlContent(app, templateData);
-                    fs.writeFileSync(filePath, htmlContent);
-                    console.log(`Generated file: ${fileName}`);
-                    break;  // Success, exit the retry loop
-                } catch (err) {
-                    console.error(`Error processing app ${app.title}:`, err);
-                    if (retries === 1) {
-                        console.error(`Failed to process ${app.title} after 3 retries`);
-                    }
-                    retries--;
-                    await delay(6000);  // Wait for 6 seconds before retrying
-                }
-            }
-
-            // Add a delay between processing each app
-            await delay(2000);
-        }
-
-        
-                function processTemplate(template) {
-            let templateData = {
-                url: template.url,
-                title: template.title,
-                htmlContent: ""
-            };
-
-            template.steps.forEach((step, index) => {
-                templateData.htmlContent += generateStepHtml(step);
-                if (index < template.steps.length - 1) {
-                    templateData.htmlContent += generateArrowHtml();
-                }
-            });
-
-            return templateData;
-        }
-
-        function generateStepHtml(step) {
-            return `
-                <div class="column is-one-third">
-                    <div class="box">
-                        <article class="media">
-                            <div class="media-left">
-                                <figure class="image is-64x64">
-                                    <img src="${step.image}" alt="${step.title} icon">
-                                </figure>
-                            </div>
-                            <div class="media-content">
-                                <div class="content">
-                                    <p>${step.title}</p>
-                                    <strong>${step.label}</strong>
-                                </div>
-                            </div>
-                        </article>
-                    </div>
-                </div>
-            `;
-        }
-
-        function generateArrowHtml() {
-            return `<div class="has-text-centered"><svg xmlns="http://www.w3.org/2000/svg" class="icon icon-tabler icon-tabler-step-into" width="64" height="64" viewBox="0 0 24 24" stroke-width="1.5" stroke="#2c3e50" fill="none" stroke-linecap="round" stroke-linejoin="round">
-                <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
-                <path d="M12 3l0 12" />
-                <path d="M16 11l-4 4" />
-                <path d="M8 11l4 4" />
-                <path d="M12 20m-1 0a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" />
-            </svg></div>`;
-        }
-
-        function generateHtmlContent(app, templateData) {
-            // ... (rest of the HTML generation code remains the same)
-            // For brevity, I'm not including the entire HTML generation here
-            return `
-                    <!DOCTYPE html>
-                    <html lang="en" data-theme="light">
-                    <head>
-                      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.0/css/bulma.min.css">
-                      <link rel="stylesheet" href="/styles/main.min.css" />
-                      <link rel="stylesheet" href="/styles/contact.css">
-                    
-                      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-                      <meta name="viewport" content="width=device-width, initial-scale=1">
-                      <meta name="description"
-                        content="Filter spam on ${app.title} with OOPSpam using Zapier, blocking IPs, emails, countries, and stopping malicious content.">
-                      <meta name="twitter:card" content="summary_large_image" />
-                      <meta name="twitter:site" content="@oopspamapi" />
-                      <meta property="og:url" content="https://www.oopspam.com/" />
-                      <meta name="og:title" content="Spam Protection for ${app.title} - OOPSpam" />
-                      <meta name="og:description" content="Filter spam on ${app.title} with OOPSpam using Zapier, blocking IPs, emails, countries, and stopping malicious content." />
-                      <meta name="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
-                      <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
-                      <link rel="shortcut icon" href="../favicon.ico" type="image/x-icon" />
-                      <title>Spam Protection for ${app.title} - OOPSpam</title>
-                      <script type="module" src="https://cdn.zapier.com/packages/partner-sdk/v0/zapier-elements/zapier-elements.esm.js"></script>
-                     <link rel="stylesheet" href="https://cdn.zapier.com/packages/partner-sdk/v0/zapier-elements/zapier-elements.css"/>
-                      {% include "partials/headScript.njk" %}
-                      <style>
-                      .box:hover {
-                        transition: all 0.2s ease-in-out;
-                        box-shadow: rgba(0,0,0,.15) 0px 3px 10px;
-                      }
-                      a {
-                        background-image: none;
-                      }
-                    </style>
-                    </head>
-                    
-                    <body>
-                      <div class="app-container">
-                        {% include "partials/navigation.njk" %}
-                    
-                    <main class="app-content">
-                    <!-- The Main Section -->
-                      <section id="main" class="section is-hero" style="background-color: #FBFBED;">    
-                          <div class="container has-text-centered is-fluid px-0">
-                            <div class="columns is-vcentered">
-                           
-                              <div class="column is-5 has-text-left is-5-fullhd is-offset-1-fullhd p-6">
-                               
-                                  <div class="content is-flex is-flex-direction-column mb-0">
-                                    <h1 class="title has-text-black is-flex is-flex-direction-row  is-flex-wrap-nowrap is-size-4  has-text-weight-bold mb-0" 
-                                    style="font-family: 'Playfair Display',serif;">         
-                                  Spam Protection for ${app.title}
-                                    </h1>
-                                    <p class="has-text-black subtitle my-5" >
-                                    Filter spam on ${app.title} with OOPSpam using Zapier.
-                                    </p>
-                                  </div>
-                                  <div class="is-flex is-flex-direction-column  is-flex-wrap-wrap  ">
-                                    <div class="control">
-                                    <a rel="nofollow noopener noreferrer" class="button-has-shadow button has-text-black  is-warning is-rounded is-bg-orange" style="border:solid; border-width: 1px;"
-                                        href="${app.url}">
-                                        View on Zapier →
-                                    </a>
-                                    </div>
-                                    <a class="pt-6" href="/integrations/">← Integrations</a>
-                                </div>
-                                         </div>
-                             
-                              <div class="column">
-                                   <img class="" loading="lazy" src="/assets/IntegrationsHeader.svg" alt="OOPSpam illustration">
-                              </div>
-                    
-                            </div>
-                          </div>
-                        
-                      </section>
-                      
-                      <section  class="section" >
-                      <div class="container">
-                        <div class="columns is-vcentered is-centered">
-                          <div class="column is-half has-text-centered">
-                            <p class="title has-text-black">Who are we?</p>
-                            <div class="columns">
-                                <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                                    <img src="../assets/oopspam-logo.svg" width="64" alt="OOPSpam icon" />
-                                    <h3 class="has-text-black">OOPSpam</h3>
-                                    <p>OOPSpam is a privacy friendly and accessible anti-spam solution. OOPSpam helps you protect your business from annoying spam.
-                                    Daily updated millions of blocked emails, IPs and the machine learning to help you fight spam in your automated flow.</p>
-                                </div>
-                                <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                                    <img src="${app.image}" width="64" alt="${app.title} icon" />
-                                    <h3 class="has-text-black">${app.title}</h3>
-                                    <p>${app.description}</p>
-                             </div>
-
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </section>
-
-
-
-                    ${templateData.htmlContent != '' ? `
-                    <section class="section">
-    <div class="container ">
-    <h2 class="title has-text-black has-text-centered">Get started with a Zap template designed just for you</h2>
-    <p class="subtitle has-text-black py-3 has-text-centered">${templateData.title}</p>
-        <div class="columns is-multiline is-flex-direction-column is-align-content-center">
-            ${templateData.htmlContent}
-                </div>
-            </div>
-                                <div class="pt-6 control has-text-centered">
-                                    <a class="button-has-shadow button has-text-black  is-warning is-rounded is-bg-orange" style="border:solid; border-width: 1px;" href="${templateData.url}">
-                                    View the template on Zapier
-                                    </a>
-                                    </div>
-        </section>
-        ` : ''}
-
-
-                    <section  class="section" style="background-color: #FBFBED;">
-                    <div class="container">
-                      <div class="columns is-vcentered is-centered">
-                        <div class="column has-text-centered">
-                          <h2 class="title has-text-black">How people use OOPSpam</h2>
-                          <p class="subtitle has-text-black py-3">To stop spam in its track, just drop OOPSpam app into your automation flow.</p>
-                          <div class="columns">
-                              <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                                  <img class="m-5" src="../assets/integration/world.png" width="128" alt="" />
-                                  <h4>Block by country</h4>
-                                  <p>Block countries or allow messages only from your audience's country.</p>
-                              </div>
-                              <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                                  <img class="m-5" src="../assets/integration/message.png" width="128" alt="" />
-                                  <h4>Block spam messages</h4>
-                                  <p>OOPSpam analyzes message content using a machine learning model. We also check for malicious links, words and more.</p>
-                              </div>
-                              <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                                  <img class="m-5" src="../assets/integration/lang.png" width="128" alt="" />
-                                  <h4>Block by language</h4>
-                                  <p>Do you expect your messages to be in English (or any other language)? Use OOPSpam to restrict messages from other languages.</p>
-                              </div>
-                              <div class="column content is-flex is-flex-direction-column is-align-items-center">
-                              <img class="m-5" src="../assets/integration/shield.png" width="128" alt="" />
-                              <h4>Block malicious IPs and emails</h4>
-                              <p>Automatically check IPs and emails against millions of malicious IP and email lists.</p>
-                          </div>
-                             
-
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </section>
-                     
-                  <section id="customers" class="section has-background-black " style="padding-top:5em; padding-bottom:5em;">
-  <div class="container">
-    <h2 class="title is-size-3 has-text-centered has-text-white pb-6">OOPSpam is helping to keep hundreds of businesses spam-free every day</h2>
-    <div class="columns">
-      <div class="column is-full">
-        <div class="content has-text-centered is-hidden-touch mb-0">
-          <img class="p-3" src="/assets/cs/logos.png" loading="lazy" alt="OOPSpam customers logo">
-        </div>
-        <div class="content is-flex-desktop is-justify-content-center is-align-content-center is-hidden-desktop">
-          <img src="/assets/cs/mobile-view.png" loading="lazy" alt="">
-        </div>
-      </div>
-    </div>
-    <div class="level is-mobile" style="padding-top: 2.5em;">
-      <div class="level-item has-text-left">
-        <div>
-          <p class="title has-text-white">3.5M+</p>
-          <p class="heading has-text-white">protected websites</p>
-        </div>
-      </div>
-      <div class="level-item has-text-left">
-        <div>
-          <p class="title has-text-white">12+</p>
-          <p class="heading has-text-white">industries</p>
-        </div>
-      </div>
-      <div class="level-item has-text-left">
-        <div>
-          <p class="title has-text-white">1B+</p>
-          <p class="heading has-text-white">caught spam</p>
-        </div>
-      </div>
-    </div>
-  </div> 
-</section>
-
-                <section class="section">
-                <div class="container">
-                    <div class="columns">
-                        <div class="column is-flex is-flex-direction-column is-align-items-center">
-                            <div style="margin-bottom: 50px;">
-                                <h2 class="title has-text-black">Related Articles</h2>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="columns is-5">
-                        <div class="column m-3 is-shadow is-flex is-flex-direction-column is-align-items-center has-text-centered p-0"
-                            style="border:solid;border-color: black;">
-                            <a href="https://www.oopspam.com/blog/netlify-contactform-spam" target="_blank">
-                                <figure class="image ">
-                                    <img src="https://www.oopspam.com/blog/assets/posts/social-media-meta.png"
-                                        alt="">
-                                </figure>
-                                <div class="content has-text-black">
-                                    <p class="p-3 has-text-left  is-opensans-semibold" style="font-size: 23px;">
-                                    Stop spam on Netlify Forms using Zapier and OOPSpam ->
-                                    </p>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="column m-3 is-shadow is-flex is-flex-direction-column is-align-items-center has-text-centered p-0"
-                            style="border:solid;border-color: black;">
-                            <a href="https://www.oopspam.com/blog/typeform-form-spam" target="_blank">
-                                <figure class="image ">
-                                    <img src="https://www.oopspam.com/blog/assets/posts/typeform/social-meta.png"
-                                        alt="">
-                                </figure>
-                                <div class="content has-text-black">
-                                    <p class="p-3 has-text-left  is-opensans-semibold" style="font-size: 23px;">
-                                    Stop spam on Typeform using Zapier and OOPSpam ->
-                                    </p>
-                                </div>
-                            </a>
-                        </div>
-                        <div class="column m-3  is-shadow is-flex is-flex-direction-column is-align-items-center has-text-centered p-0"
-                            style="border:solid;border-color: black;">
-                            <a href="https://www.oopspam.com/blog/hubspot-contactform-spam" target="_blank">
-                                <figure class="image ">
-                                    <img src="https://www.oopspam.com/blog/assets/posts/social-media-meta.png"
-                                        alt="">
-                                </figure>
-                                <div class="content has-text-black">
-                                    <p class="p-3 has-text-left  is-opensans-semibold" style="font-size: 23px;">
-                                    Stop spam on HubSpot contact forms using Zapier and OOPSpam ->
-                                    </p>
-                                </div>
-                            </a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-                    
-                       <section id="get-started" class="section" style="background-color: rgb(255, 221, 87);">
-                        <div class="container">
-                          <div class="columns is-vcentered is-centered">
-                            <div class="column is-half has-text-centered">
-                              <p class="title has-text-black">Join a new age of spam prevention</p>
-                              <div class="content">
-                                  <a class="button has-text-black is-medium is-default is-rounded button-has-shadow is-size-6-mobile"
-                                    href="https://app.oopspam.com/Identity/Account/Register">
-                                    Get started with free spam checks
-                                  </a>
-                                </div>
-                            </div>
-                          </div>
-                        </div>
-                      </section>
-                      
-                      {% include "partials/contact.njk" %}</main >
-                      {% include "partials/footer.njk" %}
-                      {% include "partials/footerScript.njk" %}
-                     
-                    </div>
-                    </body>
-                    
-                    </html>
-                    
-                    `; // Return the full HTML content
-        }
-
-        console.log('Starting to generate pages for all categories');
-        await Promise.all([
-            generatePagesFor("customer-support", 1),
-            generatePagesFor("customer-support", 2),
-            generatePagesFor("reviews", 1),
-            generatePagesFor("forms", 1),
-            generatePagesFor("forms", 2),
-            generatePagesFor("forms", 3),
-            generatePagesFor("cms", 1),
-            generatePagesFor("cms", 2),
-            generatePagesFor("crm", 1),
-            generatePagesFor("crm", 2),
-            generatePagesFor("crm", 3),
-            generatePagesFor("crm", 4),
-            generatePagesFor("crm", 5),
-            generatePagesFor("crm", 6),
-            generatePagesFor("crm", 7),
-            generatePagesFor("crm", 8),
-            generatePagesFor("crm", 9),
-        ]);
-
-        console.log('Finished generating all pages');
-
-        // Save the app list so `gulp build` can render /integrations/ without the API
-        if (integrations.length) {
-            const seen = new Set();
-            const apps = integrations
-                .filter(app => !seen.has(app.slug) && seen.add(app.slug))
-                .map(app => ({
-                    slug: app.slug,
-                    title: app.title,
-                    image: app.image,
-                    description: app.description,
-                    categories: (app.categories || []).map(c => ({ slug: c.slug }))
-                }));
-            fs.mkdirSync(path.dirname(ZAPIER_APPS_FILE), { recursive: true });
-            fs.writeFileSync(ZAPIER_APPS_FILE, JSON.stringify(apps, null, 1));
-            console.log(`Saved ${apps.length} apps to data/zapier-apps.json`);
-        }
-
-        console.log('Starting to render index page');
-        await new Promise((resolve, reject) => {
-            gulp.src('pages/integrations/index.html')
-                .pipe(data(function () {
-                    return { appsData1: integrations };
-                }))
-                .pipe(nunjucksRender({ path: ['templates'] }))
-                .pipe(gulp.dest('./integrations'))
-                .on('end', resolve)
-                .on('error', reject);
-        });
-
-        console.log('Starting to render all pages');
-        await new Promise((resolve, reject) => {
-            gulp.src('./integrations/*.+(html|nunjucks)')
-                .pipe(nunjucksRender({ path: ['templates'] }))
-                .pipe(gulp.dest('./integrations'))
-                .on('end', resolve)
-                .on('error', reject);
-        });
-
-        console.log('Task completed successfully');
-    } catch (error) {
-        console.error('Error in integrationMulti task:', error);
+function pickGuides(keys, guides, max = 3) {
+    const out = [];
+    for (const k of keys) {
+        const g = guides.articles[k];
+        if (g && !out.includes(g)) out.push(g);
+        if (out.length === max) break;
     }
+    return out;
+}
+
+function integrationPageContext(app, d) {
+    const catKey = categoryOf(app);
+    const cat = d.categories[catKey];
+    const content = d.content[app.slug] || null;
+    const name = (content && content.name) || app.title;
+    const tpl = d.templates[app.slug] || null;
+    const ownUrl = `${SITE_URL}/integrations/spam-protection-for-${app.slug}`;
+    const zapierUrl = `https://zapier.com/apps/${app.slug}/integrations/oopspam`;
+    const steps = tpl && tpl.steps || [];
+    const trig = steps[0];
+    const last = steps.length > 2 ? steps[steps.length - 1] : null;
+    const hub = cat.hub;
+
+    const flow = {
+        label: `${name} → OOPSpam → Filter → ${last ? last.app : 'your next step'}`,
+        item: cat.item,
+        itemPlural: cat.itemPlural,
+        trigger: { app: name, image: app.image, step: trig ? trig.label : cat.trigger },
+        dest: last
+            ? { app: last.app, image: zapierImg(last.image), step: last.label, what: cat.dest.what, done: cat.dest.done }
+            : cat.dest,
+        examples: cat.examples,
+        templateNote: tpl ? 'The four steps match the ready-made Zap template.' : ''
+    };
+    const setup = {
+        name,
+        triggerStep: trig ? trig.label : cat.trigger,
+        triggerExact: !!trig,
+        item: cat.item,
+        contentHint: content ? capitalise(content.contentHint) + '.' : `The message, comments or description field of the ${cat.item}.`,
+        emailHint: content ? capitalise(content.emailHint) + '.' : `The sender's email address.`,
+        noIP: !!(content && content.noIP),
+        context: cat.context,
+        template: tpl ? { url: tpl.url, title: tpl.title } : null,
+        zapierUrl
+    };
+    const faq = content ? content.faq.slice() : [];
+    faq.push(
+        [`Does this delete spam from ${name}?`, `No. ${name} keeps every ${cat.item}. The Zap only decides what goes on to your other tools.`],
+        ['What does the OOPSpam step return?', 'A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.'],
+        ['Does oopspam store the messages it checks?', 'No, unless you turn on <b>Log submissions to OOPSpam</b> in the step. Then you can review them in your oopspam dashboard.']
+    );
+    if (!content) faq.unshift(['Does it cost extra?', 'oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.']);
+
+    const guideKeys = (d.guides.byApp[app.slug] || []).concat(d.guides.byCategory[catKey] || d.guides.byCategory.other);
+    const crumbs = [{ name: 'Integrations', item: `${SITE_URL}/integrations/` }];
+    if (hub) crumbs.push({ name: hub.name, item: SITE_URL + hub.url });
+    crumbs.push({ name, item: ownUrl });
+
+    const what = { forms: 'form submission', crm: 'new lead', 'customer-support': 'new ticket', cms: 'form submission', reviews: 'new review', other: 'new entry' }[catKey];
+    return {
+        page: {
+            title: `Spam protection for ${name} with Zapier | oopspam`,
+            description: `Check every ${what} from ${name} for spam in Zapier. The OOPSpam step scores it 0–6 and a Filter stops spam before it reaches ${cat.destShort}.`,
+            url: ownUrl,
+            canonical: d.canonical[app.slug] || ownUrl,
+            noindex: d.noindex.has(app.slug),
+            breadcrumbs: {
+                '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+                itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.item }))
+            }
+        },
+        app, name, cat, hub, flow, setup, faq, zapierUrl,
+        template: setup.template,
+        content: content && Object.assign({ updated: '15 December 2026' }, content),
+        guides: pickGuides(guideKeys, d.guides)
+    };
+}
+function capitalise(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+
+function loadIntegrationData() {
+    return {
+        apps: loadZapierApps(),
+        templates: readJson('zapier-templates.json', {}),
+        categories: readJson('integrations-categories.json', {}),
+        content: readJson('integrations-content.json', {}),
+        guides: readJson('integrations-guides.json', { articles: {}, byApp: {}, byCategory: {} }),
+        noindex: loadIntegrationsNoindex(),
+        canonical: loadIntegrationsCanonical(),
+        renamed: readJson('integrations-renamed.json', {})
+    };
+}
+
+// Renders every app page, the redirect stubs for renamed apps, and lists pages for apps
+// Zapier no longer has. Pass --prune to delete those.
+gulp.task('integrationsBuild', function (done) {
+    const d = loadIntegrationData();
+    const env = integrationNunjucks();
+    const keep = new Set();
+    let pages = 0, unique = 0;
+    for (const app of d.apps) {
+        const file = `spam-protection-for-${app.slug}.html`;
+        let html = env.render('integration-page.njk', integrationPageContext(app, d));
+        const faq = faqSchemaFor(html);
+        if (faq) html = html.replace(/<\/body>/i, faq + '</body>');
+        fs.writeFileSync(path.join(INTEGRATIONS_DIR, file), html);
+        keep.add(file);
+        pages++;
+        if (d.content[app.slug]) unique++;
+    }
+    for (const [from, to] of Object.entries(d.renamed)) {
+        const target = d.apps.find(a => a.slug === to);
+        if (!target) continue;
+        const file = `spam-protection-for-${from}.html`;
+        fs.writeFileSync(path.join(INTEGRATIONS_DIR, file), env.render('integration-moved.njk', { name: target.title, to: `${SITE_URL}/integrations/spam-protection-for-${to}` }));
+        keep.add(file);
+    }
+    const orphans = fs.readdirSync(INTEGRATIONS_DIR).filter(f => f.startsWith('spam-protection-for-') && !keep.has(f));
+    if (orphans.length && process.argv.includes('--prune')) orphans.forEach(f => fs.unlinkSync(path.join(INTEGRATIONS_DIR, f)));
+    const indexed = d.apps.filter(a => !d.noindex.has(a.slug) && !d.canonical[a.slug]).length;
+    console.log(`[integrationsBuild] ${pages} pages (${indexed} indexed, ${unique} with their own section), ${Object.keys(d.renamed).length} redirects` +
+        (orphans.length ? `, ${orphans.length} pages for apps no longer on Zapier ${process.argv.includes('--prune') ? 'deleted' : '(run with --prune to delete)'}` : ''));
+    done();
 });
+
+// Fetches the apps (and their first OOPSpam Zap template) from the Zapier API.
+// New apps are added to data/integrations-noindex.json until they show search demand.
+gulp.task('integrationsFetch', async function () {
+    const clientId = process.env.CLIENT_ID;
+    if (!clientId) throw new Error('CLIENT_ID is missing from .env');
+    const pagesPerCategory = { 'customer-support': 2, reviews: 1, forms: 3, cms: 2, crm: 9 };
+    const found = [];
+    for (const [category, pages] of Object.entries(pagesPerCategory)) {
+        for (let page = 1; page <= pages; page++) {
+            const res = await requestPromise(`https://api.zapier.com/v1/apps?client_id=${clientId}&category=${category}&page=${page}`);
+            if (res.statusCode !== 200) throw new Error(`Zapier API answered ${res.statusCode} for ${category} page ${page}`);
+            const objects = JSON.parse(res.body).objects || [];
+            console.log(`[integrationsFetch] ${category} page ${page}: ${objects.length} apps`);
+            found.push(...objects);
+        }
+    }
+    if (!found.length) throw new Error('Zapier returned no apps; nothing saved');
+
+    const templates = readJson('zapier-templates.json', {});
+    const seen = new Set();
+    const apps = [];
+    for (const app of found) {
+        if (seen.has(app.slug)) continue;
+        seen.add(app.slug);
+        apps.push({ slug: app.slug, title: app.title, image: zapierImg(app.image), description: app.description, categories: (app.categories || []).map(c => ({ slug: c.slug })) });
+        if (app.slug in templates || !app.links || !app.links['mutual:zap_templates']) continue;
+        const url = app.links['mutual:zap_templates'].replace('referer=None', `client_id=${clientId}`);
+        for (let tries = 3; tries > 0; tries--) {
+            const res = syncRequest('GET', url);
+            if (res.statusCode === 429) { await delay(6000); continue; }
+            if (res.statusCode !== 200) { console.warn(`[integrationsFetch] templates for ${app.slug}: ${res.statusCode}`); break; }
+            const body = res.getBody('utf8');
+            const list = body && body.trim() ? JSON.parse(body) : [];
+            const t = Array.isArray(list) && list[0] && list[0].steps ? list[0] : null;
+            templates[app.slug] = t ? { title: t.title, url: t.url, steps: t.steps.map(s => ({ app: s.title, label: s.label, image: zapierImg(s.image) })) } : null;
+            break;
+        }
+        await delay(500);
+    }
+
+    const before = new Set(loadZapierApps().map(a => a.slug));
+    const noindex = loadIntegrationsNoindex();
+    const added = apps.filter(a => !before.has(a.slug));
+    added.forEach(a => noindex.add(a.slug));
+    const removed = [...before].filter(s => !seen.has(s));
+    fs.writeFileSync(ZAPIER_APPS_FILE, JSON.stringify(apps, null, 1));
+    writeJson('zapier-templates.json', templates);
+    writeJson('integrations-noindex.json', [...noindex].sort());
+    console.log(`[integrationsFetch] ${apps.length} apps saved: ${added.length} new (noindexed), ${removed.length} no longer on Zapier` +
+        (removed.length ? `: ${removed.slice(0, 20).join(', ')}${removed.length > 20 ? ', …' : ''}` : ''));
+});
+
+gulp.task('integrationMulti', gulp.series('integrationsFetch', 'integrationsBuild', 'build', 'sitemap'));
