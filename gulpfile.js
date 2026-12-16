@@ -160,7 +160,7 @@ gulp.task('sitemap', function () {
 // addresses there with one wildcard redirect rule.
 // Every page is rendered from data by `npx gulp integrationsBuild`:
 //   data/zapier-apps.json             apps from the Zapier API (saved by integrationsFetch)
-//   data/zapier-templates.json        each app's first OOPSpam Zap template, or null
+//   data/zapier-templates.json        each app's first Oopspam Zap template, or null
 //   data/integrations-categories.json wording and example messages per Zapier category
 //   data/integrations-content.json    hand-written sections for some apps
 //   data/integrations-guides.json     blog guides shown on the pages and hubs
@@ -212,7 +212,7 @@ function integrationPageContext(app, d) {
     const hub = cat.hub;
 
     const flow = {
-        label: `${name} → OOPSpam → Filter → ${last ? last.app : 'your next step'}`,
+        label: `${name} → Oopspam → Filter → ${last ? last.app : 'your next step'}`,
         item: cat.item,
         itemPlural: cat.itemPlural,
         trigger: { app: name, image: app.image, step: trig ? trig.label : cat.trigger },
@@ -239,10 +239,10 @@ function integrationPageContext(app, d) {
     const faq = content ? content.faq.slice() : [];
     faq.push(
         [`Does this delete spam from ${name}?`, `No. ${name} keeps every ${cat.item}. The Zap only decides what goes on to your other tools.`],
-        ['What does the OOPSpam step return?', 'A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.'],
-        ['Does oopspam store the messages it checks?', 'No, unless you turn on <b>Log submissions to oopspam</b> in the step. Then you can review them in your oopspam dashboard.']
+        ['What does the Oopspam step return?', 'A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.'],
+        ['Does Oopspam store the messages it checks?', 'No, unless you turn on <b>Log submissions to Oopspam</b> in the step. Then you can review them in your Oopspam dashboard.']
     );
-    if (!content) faq.unshift(['Does it cost extra?', 'oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.']);
+    if (!content) faq.unshift(['Does it cost extra?', 'Oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.']);
 
     const guideKeys = (d.guides.byApp[app.slug] || []).concat(d.guides.byCategory[catKey] || d.guides.byCategory.other);
     const crumbs = [{ name: 'Integrations', item: `${SITE_URL}/integrations/` }, { name: 'Zapier', item: `${SITE_URL}/integrations/zapier/` }];
@@ -252,8 +252,8 @@ function integrationPageContext(app, d) {
     const what = { forms: 'form submission', crm: 'new lead', 'customer-support': 'new ticket', cms: 'form submission', reviews: 'new review', other: 'new entry' }[catKey];
     return {
         page: {
-            title: `Spam protection for ${name} with Zapier | oopspam`,
-            description: `Check every ${what} from ${name} for spam in Zapier. The OOPSpam step scores it 0–6 and a Filter stops spam before it reaches ${cat.destShort}.`,
+            title: `Spam protection for ${name} with Zapier | Oopspam`,
+            description: `Check every ${what} from ${name} for spam in Zapier. The Oopspam step scores it 0–6 and a Filter stops spam before it reaches ${cat.destShort}.`,
             url: ownUrl,
             canonical: d.canonical[app.slug] || ownUrl,
             noindex: d.noindex.has(app.slug),
@@ -315,7 +315,7 @@ gulp.task('integrationsBuild', function (done) {
     done();
 });
 
-// Fetches the apps (and their first OOPSpam Zap template) from the Zapier API.
+// Fetches the apps (and their first Oopspam Zap template) from the Zapier API.
 // New apps are added to data/integrations-noindex.json until they show search demand.
 gulp.task('integrationsFetch', async function () {
     const clientId = process.env.CLIENT_ID;

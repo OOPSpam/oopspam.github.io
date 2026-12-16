@@ -12,12 +12,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/forms" />
-  <meta property="og:title" content="Spam protection for Zapier Forms Integrations | oopspam" />
+  <meta property="og:title" content="Spam protection for Zapier Forms Integrations | Oopspam" />
   <meta property="og:description" content="Check every form submission for spam in Zapier before it reaches your inbox or CRM. Works with Typeform, Jotform, Google Forms, Tally and more." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <title>Spam protection for Zapier Forms Integrations | oopspam</title>
+  <title>Spam protection for Zapier Forms Integrations | Oopspam</title>
   {% include "partials/headScript.njk" %}
 </head>
 <body>
@@ -26,13 +26,13 @@
   {% set hubPath = "/integrations/zapier/forms" %}
   {% set hubName = "Forms" %}
   {% set hubTitle = "Stop form spam with Zapier" %}
-  {% set hubLead = "Add one OOPSpam step to your Zap and only real submissions get passed on, whichever form tool you use." %}
+  {% set hubLead = "Add one Oopspam step to your Zap and only real submissions get passed on, whichever form tool you use." %}
   {% set hubNoun = "form" %}
   {% set hubTrigger = "a new form submission or response" %}
   {% set hubFeatured = ["typeform","jotform","google-forms","surveymonkey","surveygizmo","tally","fillout","cognito-forms","squarespace-forms","wix"] %}
   {% set hubSpam %}<li>Sales pitches and SEO offers sent through your contact form</li><li>Messages that exist only to drop a link</li><li>Sign-ups and leads using disposable email addresses</li><li>Floods of bot responses to public forms and surveys</li>{% endset %}
-  {% set hubFaq %}<details><summary>Do I still need my form tool’s CAPTCHA?</summary><p>You can keep it. A CAPTCHA tries to stop bots before they submit; oopspam checks what was submitted, including spam written by people.</p></details>
-<details><summary>Does spam still count toward my form tool’s limits?</summary><p>Usually yes, because the check runs after the submission is received. What oopspam stops is spam reaching your inbox, CRM or other tools.</p></details>
+  {% set hubFaq %}<details><summary>Do I still need my form tool’s CAPTCHA?</summary><p>You can keep it. A CAPTCHA tries to stop bots before they submit; Oopspam checks what was submitted, including spam written by people.</p></details>
+<details><summary>Does spam still count toward my form tool’s limits?</summary><p>Usually yes, because the check runs after the submission is received. What Oopspam stops is spam reaching your inbox, CRM or other tools.</p></details>
 <details><summary>Which fields should I send?</summary><p>Map the longest message field to <b>Content</b> and the email field to <b>Email</b>. Add the IP address to <b>Sender IP</b> if your form tool provides it; that also turns on the country options.</p></details>{% endset %}
   {% include "partials/integration-hub.njk" %}
   {% include "partials/footer.njk" %}

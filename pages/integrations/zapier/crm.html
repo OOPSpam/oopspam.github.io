@@ -12,12 +12,12 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/crm" />
-  <meta property="og:title" content="Spam protection for Zapier CRM Integrations | oopspam" />
+  <meta property="og:title" content="Spam protection for Zapier CRM Integrations | Oopspam" />
   <meta property="og:description" content="Check new leads and contacts for spam in Zapier before they are created in your CRM. Block disposable emails, spam content and bad IPs." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <title>Spam protection for Zapier CRM Integrations | oopspam</title>
+  <title>Spam protection for Zapier CRM Integrations | Oopspam</title>
   {% include "partials/headScript.njk" %}
 </head>
 <body>
@@ -26,12 +26,12 @@
   {% set hubPath = "/integrations/zapier/crm" %}
   {% set hubName = "CRM" %}
   {% set hubTitle = "Keep spam leads out of your CRM with Zapier" %}
-  {% set hubLead = "Check each lead with oopspam in your Zap before the record is created, so spam never becomes a contact or deal." %}
+  {% set hubLead = "Check each lead with Oopspam in your Zap before the record is created, so spam never becomes a contact or deal." %}
   {% set hubNoun = "CRM" %}
   {% set hubTrigger = "a new lead or form submission, before the step that creates the CRM record" %}
   {% set hubFeatured = [] %}
   {% set hubSpam %}<li>Fake leads from contact-form spam</li><li>Contacts with disposable or known spam email addresses</li><li>Sales pitches that land in your pipeline as “new deals”</li><li>Junk records that skew your lead counts and reports</li>{% endset %}
-  {% set hubFaq %}<details><summary>Where does the OOPSpam step go?</summary><p>Before the step that creates the lead or contact, so spam never becomes a record.</p></details>
+  {% set hubFaq %}<details><summary>Where does the Oopspam step go?</summary><p>Before the step that creates the lead or contact, so spam never becomes a record.</p></details>
 <details><summary>Can I check leads already in my CRM?</summary><p>Yes, with a trigger on new or updated contacts, but it’s best to check before records are created.</p></details>
 <details><summary>Will real leads be blocked?</summary><p>Only submissions scoring 3 or above are stopped by the filter. You can raise the threshold, and report wrong results to improve detection.</p></details>{% endset %}
   {% include "partials/integration-hub.njk" %}

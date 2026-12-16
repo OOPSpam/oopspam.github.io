@@ -1,129 +1,129 @@
 {
   "typeform": {
-    "heading": "What Typeform does against spam, and what oopspam adds",
+    "heading": "What Typeform does against spam, and what Oopspam adds",
     "native": [
       "Typeform's <b>Spam prevention</b> setting uses Google's invisible reCAPTCHA to stop bots. It is available on the Plus plan and higher, and responses it flags go to a separate Spam folder. Typeform notes it can occasionally flag a real person, and you can move those responses back within 60 days.",
-      "reCAPTCHA judges whether a bot filled in the form. It doesn't read what was written, so a person pasting an SEO pitch, or a disposable-email sign-up, gets through. oopspam checks the answer text, the email address and the language before your Zap passes the response on to your CRM, inbox or Slack."
+      "reCAPTCHA judges whether a bot filled in the form. It doesn't read what was written, so a person pasting an SEO pitch, or a disposable-email sign-up, gets through. Oopspam checks the answer text, the email address and the language before your Zap passes the response on to your CRM, inbox or Slack."
     ],
     "contentHint": "your longest open-text answer, for example “How can we help?”",
     "emailHint": "the Email question",
     "faq": [
       ["Does Typeform have spam protection?", "Yes. Spam prevention, based on invisible reCAPTCHA, is available on Plus plans and higher. It stops many bots but doesn't look at what the message says."],
-      ["Will spam still count as a Typeform response?", "Yes. oopspam checks a response after Typeform has received it, so it doesn't reduce your response count. What it stops is spam reaching the tools your Zap sends responses to."],
-      ["Can I use this together with Typeform's spam prevention?", "Yes. They work at different points: reCAPTCHA before the response is submitted, oopspam in your Zap afterwards."]
+      ["Will spam still count as a Typeform response?", "Yes. Oopspam checks a response after Typeform has received it, so it doesn't reduce your response count. What it stops is spam reaching the tools your Zap sends responses to."],
+      ["Can I use this together with Typeform's spam prevention?", "Yes. They work at different points: reCAPTCHA before the response is submitted, Oopspam in your Zap afterwards."]
     ]
   },
   "jotform": {
-    "heading": "What Jotform does against spam, and what oopspam adds",
+    "heading": "What Jotform does against spam, and what Oopspam adds",
     "native": [
       "Jotform has a CAPTCHA field you can add to any form. hCaptcha is the default, with reCAPTCHA and Jotform's own JotCAPTCHA as alternatives. Jotform can also show a CAPTCHA automatically when it sees suspicious activity, and it offers duplicate-submission settings.",
-      "CAPTCHAs are built to stop bots, not people writing spam by hand. They also add a step for real visitors, and Jotform's automatic CAPTCHA can appear for legitimate users who share a network, such as kiosks or one office. oopspam checks the message, the email and, if you pass it, the IP address in your Zap, without asking visitors to do anything."
+      "CAPTCHAs are built to stop bots, not people writing spam by hand. They also add a step for real visitors, and Jotform's automatic CAPTCHA can appear for legitimate users who share a network, such as kiosks or one office. Oopspam checks the message, the email and, if you pass it, the IP address in your Zap, without asking visitors to do anything."
     ],
     "contentHint": "the message or comments field",
     "emailHint": "the email field",
     "countries": true,
     "faq": [
-      ["Should I remove Jotform's CAPTCHA?", "You don't have to. Keep it if it isn't annoying your visitors; oopspam adds a content and reputation check after the submission."],
+      ["Should I remove Jotform's CAPTCHA?", "You don't have to. Keep it if it isn't annoying your visitors; Oopspam adds a content and reputation check after the submission."],
       ["Can I block submissions from certain countries?", "Yes, if you map the submitter's IP address to <b>Sender IP</b>. Then pick the countries in <b>Allow entries only from these countries</b> or <b>Block entries from these countries</b> in the Check for Spam step."],
       ["Does this delete spam from Jotform?", "No. Submissions stay in Jotform. The Zap decides what moves on to your other tools."]
     ]
   },
   "google-forms": {
-    "heading": "What Google Forms does against spam, and what oopspam adds",
+    "heading": "What Google Forms does against spam, and what Oopspam adds",
     "native": [
       "Google Forms has no built-in CAPTCHA or spam filter. The usual workarounds are requiring respondents to sign in with a Google account, which shrinks your audience, or adding a validation question as a makeshift challenge.",
-      "With oopspam in a Zap, every new response is checked before you act on it. Google Forms doesn't give you the respondent's IP address, so the check uses the answer text and the email: spam content, known spam email addresses, disposable inboxes and, if you choose, the language."
+      "With Oopspam in a Zap, every new response is checked before you act on it. Google Forms doesn't give you the respondent's IP address, so the check uses the answer text and the email: spam content, known spam email addresses, disposable inboxes and, if you choose, the language."
     ],
     "contentHint": "the open-text answer",
     "emailHint": "the email question, or the collected email if you turned that on",
     "noIP": true,
     "faq": [
-      ["Can I add a CAPTCHA to Google Forms?", "Not natively. Add-ons exist, but none are built in. oopspam doesn't need one: it checks responses after they arrive."],
-      ["Can I block countries on Google Forms?", "Not with oopspam alone, because Google Forms doesn't pass the respondent's IP address. Content, email and language checks still work."],
+      ["Can I add a CAPTCHA to Google Forms?", "Not natively. Add-ons exist, but none are built in. Oopspam doesn't need one: it checks responses after they arrive."],
+      ["Can I block countries on Google Forms?", "Not with Oopspam alone, because Google Forms doesn't pass the respondent's IP address. Content, email and language checks still work."],
       ["Does this remove spam from my form or Sheet?", "No. Responses stay in Google Forms and its Sheet. The Zap only controls what goes on to your other tools."]
     ]
   },
   "surveymonkey": {
-    "heading": "What SurveyMonkey does against spam, and what oopspam adds",
+    "heading": "What SurveyMonkey does against spam, and what Oopspam adds",
     "native": [
       "SurveyMonkey's <b>Response quality</b> feature uses machine learning to flag poor-quality answers to open-ended questions, such as gibberish or speeding, and lets you filter them out when you analyse results. It is on by default.",
-      "Response quality helps you clean results inside SurveyMonkey. When responses also feed other tools, such as a CRM, a mailing list or prize draws, oopspam can check the open-text answers and the email address in your Zap before anything is passed on. SurveyMonkey's own experiment found a ChatGPT-powered bot could get past speeding checks, which is why checking the content itself helps."
+      "Response quality helps you clean results inside SurveyMonkey. When responses also feed other tools, such as a CRM, a mailing list or prize draws, Oopspam can check the open-text answers and the email address in your Zap before anything is passed on. SurveyMonkey's own experiment found a ChatGPT-powered bot could get past speeding checks, which is why checking the content itself helps."
     ],
     "trigger": "new response",
     "contentHint": "the open-ended answer",
     "emailHint": "the email question",
     "faq": [
-      ["Does this replace SurveyMonkey's Response quality?", "No. Response quality flags answers inside SurveyMonkey for analysis. oopspam decides what your Zap passes on to other tools."],
-      ["Which answers should I send to oopspam?", "Your longest open-text answer, plus the email if you collect one. Multiple-choice answers don't help the check."],
+      ["Does this replace SurveyMonkey's Response quality?", "No. Response quality flags answers inside SurveyMonkey for analysis. Oopspam decides what your Zap passes on to other tools."],
+      ["Which answers should I send to Oopspam?", "Your longest open-text answer, plus the email if you collect one. Multiple-choice answers don't help the check."],
       ["Can it catch AI-written responses?", "It looks for spam content, links and bad email or IP reputation. Fluent, on-topic text written by AI isn't automatically spam, so keep your attention checks too."]
     ]
   },
   "surveygizmo": {
     "name": "Alchemer",
-    "heading": "What Alchemer does against spam, and what oopspam adds",
+    "heading": "What Alchemer does against spam, and what Oopspam adds",
     "native": [
       "Alchemer, formerly SurveyGizmo, offers a <b>reCAPTCHA Action</b> you can add to a survey. It supports reCAPTCHA v2 only, and an account administrator has to add your own Google site and secret keys first. Its Data Cleaning tool can also scan results for gibberish and patterned answers.",
-      "Both happen inside Alchemer. If responses feed other systems through Zapier, oopspam checks the open-text answers and the email address first, without the reCAPTCHA setup or a challenge for respondents."
+      "Both happen inside Alchemer. If responses feed other systems through Zapier, Oopspam checks the open-text answers and the email address first, without the reCAPTCHA setup or a challenge for respondents."
     ],
     "trigger": "new survey response",
     "contentHint": "the main open-text answer",
     "emailHint": "the email question",
     "faq": [
       ["Is Alchemer the same app as SurveyGizmo?", "Yes. SurveyGizmo renamed itself Alchemer; on Zapier the app appears as Alchemer."],
-      ["Do I need reCAPTCHA keys for oopspam?", "No. oopspam runs in your Zap with your oopspam API key; there's nothing to add to the survey itself."],
-      ["Can I use both?", "Yes. reCAPTCHA stops bots before submission; oopspam checks what was submitted."]
+      ["Do I need reCAPTCHA keys for Oopspam?", "No. Oopspam runs in your Zap with your Oopspam API key; there's nothing to add to the survey itself."],
+      ["Can I use both?", "Yes. reCAPTCHA stops bots before submission; Oopspam checks what was submitted."]
     ]
   },
   "tally": {
-    "heading": "What Tally does against spam, and what oopspam adds",
+    "heading": "What Tally does against spam, and what Oopspam adds",
     "native": [
       "Tally lets you add Google reCAPTCHA v2 to any form for free: type <b>/recaptcha</b> in the editor, ideally just before the submit button. Respondents may then be shown a challenge if their activity looks suspicious.",
-      "reCAPTCHA stops many bots, but it can't tell whether a submitted message is a sales pitch or a throwaway sign-up. Tally is one of the most common pairings with oopspam on Zapier: the Zap checks the message, the email and the language, and only passes clean submissions on."
+      "reCAPTCHA stops many bots, but it can't tell whether a submitted message is a sales pitch or a throwaway sign-up. Tally is one of the most common pairings with Oopspam on Zapier: the Zap checks the message, the email and the language, and only passes clean submissions on."
     ],
     "trigger": "new form response",
     "contentHint": "your message field",
     "emailHint": "the email field",
     "faq": [
       ["Does Tally have a CAPTCHA?", "Yes, reCAPTCHA v2, free on all Tally plans. Insert it with the /recaptcha block."],
-      ["Do I need reCAPTCHA if I use oopspam?", "Not necessarily. reCAPTCHA stops bots at the form; oopspam also catches human-written spam and disposable emails in the Zap. Many people use both."],
-      ["Does oopspam delete the Tally submission?", "No. The submission stays in Tally; the Zap just doesn't pass spam on."]
+      ["Do I need reCAPTCHA if I use Oopspam?", "Not necessarily. reCAPTCHA stops bots at the form; Oopspam also catches human-written spam and disposable emails in the Zap. Many people use both."],
+      ["Does Oopspam delete the Tally submission?", "No. The submission stays in Tally; the Zap just doesn't pass spam on."]
     ]
   },
   "fillout": {
-    "heading": "What Fillout does against spam, and what oopspam adds",
+    "heading": "What Fillout does against spam, and what Oopspam adds",
     "native": [
       "Fillout has a built-in CAPTCHA field: drag it onto your form and respondents must prove they're human before submitting. No separate setup is needed.",
-      "A CAPTCHA filters bots at the form but adds a step for every real person, and it doesn't read the message. oopspam works in the background of your Zap, checking the message, the email and the language, so you can keep the form short and still keep spam out of your CRM or inbox."
+      "A CAPTCHA filters bots at the form but adds a step for every real person, and it doesn't read the message. Oopspam works in the background of your Zap, checking the message, the email and the language, so you can keep the form short and still keep spam out of your CRM or inbox."
     ],
     "trigger": "new submission",
     "contentHint": "the long-answer field",
     "emailHint": "the email field",
     "faq": [
       ["Does Fillout have spam protection?", "Yes, a CAPTCHA field you can add to any form."],
-      ["Will visitors notice oopspam?", "No. The check runs in Zapier after submission, with nothing added to the form."],
+      ["Will visitors notice Oopspam?", "No. The check runs in Zapier after submission, with nothing added to the form."],
       ["Can I check embedded Fillout forms too?", "Yes. The Zap works on submissions, wherever the form is embedded."]
     ]
   },
   "cognito-forms": {
-    "heading": "Where oopspam fits with Cognito Forms",
+    "heading": "Where Oopspam fits with Cognito Forms",
     "native": [
-      "Whatever bot protection your form uses, a person typing spam by hand, or a sign-up with a disposable inbox, still creates an entry. Cognito Forms has a ready-made Zapier template with OOPSpam that runs instantly when a new entry arrives.",
-      "oopspam checks the entry's text, email and language, then your Zap decides what happens next. Your entries stay in Cognito Forms either way."
+      "Whatever bot protection your form uses, a person typing spam by hand, or a sign-up with a disposable inbox, still creates an entry. Cognito Forms has a ready-made Zapier template with Oopspam that runs instantly when a new entry arrives.",
+      "Oopspam checks the entry's text, email and language, then your Zap decides what happens next. Your entries stay in Cognito Forms either way."
     ],
     "contentHint": "the comments or message field",
     "emailHint": "the email field",
     "faq": [
-      ["Is there a ready-made Zap?", "Yes: “Check new entries in Cognito Forms for spam with OOPSpam” on Zapier. Add a Filter and your own final step to it."],
+      ["Is there a ready-made Zap?", "Yes: “Check new entries in Cognito Forms for spam with Oopspam” on Zapier. Add a Filter and your own final step to it."],
       ["Does it run instantly?", "Yes. Cognito Forms' New Entry trigger is instant, so each entry is checked as it arrives."],
       ["What does the check return?", "A spam score from 0 to 6 plus a detailed report. Treat 3 and above as spam in your Filter step."]
     ]
   },
   "squarespace-forms": {
     "name": "Squarespace",
-    "heading": "What Squarespace does against spam, and what oopspam adds",
+    "heading": "What Squarespace does against spam, and what Oopspam adds",
     "native": [
       "Squarespace form blocks can use Google reCAPTCHA. You turn it on in your site settings and then on each form.",
-      "reCAPTCHA stops many bots, but contact-form spam today is often typed by people: SEO offers, fake partnership requests and link drops. oopspam checks the message and the email address in your Zap, so only real enquiries reach your inbox or CRM."
+      "reCAPTCHA stops many bots, but contact-form spam today is often typed by people: SEO offers, fake partnership requests and link drops. Oopspam checks the message and the email address in your Zap, so only real enquiries reach your inbox or CRM."
     ],
     "contentHint": "the Message field",
     "emailHint": "the Email field",
@@ -134,25 +134,25 @@
     ]
   },
   "wix": {
-    "heading": "What Wix does against spam, and what oopspam adds",
+    "heading": "What Wix does against spam, and what Oopspam adds",
     "native": [
       "The new Wix Forms include built-in spam filters with three levels: reCAPTCHA only; reCAPTCHA plus a basic filter that checks network identifiers and contact details; and a highest level on top of those. Submissions marked as spam go to a Spam tab for 30 days.",
-      "Wix's filters work inside Wix. When submissions also flow into other tools through Zapier, oopspam gives you a second, independent check on the message and the email address, with a score you control in the Filter step."
+      "Wix's filters work inside Wix. When submissions also flow into other tools through Zapier, Oopspam gives you a second, independent check on the message and the email address, with a score you control in the Filter step."
     ],
     "trigger": "new form submission",
     "contentHint": "the message field",
     "emailHint": "the email field",
     "faq": [
       ["Does Wix filter form spam on its own?", "Yes. New Wix Forms have built-in spam filters with three protection levels."],
-      ["Why add oopspam?", "It checks message content and email reputation again before submissions reach your other tools, and you set the threshold."],
+      ["Why add Oopspam?", "It checks message content and email reputation again before submissions reach your other tools, and you set the threshold."],
       ["Do I need to change my Wix form?", "No. The check runs in your Zap."]
     ]
   },
   "gorgias": {
-    "heading": "What Gorgias does against spam, and what oopspam adds",
+    "heading": "What Gorgias does against spam, and what Oopspam adds",
     "native": [
       "Gorgias detects the intent of incoming messages, including spam, and its managed <b>Auto-close spam</b> rule closes and tags new email tickets it reads as spam or as not needing a reply.",
-      "Spam that reaches your helpdesk still costs time, and a ticket becomes billable in Gorgias once your helpdesk sends a message on it, auto-replies included. oopspam checks a new ticket's message, the sender's email and, if available, their IP, so your Zap can treat spam differently from real customers."
+      "Spam that reaches your helpdesk still costs time, and a ticket becomes billable in Gorgias once your helpdesk sends a message on it, auto-replies included. Oopspam checks a new ticket's message, the sender's email and, if available, their IP, so your Zap can treat spam differently from real customers."
     ],
     "trigger": "new ticket",
     "contentHint": "the first message body",
@@ -160,15 +160,15 @@
     "countries": true,
     "faq": [
       ["Does Gorgias filter spam?", "Yes. Its Auto-close spam rule closes and tags new email tickets that its AI reads as spam."],
-      ["Why check tickets with oopspam too?", "It adds content, email and IP reputation checks, and gives you a score you can act on in Zapier."],
-      ["Will this reply to spam senders?", "No. oopspam only scores the ticket; what happens next is up to your Zap and rules."]
+      ["Why check tickets with Oopspam too?", "It adds content, email and IP reputation checks, and gives you a score you can act on in Zapier."],
+      ["Will this reply to spam senders?", "No. Oopspam only scores the ticket; what happens next is up to your Zap and rules."]
     ]
   },
   "freshdesk": {
-    "heading": "What Freshdesk does against spam, and what oopspam adds",
+    "heading": "What Freshdesk does against spam, and what Oopspam adds",
     "native": [
       "Freshdesk's proactive spam filter is on by default for the email channel. It scores each incoming email and moves suspected spam to the Spam view, where it is deleted after 30 days. A spam watcher handles floods from one address, and ticket creation rules can mark tickets as spam.",
-      "Tickets that arrive through your support portal or widget, or that read like a real request, can still land in the queue. oopspam checks a new ticket's description and requester email in your Zap and gives you a score to act on."
+      "Tickets that arrive through your support portal or widget, or that read like a real request, can still land in the queue. Oopspam checks a new ticket's description and requester email in your Zap and gives you a score to act on."
     ],
     "trigger": "new ticket",
     "contentHint": "the ticket description",
@@ -176,7 +176,7 @@
     "faq": [
       ["Does Freshdesk have a spam filter?", "Yes. A proactive spam filter checks the email channel by default, and you can add ticket creation rules that mark tickets as spam."],
       ["How long does Freshdesk keep spam?", "Tickets in the Spam view are deleted after 30 days."],
-      ["Why add oopspam?", "It checks content and email reputation on any ticket your Zap sees, including portal and widget tickets."]
+      ["Why add Oopspam?", "It checks content and email reputation on any ticket your Zap sees, including portal and widget tickets."]
     ]
   }
 }

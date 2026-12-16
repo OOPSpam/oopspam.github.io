@@ -1,6 +1,6 @@
 {
  "squarespace-forms": {
-  "title": "Spam check new Squarespace Forms form submissions with OOPSpam and send outbound emails",
+  "title": "Spam check new Squarespace Forms form submissions with Oopspam and send outbound emails",
   "url": "https://zapier.com/apps/email/integrations/squarespace-forms/1185428/spam-check-new-squarespace-forms-form-submissions-with-oopspam-and-send-outbound-emails",
   "steps": [
    {
@@ -9,7 +9,7 @@
     "image": "https://cdn.zapier.com/storage/developer/5175c576e6c37b8986843d42bc89c244.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -26,7 +26,7 @@
   ]
  },
  "jotform": {
-  "title": "Check new Jotform submissions for spam with OOPSpam and send outbound emails",
+  "title": "Check new Jotform submissions for spam with Oopspam and send outbound emails",
   "url": "https://zapier.com/apps/email/integrations/jotform/1211782/check-new-jotform-submissions-for-spam-with-oopspam-and-send-outbound-emails",
   "steps": [
    {
@@ -35,7 +35,7 @@
     "image": "https://cdn.zapier.com/storage/developer/213e7440accf056022f04633557b80ee_2.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -52,7 +52,7 @@
   ]
  },
  "netlify": {
-  "title": "Spam check new Netlify contact form submissions with OOPSpam and send outbound emails",
+  "title": "Spam check new Netlify contact form submissions with Oopspam and send outbound emails",
   "url": "https://zapier.com/apps/email/integrations/netlify/1579593/spam-check-new-netlify-contact-form-submissions-with-oopspam-and-send-outbound-emails",
   "steps": [
    {
@@ -61,7 +61,7 @@
     "image": "https://cdn.zapier.com/storage/services/1759ac684e0d5dfd06585a8bfd323336.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -78,7 +78,7 @@
   ]
  },
  "webflow": {
-  "title": "Spam check new Webflow contact form submissions with OOPSpam and send outbound emails",
+  "title": "Spam check new Webflow contact form submissions with Oopspam and send outbound emails",
   "url": "https://zapier.com/apps/email/integrations/webflow/1170002/spam-check-new-webflow-contact-form-submissions-with-oopspam-and-send-outbound-emails",
   "steps": [
    {
@@ -87,7 +87,7 @@
     "image": "https://cdn.zapier.com/storage/services/f003c553c8cd9f05a0b56bcf2a873fcc.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -104,7 +104,7 @@
   ]
  },
  "typeform": {
-  "title": "Spam check new Typeform submissions with OOPSpam and send outbound email notifications",
+  "title": "Spam check new Typeform submissions with Oopspam and send outbound email notifications",
   "url": "https://zapier.com/apps/email/integrations/typeform/1211788/spam-check-new-typeform-submissions-with-oopspam-and-send-outbound-email-notifications",
   "steps": [
    {
@@ -113,7 +113,7 @@
     "image": "https://cdn.zapier.com/storage/services/d32090cec235282983aa2872a0301ca3.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -130,7 +130,7 @@
   ]
  },
  "google-forms": {
-  "title": "Check new Google Forms submissions for Spam with OOPSpam and send emails for non-spam entries",
+  "title": "Check new Google Forms submissions for Spam with Oopspam and send emails for non-spam entries",
   "url": "https://zapier.com/apps/email/integrations/google-forms/1211775/check-new-google-forms-submissions-for-spam-with-oopspam-and-send-emails-for-non-spam-entries",
   "steps": [
    {
@@ -139,7 +139,7 @@
     "image": "https://cdn.zapier.com/storage/developer_cli/82ee79efa898e62c2c8b71187e09fb91.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -156,7 +156,7 @@
   ]
  },
  "cognito-forms": {
-  "title": "Check new entries in Cognito Forms for spam with OOPSpam",
+  "title": "Check new entries in Cognito Forms for spam with Oopspam",
   "url": "https://zapier.com/apps/cognito-forms/integrations/oopspam/1768291/check-new-entries-in-cognito-forms-for-spam-with-oopspam",
   "steps": [
    {
@@ -165,14 +165,14 @@
     "image": "https://cdn.zapier.com/storage/services/8cb5117df433463e59ca368732335ea2.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    }
   ]
  },
  "formless": {
-  "title": "Spam check new formless submissions with OOPSpam and send outbound email notifications",
+  "title": "Spam check new formless submissions with Oopspam and send outbound email notifications",
   "url": "https://zapier.com/apps/email/integrations/formless/1575895/spam-check-new-formless-submissions-with-oopspam-and-send-outbound-email-notifications",
   "steps": [
    {
@@ -181,7 +181,7 @@
     "image": "https://cdn.zapier.com/storage/developer_cli/28e8719349595dbdc644eb53a291a1f1.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },
@@ -198,7 +198,7 @@
   ]
  },
  "gravity-forms": {
-  "title": "Spam check new Gravity Forms contact form submissions with OOPSpam and send outbound emails",
+  "title": "Spam check new Gravity Forms contact form submissions with Oopspam and send outbound emails",
   "url": "https://zapier.com/apps/email/integrations/gravity-forms/1208745/spam-check-new-gravity-forms-contact-form-submissions-with-oopspam-and-send-outbound-emails",
   "steps": [
    {
@@ -207,7 +207,7 @@
     "image": "https://cdn.zapier.com/storage/services/3d15efa7393283182b8539dbb4cfc720.png"
    },
    {
-    "app": "OOPSpam",
+    "app": "Oopspam",
     "label": "Check for Spam",
     "image": "https://cdn.zapier.com/storage/developer_cli/460a70d57624d6d1bd5ab5c71ba72376.png"
    },

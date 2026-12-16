@@ -23,7 +23,7 @@
 {% set hubAllList = [] %}
 {% for app in appsData1 %}{% for c in app.categories %}{% if c.slug == hubCat %}{% set _ = hubAllList.push(app.slug) %}{% endif %}{% endfor %}{% endfor %}
 {% set flow = {
-  label: "Your " + hubNoun + " app → OOPSpam → Filter → your next step",
+  label: "Your " + hubNoun + " app → Oopspam → Filter → your next step",
   item: cat.item, itemPlural: cat.itemPlural,
   trigger: { app: "Your " + hubNoun + " app", image: false, step: cat.trigger },
   dest: cat.dest, examples: cat.examples, templateNote: ""
@@ -32,7 +32,7 @@
   name: "your " + hubNoun + " app", triggerApp: "your " + hubNoun + " app", triggerStep: cat.trigger, triggerExact: false, item: cat.item,
   contentHint: "The message, comments or description field of the " + cat.item + ".", emailHint: "The sender's email address.",
   noIP: false, context: cat.context, template: false, appImage: false, dest: cat.dest,
-  zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "OOPSpam on Zapier"
+  zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "Oopspam on Zapier"
 } %}
 {% set guides = [] %}
 {% for k in integrationGuides.hubs[hubCat] %}{% if integrationGuides.articles[k] %}{% set _ = guides.push(integrationGuides.articles[k]) %}{% endif %}{% endfor %}

@@ -10,7 +10,7 @@
 {% macro row(label, value, kind) %}<div class="mock-row"><span class="mock-l">{{ label }}</span><span class="mock-f{% if kind == 'empty' %} is-empty{% endif %}">{% if kind == 'chip' %}<span class="chip">{{ value }}</span>{% elif kind == 'radio' %}<span class="radio on">True</span><span class="radio">False</span>{% else %}{{ value }}{% endif %}</span></div>{% endmacro %}
 <section class="wrap block-gap" aria-labelledby="setup-h">
   <h2 id="setup-h">Set it up in four steps</h2>
-  <p class="lede">You need a Zapier account and a free oopspam API key. The OOPSpam app asks for the key the first time you add it to a Zap.</p>
+  <p class="lede">You need a Zapier account and a free Oopspam API key. The Oopspam app asks for the key the first time you add it to a Zap.</p>
   <ol class="setup">
     <li>
       <div class="step-main">
@@ -28,7 +28,7 @@
     </li>
     <li>
       <div class="step-main">
-        <b>Action: OOPSpam, Check for Spam</b>
+        <b>Action: Oopspam, Check for Spam</b>
         <p>Map these fields from the trigger. Only Content is needed; each extra field adds a check.</p>
         <dl class="fields">
           <div><dt><span class="lbl">Content</span></dt><dd>{{ setup.contentHint | safe }}<small>The text the check reads. Pick the longest field.</small></dd></div>
@@ -45,7 +45,7 @@
         </ul>
         {% if setup.shots and setup.shots.check %}{{ shot(setup.shots.check) }}{% else %}
         <div class="mock" aria-hidden="true">
-          {{ head('<img src="/favicon.svg" alt="" width="28" height="28">', '2. Check for Spam', 'OOPSpam') }}
+          {{ head('<img src="/favicon.svg" alt="" width="28" height="28">', '2. Check for Spam', 'Oopspam') }}
           {{ row('Content', '1. Message', 'chip') }}
           {{ row('Context', 'Enter text or insert data…', 'empty') }}
           {% if setup.noIP %}{{ row('Sender IP', 'Not available', 'empty') }}{% else %}{{ row('Sender IP', '1. IP Address', 'chip') }}{% endif %}
@@ -53,7 +53,7 @@
           {{ row('Block temporary/disposable emails', '', 'radio') }}
         </div>{% endif %}
       </div>
-      <p class="note"><span>Nothing is stored unless you turn on <b>Log submissions to oopspam</b>.</span></p>
+      <p class="note"><span>Nothing is stored unless you turn on <b>Log submissions to Oopspam</b>.</span></p>
     </li>
     <li>
       <div class="step-main">
@@ -85,6 +85,6 @@
   </ol>
   <div class="cta template-link">
     {% if setup.template %}<a class="go" href="{{ setup.template.url }}" rel="noopener">Open the ready-made Zap template{{ arr() }}</a>{% endif %}
-    <a class="go" href="{{ setup.zapierUrl }}" rel="noopener">{{ setup.zapierLabel or (setup.name + " and OOPSpam on Zapier") }}{{ arr() }}</a>
+    <a class="go" href="{{ setup.zapierUrl }}" rel="noopener">{{ setup.zapierLabel or (setup.name + " and Oopspam on Zapier") }}{{ arr() }}</a>
   </div>
 </section>

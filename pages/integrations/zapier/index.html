@@ -3,13 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Zapier Spam Protection for {{ appsData1.length | string }} Apps | oopspam</title>
-  <meta name="description" content="Add the OOPSpam step to any Zap. Form, CRM, help desk, website and review apps get a 0–6 spam score, and a Filter stops spam before your next step.">
+  <title>Zapier Spam Protection for {{ appsData1.length | string }} Apps | Oopspam</title>
+  <meta name="description" content="Add the Oopspam step to any Zap. Form, CRM, help desk, website and review apps get a 0–6 spam score, and a Filter stops spam before your next step.">
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/integrations/zapier/" />
-  <meta property="og:title" content="Zapier Spam Protection | oopspam" />
-  <meta property="og:description" content="Add the OOPSpam step to any Zap. A 0–6 spam score and a Filter stop spam before your next step." />
+  <meta property="og:title" content="Zapier Spam Protection | Oopspam" />
+  <meta property="og:description" content="Add the Oopspam step to any Zap. A 0–6 spam score and a Filter stop spam before your next step." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
@@ -35,7 +35,7 @@
 {% from "partials/zap-macros.njk" import arr %}
 {% set cat = integrationCategories.forms %}
 {% set flow = {
-  label: "Your app → OOPSpam → Filter → your next step",
+  label: "Your app → Oopspam → Filter → your next step",
   item: cat.item, itemPlural: cat.itemPlural,
   trigger: { app: "Your app", image: false, step: "New submission, lead or ticket" },
   dest: cat.dest, examples: cat.examples, templateNote: ""
@@ -45,9 +45,9 @@
   contentHint: "The message, comments or description field.", emailHint: "The sender's email address.",
   noIP: false, context: cat.context, template: false,
   appImage: false, dest: cat.dest,
-  zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "OOPSpam on Zapier",
+  zapierUrl: "https://zapier.com/apps/oopspam/integrations", zapierLabel: "Oopspam on Zapier",
   shots: {
-    check: { src: "/assets/zapier/check-for-spam.webp", w: 816, h: 1326, alt: "The OOPSpam Check for Spam step in Zapier with Content, Context, Sender IP and Email mapped, and short-message and disposable-email blocking turned on", caption: "The OOPSpam step in Zapier, with example data mapped." },
+    check: { src: "/assets/zapier/check-for-spam.webp", w: 816, h: 1326, alt: "The Oopspam Check for Spam step in Zapier with Content, Context, Sender IP and Email mapped, and short-message and disposable-email blocking turned on", caption: "The Oopspam step in Zapier, with example data mapped." },
     filter: { src: "/assets/zapier/filter.webp", w: 810, h: 626, alt: "Filter by Zapier set to only continue if 2. Spam Score, Number, is less than 3", caption: "The Filter: only continue if Spam Score is less than 3." }
   }
 } %}
@@ -60,7 +60,7 @@
     <div class="hero-head">
       <h1>Stop spam in your Zaps</h1>
       <div>
-        <p class="lede">Add the <b>OOPSpam</b> step after any trigger. It works with {{ appsData1.length }} form, CRM, help desk, website and review apps on Zapier.</p>
+        <p class="lede">Add the <b>Oopspam</b> step after any trigger. It works with {{ appsData1.length }} form, CRM, help desk, website and review apps on Zapier.</p>
         <div class="cta">
           <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
           <a class="go" href="#apps">Find your app{{ arr() }}</a>
@@ -113,10 +113,10 @@
   <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
     <h2 id="faq-h">Questions</h2>
     <div class="faq">
-      <details><summary>Does my app need its own oopspam integration?</summary><p>No. Any app with a Zapier trigger works: the OOPSpam step reads the fields you map from that trigger.</p></details>
-      <details><summary>What does the OOPSpam step return?</summary><p>A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.</p></details>
-      <details><summary>Does it cost extra?</summary><p>oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.</p></details>
-      <details><summary>Does oopspam store the messages it checks?</summary><p>No, unless you turn on <b>Log submissions to oopspam</b> in the step. Then you can review them in your oopspam dashboard.</p></details>
+      <details><summary>Does my app need its own Oopspam integration?</summary><p>No. Any app with a Zapier trigger works: the Oopspam step reads the fields you map from that trigger.</p></details>
+      <details><summary>What does the Oopspam step return?</summary><p>A spam score from 0 to 6 and a report of which checks matched. Treat 3 and above as spam in your Filter step.</p></details>
+      <details><summary>Does it cost extra?</summary><p>Oopspam includes 40 free checks a month, and each Zap run uses one. Paid plans start when you need more; your Zapier plan is separate.</p></details>
+      <details><summary>Does Oopspam store the messages it checks?</summary><p>No, unless you turn on <b>Log submissions to Oopspam</b> in the step. Then you can review them in your Oopspam dashboard.</p></details>
     </div>
   </section>
 
