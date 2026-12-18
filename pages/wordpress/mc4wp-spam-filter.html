@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stop MC4WP spam sign-ups without a CAPTCHA. Oopspam blocks fake subscribers in the background, with country, VPN and rate-limit filters. 40 free checks a month.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/wordpress/mc4wp-spam-filter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="MC4WP Spam Filter (No CAPTCHA) | Oopspam" />
+  <meta property="og:description" content="Stop MC4WP spam sign-ups without a CAPTCHA. Oopspam blocks fake subscribers in the background, with country, VPN and rate-limit filters. 40 free checks a month." />
+  <meta property="og:image" content="https://www.oopspam.com/blog/assets/posts/mc4wp_header_meta.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>MC4WP Spam Filter (No CAPTCHA) | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/wordpress/mc4wp-spam-filter" />
+  {% include "partials/headScript.njk" %}
+</head>
+
+<body class="alternative">
+  {% include "partials/navigation.njk" %}
+  {# Page content lives in partials/form-plugin-page.njk; only the plugin-specific copy is here. #}
+  {% set fp = {
+  "name": "MC4WP",
+  "heroSub": "The Oopspam Anti-Spam plugin checks every MC4WP: Mailchimp for WordPress sign-up in the background. It stops fake and spam sign-ups before they reach your Mailchimp audience, with nothing for visitors to solve.",
+  "whyTitle": "Why MC4WP still gets spam",
+  "why": [
+    "MC4WP forms are public and easy for bots to find. Every fake sign-up clutters your Mailchimp audience, hurts your email deliverability and can get your account flagged.",
+    "Double opt-in stops many fake subscribers, but bots still hit your form again and again and trigger Mailchimp API requests.",
+    "Since MC4WP 4.7, Google reCAPTCHA is no longer supported directly in its forms, so a CAPTCHA now means another plugin and a challenge for every subscriber."
+  ],
+  "builtins": [
+    {
+      "name": "Double opt-in",
+      "text": "Subscribers confirm their email before they're added. Bots still submit the form and trigger Mailchimp API calls."
+    },
+    {
+      "name": "reCAPTCHA",
+      "text": "No longer supported directly in MC4WP forms since version 4.7."
+    },
+    {
+      "name": "hCaptcha",
+      "text": "Works through a separate plugin, and puts a challenge in front of every subscriber."
+    }
+  ],
+  "blocked": "The visitor sees the message you wrote, and the sign-up is stopped before it reaches Mailchimp. It is saved in the plugin's Spam Entries log with its score and the reason it was blocked.",
+  "settings": {
+    "src": "/assets/form-plugins/settings-mc4wp.png",
+    "w": 2646,
+    "h": 616,
+    "alt": "The MC4WP: Mailchimp for WordPress section of the Oopspam Anti-Spam settings: Activate Spam Protection switched on and the Mailchimp spam message"
+  },
+  "guides": [
+    {
+      "title": "4 Ways to Protect Your MC4WP: Mailchimp for WordPress from Spam",
+      "url": "https://www.oopspam.com/blog/4-ways-to-protect-your-mc4wp-mailchimp-for-wordpress-from-spam",
+      "image": "https://www.oopspam.com/blog/assets/posts/mc4wp_header_meta.png"
+    },
+    {
+      "title": "How to Block Countries in MC4WP: Mailchimp for WordPress",
+      "url": "https://www.oopspam.com/blog/how-to-block-countries-in-mc4wp-mailchimp-for-wordpress",
+      "image": "https://www.oopspam.com/blog/assets/posts/mc4wp_header.png"
+    },
+    {
+      "title": "How to Block VPN and Data Center IP Submissions in MC4WP: Mailchimp for WordPress",
+      "url": "https://www.oopspam.com/blog/how-to-block-vpn-and-data-center-ip-submissions-in-mc4wp-mailchimp-for-wordpress",
+      "image": "https://www.oopspam.com/blog/assets/posts/header_mc4wp_vpn.jpg"
+    },
+    {
+      "title": "How to Limit Form Submissions in MC4WP: Mailchimp for WordPress",
+      "url": "https://www.oopspam.com/blog/how-to-limit-form-submissions-in-mc4wp-mailchimp-for-wordpress",
+      "image": "https://www.oopspam.com/blog/assets/posts/mc4wp_rt.jpg"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Should I keep double opt-in turned on?",
+      "a": "Yes. Double opt-in and Oopspam work well together. Oopspam stops spam sign-ups before they reach Mailchimp, and double opt-in makes sure real subscribers confirm their email."
+    },
+    {
+      "q": "Does Oopspam reduce Mailchimp API calls?",
+      "a": "Yes. Blocked sign-ups are stopped in WordPress, so they never trigger a request to Mailchimp."
+    },
+    {
+      "q": "Do I need to change my forms?",
+      "a": "No. Switch on protection once in the plugin settings and it covers every MC4WP form on your site."
+    },
+    {
+      "q": "Will it slow down my site?",
+      "a": "No. The check happens on your server when the form is submitted. Nothing extra loads in your visitors' browsers."
+    },
+    {
+      "q": "What if a real message gets blocked?",
+      "a": "Find it in the plugin's Spam Entries log, which shows why it was blocked. To make sure it doesn't happen again, add the sender's email or IP address to your allowed list, or lower the sensitivity level."
+    },
+    {
+      "q": "Is Oopspam GDPR compliant?",
+      "a": "Yes. Logs stay in your own WordPress database, and nothing is stored on our servers unless you turn on remote logging. You can also switch off checks that use personal data. See our <a class=\"text-link\" href=\"/gdpr\">GDPR notice</a> and <a class=\"text-link\" href=\"/dpa\">Data Processing Agreement</a>."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Every account includes 40 free spam checks a month. Paid plans are priced by the number of checks, not the number of sites, so one API key covers every website you manage. See the pricing above."
+    }
+  ],
+  "path": "/wordpress/mc4wp-spam-filter",
+  "ctaTitle": "Your Mailchimp audience, minus the spam"
+} %}
+  {% include "partials/form-plugin-page.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+</body>
+
+</html>

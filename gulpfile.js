@@ -111,7 +111,11 @@ gulp.task('build', function () {
                 integrationsHidden: Array.from(loadIntegrationsNoindex()).concat(Object.keys(loadIntegrationsCanonical())),
                 integrationCategories: readJson('integrations-categories.json', {}),
                 integrationGuides: readJson('integrations-guides.json', { articles: {}, hubs: {} }),
-                listCleanup: readJson('list-cleanup.json', {})
+                listCleanup: readJson('list-cleanup.json', {}),
+                // Make, n8n and Bubble landing pages (templates/platform-page.njk)
+                platforms: readJson('platforms.json', {}),
+                // Ratings and review quotes for /reviews and the form-plugin pages (built by gen/make_reviews.py)
+                reviewsData: readJson('reviews.json', {})
             };
         }))
         // Renders template with nunjucks
@@ -135,7 +139,8 @@ gulp.task('sitemap', function () {
         './compare/*.html',
         './integrations/*.html',
         './integrations/zapier/*.html',
-        './reviews/*.html'
+        './reviews/*.html',
+        './wordpress/*.html'
     ];
     const through2 = require('through2');
     return gulp.src(sources, { base: './' })

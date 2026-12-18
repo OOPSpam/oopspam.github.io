@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stop Elementor Forms spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/wordpress/elementor-forms-spam-filter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Elementor Forms Spam Filter (No CAPTCHA) | Oopspam" />
+  <meta property="og:description" content="Stop Elementor Forms spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month." />
+  <meta property="og:image" content="https://www.oopspam.com/blog/assets/posts/elementor-forms/ef-meta-image.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Elementor Forms Spam Filter (No CAPTCHA) | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/wordpress/elementor-forms-spam-filter" />
+  {% include "partials/headScript.njk" %}
+</head>
+
+<body class="alternative">
+  {% include "partials/navigation.njk" %}
+  {# Page content lives in partials/form-plugin-page.njk; only the plugin-specific copy is here. #}
+  {% set fp = {
+  "name": "Elementor Forms",
+  "heroSub": "The Oopspam Anti-Spam plugin checks every Elementor Forms submission in the background. It blocks spam from bots and real people before it reaches your inbox, with nothing for visitors to solve.",
+  "whyTitle": "Why Elementor Forms still gets spam",
+  "why": [
+    "Elementor Forms comes with Elementor Pro and runs on a huge number of WordPress sites, so spam bots know exactly what to look for.",
+    "Its built-in honeypot and reCAPTCHA stop many simple bots, but neither reads the message itself. Spam typed by real people, and bots that behave like people, still get through.",
+    "reCAPTCHA also loads Google's script on your pages, and Elementor doesn't let you choose how strict reCAPTCHA v3 is."
+  ],
+  "builtins": [
+    {
+      "name": "Honeypot field",
+      "text": "A hidden field that catches bots which fill in every field. Smarter bots simply skip it."
+    },
+    {
+      "name": "reCAPTCHA v2 and v3",
+      "text": "v2 makes visitors solve a challenge. v3 runs in the background, but Elementor gives you no control over its score threshold."
+    },
+    {
+      "name": "hCaptcha",
+      "text": "Not built in. You need the separate hCaptcha for WordPress plugin to add it."
+    }
+  ],
+  "blocked": "The visitor sees the message you wrote, and the submission doesn't reach you. It is saved in the plugin's Spam Entries log with its score and the reason it was blocked.",
+  "settings": {
+    "src": "/assets/form-plugins/settings-elementor.png",
+    "w": 2650,
+    "h": 1074,
+    "alt": "The Elementor Forms section of the Oopspam Anti-Spam settings: Activate Spam Protection switched on, the spam message, content field mapping by form name and field ID, and the forms to skip"
+  },
+  "guides": [
+    {
+      "title": "5 Ways to Protect Your Elementor Forms from Spam",
+      "url": "https://www.oopspam.com/blog/spam-protection-for-elementor-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/elementor-forms/ef-meta-image.png"
+    },
+    {
+      "title": "How to Block Countries in Elementor Forms",
+      "url": "https://www.oopspam.com/blog/how-to-block-countries-in-elementor-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/header_elementor.jpg"
+    },
+    {
+      "title": "How to Block VPN and Data Center IP Submissions in Elementor Forms",
+      "url": "https://www.oopspam.com/blog/how-to-block-vpn-and-data-center-ip-submissions-in-elementor-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/how-to-block-vpn-and-data-center-ip-submissions-in-elementor-forms.jpg"
+    },
+    {
+      "title": "How to Limit Form Submissions in Elementor Forms",
+      "url": "https://www.oopspam.com/blog/how-to-limit-form-submissions-in-elementor-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/limitform_elforms.jpg"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Oopspam work with Elementor Forms's honeypot and reCAPTCHA?",
+      "a": "Yes. Oopspam runs alongside them, so you can keep them or remove them. If you remove reCAPTCHA, your pages no longer have to load Google's script."
+    },
+    {
+      "q": "My form has several text fields. Which one does Oopspam check?",
+      "a": "You choose. Under <strong>Content field mapping</strong>, add the form name and the IDs of the fields that hold the message. If you add several field IDs for one form, their values are checked together. You can also list forms to skip under <strong>Don't protect these forms</strong>."
+    },
+    {
+      "q": "Does it work with Elementor Atomic Forms?",
+      "a": "Yes. Elementor's new Atomic Forms have their own section in the Oopspam Anti-Spam settings. See <a class=\"text-link\" href=\"/wordpress/elementor-atomic-forms-spam-filter\">Oopspam for Elementor Atomic Forms</a>."
+    },
+    {
+      "q": "Do I need to change my forms?",
+      "a": "No. Switch on protection once in the plugin settings and it covers every Elementor Forms form on your site."
+    },
+    {
+      "q": "Will it slow down my site?",
+      "a": "No. The check happens on your server when the form is submitted. Nothing extra loads in your visitors' browsers."
+    },
+    {
+      "q": "What if a real message gets blocked?",
+      "a": "Find it in the plugin's Spam Entries log, which shows why it was blocked. To make sure it doesn't happen again, add the sender's email or IP address to your allowed list, or lower the sensitivity level."
+    },
+    {
+      "q": "Is Oopspam GDPR compliant?",
+      "a": "Yes. Logs stay in your own WordPress database, and nothing is stored on our servers unless you turn on remote logging. You can also switch off checks that use personal data. See our <a class=\"text-link\" href=\"/gdpr\">GDPR notice</a> and <a class=\"text-link\" href=\"/dpa\">Data Processing Agreement</a>."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Every account includes 40 free spam checks a month. Paid plans are priced by the number of checks, not the number of sites, so one API key covers every website you manage. See the pricing above."
+    }
+  ],
+  "path": "/wordpress/elementor-forms-spam-filter"
+} %}
+  {% include "partials/form-plugin-page.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+</body>
+
+</html>

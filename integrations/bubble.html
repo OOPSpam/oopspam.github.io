@@ -1,0 +1,591 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spam Protection for Bubble.io Apps | Oopspam</title>
+  <meta name="description" content="Install the official Oopspam plugin for Bubble.io. Check for spam (Oopspam) checks each submission in your workflow and returns Is it spam?, with no CAPTCHA.">
+  <link rel="canonical" href="https://www.oopspam.com/integrations/bubble" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/integrations/bubble" />
+  <meta property="og:title" content="Spam Protection for Bubble.io Apps | Oopspam" />
+  <meta property="og:description" content="Install the official Oopspam plugin for Bubble.io. Check for spam (Oopspam) checks each submission in your workflow and returns Is it spam?, with no CAPTCHA." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.oopspam.com/#organization",
+      "name": "Oopspam",
+      "url": "https://www.oopspam.com/",
+      "logo": "https://www.oopspam.com/assets/oopspamLogo.svg",
+      "sameAs": [
+        "https://wordpress.org/plugins/oopspam-anti-spam/",
+        "https://www.trustpilot.com/review/oopspam.com",
+        "https://twitter.com/oopspamapi",
+        "https://github.com/OOPSpam",
+        "https://www.linkedin.com/company/oopspam/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.oopspam.com/#website",
+      "url": "https://www.oopspam.com/",
+      "name": "Oopspam",
+      "publisher": { "@id": "https://www.oopspam.com/#organization" }
+    }
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Integrations", "item": "https://www.oopspam.com/integrations/" },
+    { "@type": "ListItem", "position": 2, "name": "Bubble", "item": "https://www.oopspam.com/integrations/bubble" }
+  ]
+}
+  </script>
+</head>
+<body>
+ <header >
+    <div class="navbar has-background-white	">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item" href="/">
+            <img src="/assets/oopspamLogo.svg" alt="Oopspam logo" width="120" height="30">
+          </a>
+          <a id="navbarBurger" role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+            data-target="navigation-bar">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </a>
+        </div>
+        <div id="navigation-bar" class="navbar-menu">
+          <div class="navbar-start">
+          </div>
+          <div class="navbar-end">
+            <a href="https://www.oopspam.com/pricing" class="navbar-item  has-text-black">
+              Pricing
+            </a>
+            <a href="https://www.oopspam.com/help" class="navbar-item  has-text-black">
+              Documentation
+           </a>
+            <a href="https://www.oopspam.com/integrations" class="navbar-item  has-text-black">
+              Integrations
+           </a>
+            <a href="https://www.oopspam.com/#contact" class="navbar-item has-text-black">
+              Contact
+            </a>
+            <div class="navbar-item">
+                 <a href="https://app.oopspam.com/Identity/Account/Login" class="has-text-black button  is-light">
+              Log in
+            </a>
+            </div>
+            <div class="navbar-item">
+             <a href="https://app.oopspam.com/Identity/Account/Register" class="has-text-black button is-warning is-bg-orange">
+              Get started
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="zp">
+  <header class="wrap hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">Bubble</span></nav>
+    <div class="hero-head">
+      <h1>Stop spam in your Bubble app</h1>
+      <div>
+        <p class="lede">Install the official <b>Oopspam</b> plugin and add <b>Check for spam (Oopspam)</b> to your form's workflow. It tells you whether a submission is spam, so you can end the workflow before it reaches your inbox. Visitors never see a CAPTCHA.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="go" href="https://bubble.io/plugin/oopspam-spam-detection-1582908608700x936823858020745200" rel="noopener">Oopspam plugin on Bubble<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="fine">40 free checks a month. No credit card.</p>
+      </div>
+    </div>
+  </header>
+
+  
+
+
+
+
+
+<section class="band wrap" aria-labelledby="zap-label">
+  <div class="zap is-spam no-js" data-zap data-examples='{&quot;spam&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Get 1000 backlinks cheap, best SEO services, visit our site now!&quot;,&quot;email&quot;:&quot;rankfast@mailtemp.example&quot;,&quot;score&quot;:6,&quot;why&quot;:&quot;SEO offer packed with spam words&quot;},&quot;real&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Hi, I&#39;d like a quote for 3 office chairs.&quot;,&quot;email&quot;:&quot;dana@harbourcafe.example&quot;,&quot;score&quot;:0,&quot;why&quot;:&quot;Clean message and a trusted email&quot;}}' data-stop="Workflow ends" data-pass="Continues" data-gate="Terminate this workflow">
+    <div class="zap-head" data-tag="Workflow">
+      <p class="what" id="zap-label"><b class="tag">Workflow</b>Button is clicked → Check for spam → Terminate if spam → Send email</p>
+      <div class="zap-tools">
+        <div class="switch" role="group" aria-label="Example message">
+          <button type="button" data-show="spam" aria-pressed="true">Spam</button>
+          <button type="button" data-show="real" aria-pressed="false">Real<span class="d"> submission</span></button>
+        </div>
+        <button type="button" class="pause" aria-pressed="false" aria-label="Pause the example">
+          <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 V 11.5 M10 2.5 V 11.5" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 L 11.5 7 L 4 11.5 Z" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+    <ol class="stations">
+      <li class="station station-1">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 2.5 H 14.5 V 15.5 H 3.5 Z M6 6 H 12 M6 9 H 12 M6 12 H 9.5" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><span class="app">Button is clicked</span><span class="step">Element event</span></p></div>
+          <div class="card-body">
+            <p class="meta" data-k="src">Contact form</p>
+            <p class="msg" data-k="msg">Get 1000 backlinks cheap, best SEO services, visit our site now!</p>
+            <p class="meta" data-k="email">rankfast@mailtemp.example</p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-1" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-2">
+        <div class="card">
+          <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">Check for spam</span><span class="step">Oopspam plugin action</span></p></div>
+          <div class="card-body">
+            <p class="scorebox">Score <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span><span class="of">of 6</span></p>
+            <p class="why" data-k="why">SEO offer packed with spam words</p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-2" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-3">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 3.5 H 15.5 L 10.5 9.5 V 14.5 L 7.5 13 V 9.5 Z" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></span><p><span class="app">Terminate</span><span class="step d">this workflow, only when</span><span class="step m">Only when Is it spam? is yes</span></p></div>
+          <div class="card-body">
+            <p class="rule">Only when Is it spam? is yes</p>
+            <p class="stamp stop" data-k="gate"><span>Workflow ends</span></p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-3" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-4">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 10.5 V 15 H 15.5 V 10.5 M9 2.5 V 10.5 M5.5 7.5 L 9 11 L 12.5 7.5" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><span class="app">Send email</span><span class="step">Step 4</span></p></div>
+          <div class="card-body">
+            <p class="rule">Emails you the message</p>
+            <p class="stamp idle" data-k="out" data-done="Sent"><span>Nothing sent</span></p>
+          </div>
+        </div>
+        
+      </li>
+    </ol>
+    <p class="sr-only" role="status" data-k="status"></p>
+    
+  </div>
+</section>
+
+
+  <section class="wrap block-gap" aria-labelledby="setup-h">
+    <h2 id="setup-h">Set it up in five steps</h2>
+    <p class="lede">You need a Bubble app with a form and a free Oopspam API key. The steps follow our <a href="/blog/spam-protection-for-bubble.io">Bubble guide</a>.</p>
+    <ol class="setup">
+      
+      <li>
+        <div class="step-main">
+          <b>Install the plugin</b>
+          <p>In the Bubble editor, go to <i>Plugins</i> → <i>Add plugins</i>, search for <span class="lbl">Oopspam</span> and click <span class="lbl">Install</span>. Open the installed plugin and paste your key into <span class="lbl">Oopspam API key</span>.</p>
+          
+          
+          
+          
+          
+          
+        </div>
+        
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Add the Oopspam Visitor IP element</b>
+          <p>In the <i>Design</i> tab, search the element list for <span class="lbl">Oopspam Visitor IP</span> and drag it onto the page with your form. It's invisible to visitors.</p>
+          
+          
+          
+          
+          
+          <figure class="shot" style="max-width: 560px"><div class="frame"><a href="/assets/bubble/visitor-ip.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/bubble/visitor-ip.webp" alt="The Oopspam Visitor IP element in the Bubble element list, dragged onto the page" width="560" height="495"></a></div><figcaption>The Oopspam Visitor IP element on the page.</figcaption></figure>
+        </div>
+        <p class="note"><span>It provides the visitor&#39;s IP address and your app&#39;s domain. If an ad blocker stops it, the check still runs without the IP.</span></p>
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Add Check for spam (Oopspam)</b>
+          <p>In your form's workflow, add <span class="lbl">Show an element</span> for your thank-you message first. Then click <i>Click here to add an action</i> → <i>Plugins</i> → <span class="lbl">Check for spam (Oopspam)</span> and fill in the fields.</p>
+          
+          <dl class="fields">
+            <div><dt><span class="lbl">Content</span></dt><dd>Your message input's value.<small>The text the check reads.</small></dd></div>
+            <div><dt><span class="lbl">Email</span></dt><dd>Your email input's value.<small>Optional.</small></dd></div>
+            <div><dt><span class="lbl">Sender IP</span></dt><dd><i>oopspamVisitorIP A's IP</i><small>From the Visitor IP element.</small></dd></div>
+            <div><dt><span class="lbl">Your domain</span></dt><dd><i>oopspamVisitorIP A's Your domain</i><small>Shows which site a submission came from in your Oopspam dashboard.</small></dd></div>
+            <div><dt><span class="lbl">Context</span></dt><dd><b>Optional.</b> A description of your website for contextual detection.<small>Leave it empty for standard detection.</small></dd></div>
+            
+          </dl>
+          <p class="opts-lead">Every option has a default. Change what you need:</p>
+          <ul class="opts">
+            <li><span class="lbl">Block short content</span><span>On by default. Messages under 20 characters count as spam.</span></li>
+            <li><span class="lbl">Block disposable email</span><span>Blocks temporary email addresses.</span></li>
+            <li><span class="lbl">Block VPN</span><span>Also <span class="lbl">Block data center IPs</span> for submissions from cloud providers.</span></li>
+            <li><span class="lbl">Spam threshold</span><span>The score at which <i>Is it spam?</i> becomes yes. Default 3.</span></li>
+            
+          </ul>
+          
+          <figure class="shot" style="max-width: 460px"><div class="frame"><a href="/assets/bubble/check-for-spam.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/bubble/check-for-spam.webp" alt="The Check for spam (Oopspam) action in Bubble with Content, Email, Sender IP and Your domain filled in, and its options" width="492" height="840"></a></div><figcaption>The action with the fields filled in.</figcaption></figure>
+        </div>
+        <p class="note"><span>Spammers see the thank-you message too, so they have no reason to try again.</span></p>
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Terminate when it&#39;s spam</b>
+          <p>Add <span class="lbl">Terminate this workflow</span> after the check, with this <i>Only when</i> condition:</p>
+          <pre class="cond"><code>Result of step 2 (Check for spam (Oopspam))&#39;s Is it spam? is yes</code></pre>
+          
+          
+          
+          
+          <figure class="shot" style="max-width: 493px"><div class="frame"><a href="/assets/bubble/terminate.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/bubble/terminate.webp" alt="Terminate this workflow in Bubble, Only when: Result of step 2 (Check for spam)&#39;s Is it spam? is yes" width="493" height="282"></a></div><figcaption>The terminate step and its condition.</figcaption></figure>
+        </div>
+        
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Send the email</b>
+          <p>Add <span class="lbl">Send email</span>, or create a thing or notify Slack, from your form fields. It only runs when the submission isn't spam.</p>
+          
+          
+          
+          
+          
+          
+        </div>
+        <p class="note"><span>Preview in Debug mode with Step-by-step to see the Score and Reason for each test.</span></p>
+      </li>
+      
+    </ol>
+  </section>
+
+  
+  <section class="wrap block-gap" aria-labelledby="returns-h">
+    <h2 id="returns-h">What the action returns</h2>
+    <dl class="fields returns">
+      <div><dt><span class="lbl">Is it spam?</span></dt><dd><i>yes</i> when the score is at or above your threshold (default 3).</dd></div>
+      <div><dt><span class="lbl">Score</span></dt><dd>0 (clean) to 6 (spam).</dd></div>
+      <div><dt><span class="lbl">Reason</span></dt><dd>Why it was flagged, such as “spam content, disposable email”.</dd></div>
+      <div><dt><span class="lbl">Spam words</span></dt><dd>Spam words found in the content.</dd></div>
+      <div><dt><span class="lbl">Error</span></dt><dd>Filled only if the check couldn't run.</dd></div>
+      
+    </dl>
+  </section>
+  
+
+  
+  <section class="wrap block-gap" aria-labelledby="uses-h">
+    <h2 id="uses-h">Beyond contact forms</h2>
+    <p class="lede">The same action protects any part of your app. Fill in Context only where there's a real message.</p>
+    <div class="routes uses">
+      <div class="route"><p class="name">Sign-ups</p><p>Pass the email and Sender IP. Turn on Block disposable email, Block VPN and Block data center IPs, and turn off Block short content.</p></div>
+      <div class="route"><p class="name">E-commerce orders</p><p>Turn on Block VPN and Block data center IPs, and set Allowed countries to where you ship. Save Is it spam? and Reason on the order and review flagged orders by hand.</p></div>
+      <div class="route"><p class="name">Reviews and comments</p><p>Turn on Block short content and set Allowed languages. Use the product or post as Context, and keep flagged items hidden until approved.</p></div>
+      
+    </div>
+  </section>
+  
+
+  
+
+  <section class="wrap block-gap" aria-labelledby="alt-h">
+    <h2 id="alt-h">Not on Bubble?</h2>
+    <p class="lede">The same check runs in other tools, or straight from your own code.</p>
+    <div class="routes">
+      
+      <div class="route">
+        <p class="name">Zapier<small>Official Oopspam app</small></p>
+        <p>Add the Oopspam step after any trigger in a Zap, then a Filter on the Spam Score.</p>
+        <p class="links"><a class="go" href="/integrations/zapier/">Zapier integration<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">Make<small>Verified Oopspam Anti-Spam app</small></p>
+        <p>Add the Check for Spam module after your trigger in a scenario, then a Router filter on the score.</p>
+        <p class="links"><a class="go" href="/integrations/make">Make integration<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">API<small>For your own backend</small></p>
+        <p>One request with the message, email and IP returns the same 0–6 score.</p>
+        <p class="links"><a class="go" href="/spam-detection-api">Spam detection API<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">WordPress<small>Plugin</small></p>
+        <p>If your forms run on WordPress, the plugin checks them before anything reaches an automation.</p>
+        <p class="links"><a class="go" href="/wordpress">WordPress plugin<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+    </div>
+  </section>
+
+  
+  
+
+
+<section class="wrap block-gap" aria-labelledby="guides-h">
+  <h2 id="guides-h">Guides</h2>
+  <ul class="guides">
+    
+    <li><a href="/blog/spam-protection-for-bubble.io"><span class="img"><img src="https://www.oopspam.com/blog/assets/bubble_oopspam.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">Spam protection for Bubble.io</span><span class="k">Step-by-step guide<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li><a href="/blog/introducing-contextual-spam-detection"><span class="img"><img src="https://www.oopspam.com/blog/assets/posts/header_contextual.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">Context-aware spam detection: messages checked against your website&#39;s purpose</span><span class="k">Guide<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li><a href="/blog/why-legitimate-form-submissions-get-flagged-as-spam-and-how-to-reduce-false-positives"><span class="img"><img src="https://www.oopspam.com/blog/assets/posts/false_orders_meta.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">Why real submissions get flagged as spam, and how to reduce false positives</span><span class="k">Guide<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+  </ul>
+</section>
+
+
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>What happens if the check can&#39;t run?</summary><p>By default the submission goes through, so you never lose a real message. Turn on <b>Treat API errors as spam</b> to block it instead.</p></details>
+      <details><summary>Real messages are flagged. What should I do?</summary><p>Check <b>Reason</b> in the debugger, raise the <b>Spam threshold</b> or turn off the filter that triggered, and report the message as not spam.</p></details>
+      <details><summary>How do I report a wrong result?</summary><p>Use the <b>Report spam / not spam (Oopspam)</b> action with the same values you passed to the check. Set <b>Should be spam</b> to yes for spam that got through, or no for a real message that was blocked.</p></details>
+      <details><summary>Do I still need the IP Geo plugin?</summary><p>No. The Oopspam Visitor IP element detects the IP now, so you can uninstall IP Geo once you've upgraded. See <a href="https://help.oopspam.com/other-integrations/bubble-io/#upgrading-from-the-old-version">Upgrading from the old version</a>.</p></details>
+      <details><summary>What about GDPR?</summary><p>Visitor IP and email addresses are personal data under GDPR. If you send them to Oopspam, mention Oopspam as a processor in your privacy policy. Logging to the Oopspam dashboard is off unless you turn on <b>Log to Oopspam dashboard</b>.</p></details>
+      
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Keep spam out of your Bubble app.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/integrations/">All integrations</a>
+      </div>
+      <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+  </section>
+</main>
+  <!-- Contact form -->
+  <section id="contact" class="section" style="padding-top:6em; padding-bottom:5em;">
+    <div class="container">
+      <div class="columns is-vcentered is-centered">
+        <div class="column is-half ">
+          <h3 class=" has-text-centered has-text-black">Contact us</h3>
+          <p class="copy has-text-centered" style="padding-top:10px;">Need to know more? Don't hesitate to contact us.</p>
+       <div id="contact-container">
+        <form id="contact_form" action="https://auto.oopspam.com/webhook/cedfc4c4-e0fd-4d97-b133-56ea844627b5"
+            class="pageclip-form" method="post">
+            <div class="columns">
+                <div class="column">
+                    <div class="name">
+                        <label for="name_input">Full Name</label>
+                        <input type="text" placeholder="Fred Armisen" name="name" id="name_input" required>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="email">
+                        <label for="email_input">Email Address</label>
+                        <input type="email" placeholder="fred@mail.com" name="email" id="email_input" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message">
+                <textarea name="message" placeholder="Your Message" id="message_input" cols="30" rows="5"
+                    required></textarea>
+            </div>
+
+            <div class="submit">
+                <button id="form_button" class="is-bg-orange pageclip-form__submit button is-warning is-rounded button-has-shadow" type="submit">
+                    <span>Submit</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="footer has-background-black site-footer">
+  <style>
+    .site-footer { padding: 3.5rem 1.5rem 2.5rem; }
+    .site-footer .footer-col h6 { font-family: 'Open Sans Bold', sans-serif; font-size: 15px; color: #ffdd57 !important; margin: 0 0 .9rem; text-align: left; }
+    .site-footer .footer-col h6 a { color: #ffdd57 !important; background-image: none; }
+    .site-footer .footer-col ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+    .site-footer .footer-col li { margin: 0 0 .55rem; }
+    .site-footer .footer-col li a { color: #fff !important; font-size: 15px; background-image: none; opacity: .9; }
+    .site-footer .footer-col li a:hover { opacity: 1; text-decoration: underline; text-underline-offset: .15em; }
+    .site-footer .footer-col li a .footer-status-badge { display: inline-block; width: auto; height: 20px; margin-left: .45rem; vertical-align: -4px; border-radius: 3px; opacity: 1; }
+    @media (max-width: 768px) { .site-footer .footer-col { margin-bottom: 1rem; } }
+  </style>
+  <div class="container">
+    <div class="columns is-multiline is-mobile">
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Product</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/spam-detection-api">Spam Detection API</a></li>
+          <li><a href="https://www.oopspam.com/wordpress">WordPress plugin</a></li>
+          <li><a href="https://www.oopspam.com/pricing">Pricing</a></li>
+          <li><a href="https://www.oopspam.com/reviews/">Customer Reviews</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Resources</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/blog">Blog</a></li>
+          <li><a href="https://www.oopspam.com/help">Documentation</a></li>
+          <li><a href="https://www.oopspam.com/#faq">FAQ</a></li>
+          <li><a href="https://www.oopspam.com/2025-spam-report">2025 Spam Report</a></li>
+          <li><a href="https://status.oopspam.com/">Status<img class="footer-status-badge" src="https://status.oopspam.com/api/status-page/default/badge" alt="Oopspam system status" width="25" height="20" loading="lazy"></a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/integrations/">Integrations</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/woocommerce">WooCommerce</a></li>
+          <li><a href="https://www.oopspam.com/anti-spam-filter-for-gravity-forms">Gravity Forms</a></li>
+          <li><a href="https://www.oopspam.com/spam-filter-for-contactform7">Contact Form 7</a></li>
+          <li><a href="https://www.oopspam.com/anti-spam-filter-for-ninja-forms">Ninja Forms</a></li>
+          <li><a href="https://www.oopspam.com/wordpress/elementor-forms-spam-filter">Elementor Forms</a></li>
+          <li><a href="https://www.oopspam.com/integrations/">View all integrations</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/compare/">Compare</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/akismet-alternative">Akismet alternative</a></li>
+          <li><a href="https://www.oopspam.com/recaptcha-alternative">reCAPTCHA alternative</a></li>
+          <li><a href="https://www.oopspam.com/hcaptcha-alternative">hCaptcha alternative</a></li>
+          <li><a href="https://www.oopspam.com/turnstile-alternative">Turnstile alternative</a></li>
+          <li><a href="https://www.oopspam.com/cleantalk-alternative">CleanTalk alternative</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/tools/">Free Tools</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/tools/spam-words-checker">Spam Words Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/domain-reputation-checker">Domain Reputation Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/disposable-email-checker">Disposable Email Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/report-ip">Report an IP</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/about">About</a></li>
+          <li><a href="https://www.oopspam.com/careers">Careers</a></li>
+          <li><a href="https://www.oopspam.com/affiliate">Affiliate Program</a></li>
+          <li><a href="https://www.oopspam.com/#contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+    <div class="has-background-black has-text-white bottom">
+      <div class="container is-fluid">
+        <div class="columns">
+          <div class="column">
+            <p class="has-text-white footer-legal">© 2017–2026 Oopspam LLC<span aria-hidden="true"> · </span><a href="https://www.oopspam.com/terms">Terms</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/privacypolicy">Privacy</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/gdpr">GDPR</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/dpa">DPA</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/security">Security</a></p>
+            <style>
+              .footer-legal { font-size: 14px; }
+              .footer-legal a { color: #fff !important; opacity: .8; background-image: none; }
+              .footer-legal a:hover { opacity: 1; text-decoration: underline; }
+              .footer-legal span { color: #888 !important; }
+            </style>
+          </div>
+          <div class="column has-text-right" style="display: flex; align-items: center; justify-content: flex-end;">
+            <style>
+              .footer-social { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+              .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; opacity: .85; background-image: none; transition: opacity .15s, transform .15s; }
+              .footer-social a:hover, .footer-social a:focus-visible { opacity: 1; transform: translateY(-1px); }
+              .footer-social img { display: block; width: 20px; height: 20px; object-fit: contain; }
+              .footer-social img.is-round { width: 24px; height: 24px; }
+              @media (max-width: 768px) { .footer-social { justify-content: flex-start; } .bottom .column.has-text-right { justify-content: flex-start !important; } }
+            </style>
+            <div class="footer-social">
+              <a href="https://www.linkedin.com/company/oopspam"><img src="/assets/linkedin-logo.svg" width="20" height="20" alt="Oopspam on LinkedIn"></a>
+              <a href="https://twitter.com/oopspamapi"><img src="/assets/x-logo.svg" width="20" height="20" alt="Oopspam on X"></a>
+              <a href="https://github.com/OOPSpam"><img class="is-round" src="/assets/github-circle.svg" width="24" height="24" alt="Oopspam on GitHub"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<script async defer src="https://scripts.withcabin.com/hello.js"></script>
+<script async src="/scripts/app.min.js"></script>
+<script src="/scripts/integrations.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "What happens if the check can't run?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "By default the submission goes through, so you never lose a real message. Turn on Treat API errors as spam to block it instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Real messages are flagged. What should I do?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Check Reason in the debugger, raise the Spam threshold or turn off the filter that triggered, and report the message as not spam."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How do I report a wrong result?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Use the Report spam / not spam (Oopspam) action with the same values you passed to the check. Set Should be spam to yes for spam that got through, or no for a real message that was blocked."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I still need the IP Geo plugin?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Oopspam Visitor IP element detects the IP now, so you can uninstall IP Geo once you've upgraded. See Upgrading from the old version ."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about GDPR?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Visitor IP and email addresses are personal data under GDPR. If you send them to Oopspam, mention Oopspam as a processor in your privacy policy. Logging to the Oopspam dashboard is off unless you turn on Log to Oopspam dashboard ."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
+

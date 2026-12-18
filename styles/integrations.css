@@ -268,7 +268,7 @@
   .zp .hero .cta { margin-top: 1.25rem; gap: .75rem 1.25rem; }
   .zp .zap-head .what { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .zp .zap-head { padding: .6rem .75rem; justify-content: flex-end; }
-  .zp .zap-head::before { content: "Zap"; margin-right: auto; background: #000; color: #fff; padding: .05rem .45rem; border-radius: 4px; font-family: var(--mono); font-size: 14px; }
+  .zp .zap-head::before { content: attr(data-tag); margin-right: auto; background: #000; color: #fff; padding: .05rem .45rem; border-radius: 4px; font-family: var(--mono); font-size: 14px; }
   .zp ol.stations { padding: 1rem .75rem; }
   .zp .station { gap: 0; }
   .zp .station .note { display: none; }
@@ -366,3 +366,15 @@
 .zp .shot.tall { max-width: 26rem; }
 .zp ol.setup .shot { max-width: 30rem; }
 @media (max-width: 768px) { .zp .lbl { white-space: normal; } .zp .zap-head .what { overflow: hidden; } }
+/* Make, n8n and Bubble pages (templates/platform-page.njk) */
+.zp code { color: #000 !important; font-family: var(--mono); font-size: .86em; padding: .05em .35em; border-radius: 4px; background: var(--blush-top); border: 1px solid #ecd3d3; white-space: nowrap; }
+.zp pre.cond { margin: 1rem 0 0; padding: .85rem 1rem; border: 1px solid #000; border-radius: 10px; background: #fff; overflow-x: auto; }
+.zp pre.cond code { font-size: 15px; line-height: 24px; padding: 0; border: 0; background: none; white-space: pre-wrap; overflow-wrap: anywhere; }
+.zp .shot .frame a { display: block; }
+.zp .opts-lead { margin-top: 1.25rem; }
+.zp ul.chips { list-style: none; margin: .75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.zp ul.chips li { font-size: 15px; line-height: 22px; }
+.zp ol.setup .step-main > p { max-width: 40rem; }
+.zp .routes.uses .route { grid-template-columns: minmax(0, 16rem) minmax(0, 1fr); }
+.zp dl.returns { max-width: 52rem; margin-top: 1.5rem; }
+@media (max-width: 1023px) { .zp .routes.uses .route { grid-template-columns: minmax(0, 1fr); } }

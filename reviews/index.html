@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
+  <link rel="stylesheet" href="/styles/paper.css" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Read real Oopspam reviews from WordPress, WooCommerce, and other website owners. See what customers say about spam protection, fake orders, support, and more.">
@@ -49,111 +49,101 @@
 </script>
 
   <style>
-    :root {
-      --rv-green: #166239;
-      --rv-cream: #FBF6ED;
-      --rv-gold: #f5a800;
-      --rv-ink: #1f1f1f;
-      --rv-muted: #5c5c5c;
-      --rv-line: #e6e1d6;
-      --rv-wp: #3858e9;
-      --rv-tp: #00b67a;
-    }
+    /* Reviews, on paper (see styles/paper.css) */
+    .pp .rv-hero { padding-top: 3.5rem; }
+    .pp .rv-hero h1 { font-size: 70px; line-height: 75px; max-width: 14ch; }
+    .pp .rv-lede { margin-top: 1.25rem; max-width: 40rem; }
 
-    /* Hero */
-    .rv-hero .hero-body { padding-bottom: 1.5rem; }
-    .rv-hero h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.15; margin-bottom: 1rem !important; }
-    .rv-hero .rv-lede { max-width: 40rem; margin: 0 auto; color: var(--rv-muted); }
+    /* Stars drawn as one ink shape, clipped to the exact score */
+    .pp .rv-stars { position: relative; display: inline-block; width: 6em; height: 1em; font-size: 15px; background: var(--rule); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z'/%3E%3C/svg%3E") 0 0 / 1.2em 1em repeat-x; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z'/%3E%3C/svg%3E") 0 0 / 1.2em 1em repeat-x; flex: none; }
+    .pp .rv-stars > span { position: absolute; inset: 0 auto 0 0; background: #000; }
+    .pp .rv-stars.is-large { font-size: 22px; }
 
-    /* Star ratings: a grey row of 5 stars with a gold row clipped to the exact score */
-    .rv-stars { position: relative; display: inline-block; font-size: 1.1rem; line-height: 1; letter-spacing: 3px; color: #d9d3c4 !important; }
-    .rv-stars::before { content: "★★★★★"; }
-    .rv-stars > span { position: absolute; inset: 0 auto 0 0; overflow: hidden; white-space: nowrap; color: var(--rv-gold) !important; }
-    .rv-stars > span::before { content: "★★★★★"; }
-    .rv-stars.is-large { font-size: 1.5rem; }
-
-    /* Rating summary cards */
-    .rv-source { height: 100%; display: flex; flex-direction: column; align-items: center; text-align: center; border: 1px solid var(--rv-line); box-shadow: none; border-radius: 1.25rem; padding: 2rem 1.5rem; }
-    .rv-source-mark { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; margin-bottom: .75rem; }
-    .rv-source-mark img { width: 40px; height: 40px; object-fit: contain; }
-    .rv-source-mark.is-tp { color: var(--rv-tp); }
-    .rv-source-mark svg { width: 34px; height: 34px; }
-    .rv-score { font-size: 3.25rem; font-weight: 700; line-height: 1; color: var(--rv-green); margin: .5rem 0 .35rem; }
-    .rv-count { font-size: .85rem; color: var(--rv-muted); margin-bottom: 1.25rem; }
-    .rv-source .button { margin-top: auto; }
-    .rv-checked { font-size: .8rem; color: var(--rv-muted); max-width: 36rem; margin: 1rem auto 0; }
+    /* The two ratings, side by side on one ruled sheet */
+    .pp .rv-sources { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 2.5rem; border: 1px solid #000; border-radius: 14px; overflow: hidden; }
+    .pp .rv-source { padding: 1.75rem 1.75rem 1.5rem; display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .25rem 1.25rem; align-items: center; }
+    .pp .rv-source + .rv-source { border-left: 1px solid #000; }
+    .pp .rv-source-name { grid-column: 1 / -1; display: flex; align-items: center; gap: .6rem; font-family: 'Open Sans Bold', sans-serif; margin-bottom: .75rem; }
+    .pp .rv-source-name img, .pp .rv-source-name svg { width: 26px; height: 26px; }
+    .pp .rv-score { font-family: 'Bricolage Grotesque', sans-serif; font-size: 70px; line-height: 75px; }
+    .pp .rv-count { font-size: 15px; line-height: 22px; margin-top: .35rem; }
+    .pp .rv-source .link-arrow { grid-column: 1 / -1; margin-top: 1rem; font-size: 16px; }
+    .pp .rv-checked { margin-top: .9rem; max-width: 46rem; }
 
     /* Logo strip */
-    .rv-marquee { overflow: hidden; mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
-    .rv-track { display: flex; width: max-content; animation: rv-marquee 70s linear infinite; }
-    .rv-group { display: flex; align-items: center; gap: 3rem; padding-right: 3rem; }
-    .rv-logo { display: flex; flex: 0 0 auto; align-items: center; gap: .6rem; color: #363636; }
-    .rv-logo img { width: 36px; height: 36px; object-fit: contain; filter: grayscale(100%); opacity: .6; transition: filter .2s ease, opacity .2s ease; }
-    .rv-logo:hover img { filter: none; opacity: 1; }
-    .rv-logo span { font-size: .9rem; font-weight: 600; white-space: nowrap; }
+    .pp .rv-marquee { overflow: hidden; margin-top: 2rem; padding: 1.25rem 0; border-top: 1px solid #000; border-bottom: 1px solid #000;
+      mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .pp .rv-track { display: flex; width: max-content; animation: rv-marquee 70s linear infinite; }
+    .pp .rv-group { display: flex; align-items: center; gap: 3rem; padding-right: 3rem; }
+    .pp .rv-logo { display: flex; flex: 0 0 auto; align-items: center; gap: .6rem; }
+    .pp .rv-logo img { width: 32px; height: 32px; object-fit: contain; filter: grayscale(100%); }
+    .pp .rv-logo span { font: 15px 'Open Sans SemiBold', sans-serif; white-space: nowrap; }
     @keyframes rv-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    .rv-marquee:hover .rv-track, .rv-marquee:focus-within .rv-track { animation-play-state: paused; }
-    @media (prefers-reduced-motion: reduce) {
-      .rv-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
-      .rv-group[aria-hidden="true"] { display: none; }
-      .rv-group { flex-wrap: wrap; justify-content: center; row-gap: 1.25rem; padding-right: 0; }
-      .rv-marquee { mask-image: none; -webkit-mask-image: none; }
+    .pp .rv-marquee:hover .rv-track { animation-play-state: paused; }
+
+    /* Themes: a ruled list, each row pointing at a real review */
+    .pp .rv-themes { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 3rem; border-top: 1px solid #000; }
+    .pp .rv-themes li { display: grid; grid-template-columns: minmax(0, 10rem) minmax(0, 1fr); gap: .35rem 1.5rem; padding: 1.25rem 0; border-bottom: 1px solid var(--rule); align-content: start; }
+    .pp .rv-themes .rv-tag { grid-row: span 2; }
+    .pp .rv-themes .link-arrow { font-size: 16px; }
+    .pp .rv-tag { font-family: 'Open Sans Bold', sans-serif; font-size: 16px; line-height: 24px; }
+
+    /* Filters: a segmented pill */
+    .pp .rv-filters { display: inline-flex; flex-wrap: wrap; gap: 2px; padding: 3px; margin-top: 2rem; border: 1px solid #000; border-radius: 999px; }
+    .pp .rv-filters[hidden] { display: none; }
+    .pp .rv-chip { min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; color: #000; cursor: pointer; }
+    .pp .rv-chip:not([aria-pressed="true"]):hover { background: var(--blush); }
+    .pp .rv-chip[aria-pressed="true"] { background: #000; color: #fff; }
+
+    /* Reviews: quote cards on blush stock, set in columns so lengths stay natural */
+    .pp .rv-grid { columns: 3 20rem; column-gap: 1.25rem; margin-top: 2rem; }
+    .pp .rv-col { break-inside: avoid; margin-bottom: 1.25rem; }
+    .pp .rv-col[hidden] { display: none; }
+    .pp .rv-review { padding: 1.4rem 1.5rem 1.25rem; border-radius: 14px; background: linear-gradient(var(--blush-top), var(--blush)); scroll-margin-top: 6rem; }
+    .pp .rv-review:target { outline: 2px solid #000; outline-offset: 3px; }
+    .pp .rv-review-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; }
+    .pp .rv-review blockquote { margin: .85rem 0 1.25rem; padding: 0; border: 0; background: none; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 16px; line-height: 26px; }
+    .pp .rv-who { display: flex; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; padding-top: .9rem; border-top: 1px dashed #000; font-size: 15px; line-height: 22px; }
+    .pp .rv-who-text strong { margin-right: .5rem; }
+    .pp .rv-who-text > span { color: var(--muted) !important; }
+    .pp .rv-avatar { display: none; }
+    .pp .rv-original { margin-left: auto; font-family: 'Open Sans SemiBold', sans-serif; white-space: nowrap; }
+
+    /* The critical review */
+    .pp .rv-critical { max-width: 46rem; margin-top: 2rem; border: 1px solid #000; border-radius: 14px; padding: 1.5rem 1.75rem; }
+    .pp .rv-critical .rv-review { padding: 0; background: none; }
+    .pp .rv-update { margin-top: 1rem; font-size: 16px; line-height: 24px; }
+
+    /* Where customers use oopspam */
+    .pp .rv-platforms { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem 3rem; margin-top: 2rem; padding-top: 1.5rem; border-top: 1px solid #000; }
+    .pp .rv-platforms h3 { margin-bottom: .75rem; }
+    .pp .rv-platforms .fine { margin-top: .75rem; }
+
+    .pp .rv-method { max-width: 46rem; margin-top: 4rem; padding: 1.5rem 1.75rem; border: 1px solid #000; border-radius: 14px; background: linear-gradient(var(--blush-top), var(--blush)); }
+    .pp .rv-method h2 { font-size: 28px !important; line-height: 36px !important; }
+    .pp .rv-method ul { margin: 1rem 0 0; padding-left: 1.2rem; }
+    .pp .rv-method li + li { margin-top: .5rem; }
+    .pp .close p { margin-top: 1rem; max-width: 40rem; }
+
+    @media (max-width: 1023px) {
+      .pp .rv-themes, .pp .rv-platforms { grid-template-columns: minmax(0, 1fr); }
     }
-
-    /* Theme cards */
-    .rv-theme { height: 100%; border-radius: 1rem; border: 1px solid var(--rv-line); box-shadow: none; display: flex; flex-direction: column; }
-    .rv-theme .rv-theme-text { flex-grow: 1; }
-    .rv-theme a { font-weight: 600; font-size: .9rem; }
-    .rv-tag { display: inline-block; align-self: flex-start; font-size: .72rem; font-weight: 700; letter-spacing: .02em; color: #6b4e00; background: var(--rv-cream); border: 1px solid #f2d98a; border-radius: 999px; padding: .15rem .6rem; margin-bottom: .75rem; }
-
-    /* Filter chips */
-    .rv-filters { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin-bottom: 2rem; }
-    .rv-chip { font: inherit; font-size: .85rem; font-weight: 600; padding: .4rem .95rem; border-radius: 999px; border: 1px solid var(--rv-line); background: #fff; color: var(--rv-ink); cursor: pointer; transition: background .15s ease, border-color .15s ease; }
-    .rv-chip:hover { border-color: #bfb59f; }
-    .rv-chip[aria-pressed="true"] { background: var(--rv-green); border-color: var(--rv-green); color: #fff; }
-    .rv-chip:focus-visible { outline: 3px solid #f2d98a; outline-offset: 2px; }
-
-    /* Review cards */
-    .rv-review { position: relative; height: 100%; display: flex; flex-direction: column; border-radius: 1rem; border: 1px solid var(--rv-line); box-shadow: none; padding: 1.5rem; scroll-margin-top: 6rem; }
-    .rv-review:target { border-color: var(--rv-green); box-shadow: 0 0 0 3px rgba(22, 98, 57, .15); }
-    .rv-review blockquote { position: relative; flex-grow: 1; margin: .9rem 0 1.25rem; padding-left: 1.6rem; font-size: 1rem; line-height: 1.55; color: var(--rv-ink); }
-    .rv-review blockquote::before { content: "\201C"; position: absolute; left: -.1rem; top: -.55rem; font-size: 2.6rem; line-height: 1; color: var(--rv-green); font-family: Georgia, serif; }
-    .rv-review-head { display: flex; justify-content: space-between; align-items: center; gap: .5rem; }
-    .rv-review-head .rv-tag { margin-bottom: 0; }
-    .rv-who { display: flex; align-items: center; gap: .75rem; padding-top: 1rem; border-top: 1px solid var(--rv-line); }
-    .rv-avatar { flex: 0 0 auto; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; font-weight: 700; font-size: .95rem; color: var(--rv-green); background: var(--rv-cream); border: 1px solid #efe4cb; text-transform: uppercase; }
-    .rv-who-text { font-size: .82rem; line-height: 1.35; min-width: 0; }
-    .rv-who-text strong { display: block; color: var(--rv-ink); overflow-wrap: anywhere; }
-    .rv-who-text > span { color: var(--rv-muted); }
-    .rv-badge { font-size: .68rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; padding: .12rem .5rem; border-radius: 999px; border: 1px solid transparent; }
-    .rv-badge.is-wp { background: #e9edfd; border-color: #c7d2fb; color: #1c37c0 !important; }
-    .rv-badge.is-tp { background: #e2f7ee; border-color: #b6e6d2; color: #006a4a !important; }
-    .rv-original { margin-left: auto; font-size: .8rem; font-weight: 600; white-space: nowrap; }
-    .rv-review[hidden] { display: none; }
-    .rv-col[hidden] { display: none; }
-
-    /* Critical review */
-    .rv-critical { border-radius: 1.25rem; border: 1px solid var(--rv-line); box-shadow: none; padding: 2rem; background: #fff; }
-    .rv-reply { margin-top: 1.25rem; padding: 1rem 1.25rem; border-left: 4px solid var(--rv-green); background: var(--rv-cream); border-radius: 0 .75rem .75rem 0; font-size: .95rem; }
-    .rv-reply p { margin-bottom: .5rem; }
-    .rv-update { margin-top: 1rem; font-size: .9rem; color: var(--rv-muted); }
-
-    /* Platforms */
-    .rv-platform h3 { font-size: 1.15rem; margin-bottom: .5rem !important; }
-
-    /* FAQ */
-    .rv-faq { max-width: 46rem; margin: 0 auto; }
-    .rv-faq details { border-bottom: 1px solid var(--rv-line); padding: 1.1rem 0; }
-    .rv-faq summary { cursor: pointer; font-weight: 700; font-size: 1.05rem; color: var(--rv-ink); list-style: none; display: flex; justify-content: space-between; gap: 1rem; }
-    .rv-faq summary::-webkit-details-marker { display: none; }
-    .rv-faq summary::after { content: "+"; font-weight: 400; font-size: 1.4rem; line-height: 1; color: var(--rv-green); }
-    .rv-faq details[open] summary::after { content: "\2212"; }
-    .rv-faq summary:focus-visible { outline: 3px solid #f2d98a; outline-offset: 4px; }
-    .rv-faq .content { margin-top: .75rem; color: #333; }
-
-    /* Sources */
-    .rv-method { border-radius: 1.25rem; background: var(--rv-cream); padding: 2rem; }
-    .rv-method li { margin-bottom: .5rem; }
+    @media (max-width: 768px) {
+      .pp .rv-hero { padding-top: 1.75rem; }
+      .pp .rv-sources { grid-template-columns: minmax(0, 1fr); }
+      .pp .rv-source + .rv-source { border-left: 0; border-top: 1px solid #000; }
+      .pp .rv-score { font-size: 44px; line-height: 50px; }
+      .pp .rv-themes li { grid-template-columns: minmax(0, 1fr); }
+      .pp .rv-themes .rv-tag { grid-row: auto; }
+      .pp .rv-filters { border: 0; padding: 0; gap: .4rem; }
+      .pp .rv-chip { border: 1px solid #000; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .pp .rv-track { animation: none; flex-wrap: wrap; width: auto; justify-content: center; }
+      .pp .rv-group[aria-hidden="true"] { display: none; }
+      .pp .rv-group { flex-wrap: wrap; justify-content: center; row-gap: 1.25rem; padding-right: 0; }
+      .pp .rv-marquee { mask-image: none; -webkit-mask-image: none; }
+    }
   </style>
 </head>
 
@@ -203,64 +193,44 @@
       </div>
     </div>
   </header>
- <img alt="" width="100%" src="/assets/alternative/lp-top.svg"/>
 
- <main>
+ <main class="pp">
 
-  <!-- 1. Hero -->
-  <section class="hero rv-hero">
-    <div class="hero-body">
-      <div class="container">
-        <div class="content has-text-centered" style="color:black;">
-          <h1 class="has-text-black">Oopspam Reviews &amp; Customer Experiences</h1>
-          <p class="is-size-5 rv-lede">What customers say about Oopspam, in their own words, and how they use it to stop spam, fake orders, card testing and other unwanted activity.</p>
+  <section class="wrap rv-hero" aria-labelledby="rv-title">
+    <h1 id="rv-title">Oopspam Reviews &amp; Customer Experiences</h1>
+    <p class="rv-lede">What customers say about Oopspam, in their own words, and how they use it to stop spam, fake orders, card testing and other unwanted activity.</p>
+
+    <div class="rv-sources">
+      <div class="rv-source">
+        <p class="rv-source-name"><img width="26" height="26" src="/assets/reviews/wordpress.svg" alt="">WordPress.org</p>
+        <!-- Score and count come from data/reviews.json; keep them in sync with https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/ -->
+        <p class="rv-score">4.9</p>
+        <div>
+          <span class="rv-stars is-large" role="img" aria-label="Rated 4.9 out of 5"><span style="width:98%"></span></span>
+          <p class="rv-count">out of 5, from 52 reviews</p>
         </div>
+        <a class="link-arrow" href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener">Read reviews on WordPress.org<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="rv-source">
+        <p class="rv-source-name"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="#00b67a" d="M12 1.6l3.09 6.26 6.91.6-5.23 4.57 1.55 6.77L12 16.9l-6.32 3.9 1.55-6.77L2 8.46l6.91-.6z"/></svg>Trustpilot</p>
+        <!-- Score and count come from data/reviews.json; keep them in sync with https://www.trustpilot.com/review/oopspam.com -->
+        <p class="rv-score">4.7</p>
+        <div>
+          <span class="rv-stars is-large" role="img" aria-label="Rated 4.7 out of 5"><span style="width:94%"></span></span>
+          <p class="rv-count">out of 5, from 24 reviews</p>
+        </div>
+        <a class="link-arrow" href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener">Read reviews on Trustpilot<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
+    <p class="fine rv-checked">Ratings checked on 17 December 2026. Each platform shows its own rating and count. Oopspam does not publish a combined score, because the two platforms measure different customers.</p>
   </section>
 
-  <!-- 2. Rating summary -->
-  <section class="section pt-0">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="columns">
-            <div class="column">
-              <div class="box rv-source">
-                <div class="rv-source-mark is-wp"><img width="40" height="40" src="/assets/reviews/wordpress.svg" alt=""></div>
-                <p class="has-text-weight-bold">WordPress.org</p>
-                <!-- Keep score, count, star width (score / 5 * 100) and the "checked" date in sync with https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/ -->
-                <p class="rv-score">4.9</p>
-                <span class="rv-stars is-large" role="img" aria-label="Rated 4.9 out of 5"><span style="width:98%"></span></span>
-                <p class="rv-count mt-2">out of 5, from 49 reviews</p>
-                <a class="button is-small is-warning is-rounded" href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener">Read reviews on WordPress.org</a>
-              </div>
-            </div>
-            <div class="column">
-              <div class="box rv-source">
-                <div class="rv-source-mark is-tp" aria-hidden="true"><svg width="34" height="34" viewBox="0 0 24 24" fill="#00b67a" focusable="false"><path d="M12 1.6l3.09 6.26 6.91.6-5.23 4.57 1.55 6.77L12 16.9l-6.32 3.9 1.55-6.77L2 8.46l6.91-.6z"/></svg></div>
-                <p class="has-text-weight-bold">Trustpilot</p>
-                <!-- Keep score, count, star width (score / 5 * 100) and the "checked" date in sync with https://www.trustpilot.com/review/oopspam.com -->
-                <p class="rv-score">4.7</p>
-                <span class="rv-stars is-large" role="img" aria-label="Rated 4.7 out of 5"><span style="width:94%"></span></span>
-                <p class="rv-count mt-2">out of 5, from 23 reviews</p>
-                <a class="button is-small is-warning is-rounded" href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener">Read reviews on Trustpilot</a>
-              </div>
-            </div>
-          </div>
-          <p class="has-text-centered rv-checked">Ratings checked on 5 October 2026. Each platform shows its own rating and count. Oopspam does not publish a combined score, because the two platforms measure different customers.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3. Trusted by -->
   <!-- Before publishing: confirm every organization below is a current customer and has agreed to its logo being shown. Remove any that haven't. -->
-  <section id="trusted-by" class="section has-background-white pt-4">
-    <div class="container">
-      <h2 class="title is-4 has-text-centered is-spaced">Used by businesses worldwide</h2>
-      <p class="has-text-centered mb-6">A selection of organizations that use Oopspam to keep their forms and stores free of spam and abuse.</p>
-    </div>
+  <section class="block-gap" id="trusted-by" aria-labelledby="rv-trusted">
+    <div class="wrap"><div class="sec-head">
+      <h2 id="rv-trusted">Used by businesses worldwide</h2>
+      <p>A selection of organizations that use Oopspam to keep their forms and stores free of spam and abuse.</p>
+    </div></div>
     <div class="rv-marquee">
       <div class="rv-track">
         <div class="rv-group">
@@ -299,64 +269,26 @@
     </div>
   </section>
 
-  <!-- 4. What customers use oopspam for -->
-  <section id="use-cases" class="section">
-    <div class="container">
-      <h2 class="title has-text-centered is-spaced">What are customers using Oopspam for?</h2>
-      <p class="has-text-centered mb-6">These themes come up again and again in independent reviews. Each one links to a real review below.</p>
-      <div class="columns is-multiline">
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">Persistent spam</p>
-            <p class="rv-theme-text">Customers often describe trying several tools before Oopspam, then finally stopping an attack that kept getting through. One reviewer said Oopspam "was the one that finally did the trick."</p>
-            <a href="#r-debbietomkies">Read this review &rarr;</a>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">WooCommerce</p>
-            <p class="rv-theme-text">Store owners use Oopspam to cut down spam orders and abusive checkout activity in WooCommerce, often after a spike in suspicious orders.</p>
-            <a href="#r-rainingbrains">Read a WooCommerce review &rarr;</a>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">Card testing</p>
-            <p class="rv-theme-text">Two of the reviews below describe card testing attacks and floods of fake orders, one of them around 800 a day. Both report the attacks stopping after installing Oopspam.</p>
-            <a href="#r-customfit">Read this review &rarr;</a>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">Form spam</p>
-            <p class="rv-theme-text">Contact and quote form spam is one of the most common reasons people install Oopspam. One reviewer runs it with Contact Form 7 across several sites.</p>
-            <a href="#r-osaegrov">Read this review &rarr;</a>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">Registration spam</p>
-            <p class="rv-theme-text">Reviewers mention fake signups and registration spam, and note that Oopspam stopped the junk submissions while letting real users through.</p>
-            <a href="#r-simplywebservices">Read this review &rarr;</a>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-6-tablet is-4-desktop">
-          <div class="box rv-theme">
-            <p class="rv-tag">Support</p>
-            <p class="rv-theme-text">A recurring theme is fast, personal support. Reviewers mention quick replies, a fix shipped the next day, and help with integration issues.</p>
-            <a href="#r-woodcock02">Read this review &rarr;</a>
-          </div>
-        </div>
-      </div>
+  <section class="wrap block-gap" id="use-cases" aria-labelledby="rv-uses">
+    <div class="sec-head">
+      <h2 id="rv-uses">What are customers using Oopspam for?</h2>
+      <p>These themes come up again and again in independent reviews. Each one links to a real review below.</p>
     </div>
+    <ul class="rv-themes">
+        <li><p class="rv-tag">Persistent spam</p><p>Customers often describe trying several tools before Oopspam, then finally stopping an attack that kept getting through. One reviewer said Oopspam "was the one that finally did the trick."</p><a class="link-arrow" href="#r-debbietomkies">Read this review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><p class="rv-tag">WooCommerce</p><p>Store owners use Oopspam to cut down spam orders and abusive checkout activity in WooCommerce, often after a spike in suspicious orders.</p><a class="link-arrow" href="#r-rainingbrains">Read a WooCommerce review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><p class="rv-tag">Card testing</p><p>Several of the reviews below describe card testing attacks and floods of fake orders, one of them around 800 a day. Each reports the attacks stopping after installing Oopspam.</p><a class="link-arrow" href="#r-customfit">Read this review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><p class="rv-tag">Form spam</p><p>Contact and quote form spam is one of the most common reasons people install Oopspam. One reviewer runs it with Contact Form 7 across several sites.</p><a class="link-arrow" href="#r-osaegrov">Read this review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><p class="rv-tag">Registration spam</p><p>Reviewers mention fake signups and registration spam, and note that Oopspam stopped the junk submissions while letting real users through.</p><a class="link-arrow" href="#r-simplywebservices">Read this review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+        <li><p class="rv-tag">Support</p><p>A recurring theme is fast, personal support. Reviewers mention quick replies, a fix shipped the next day, and help with integration issues.</p><a class="link-arrow" href="#r-woodcock02">Read this review<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>
+    </ul>
   </section>
 
-  <!-- 5. Featured reviews -->
-  <section id="featured-reviews" class="section has-background-white-ter">
-    <div class="container">
-      <h2 class="title has-text-centered is-spaced">What customers are saying</h2>
-      <p class="has-text-centered mb-5">A selection of reviews that show different problems and setups. Names and dates are as published on the source platform; &hellip; marks words left out for length.</p>
-
+  <section class="wrap block-gap" id="featured-reviews" aria-labelledby="rv-saying">
+    <div class="sec-head">
+      <h2 id="rv-saying">What customers are saying</h2>
+      <p>A selection of reviews that show different problems and setups. Names and dates are as published on the source platform; &hellip; marks words left out for length.</p>
+    </div>
       <div class="rv-filters" role="group" aria-label="Filter reviews by topic" hidden>
         <button type="button" class="rv-chip" data-filter="all" aria-pressed="true">All</button>
         <button type="button" class="rv-chip" data-filter="spam" aria-pressed="false">Spam attacks</button>
@@ -366,16 +298,61 @@
         <button type="button" class="rv-chip" data-filter="support" aria-pressed="false">Support &amp; setup</button>
       </div>
       <p class="is-sr-only" aria-live="polite" id="rv-filter-status"></p>
-
-      <div class="columns is-multiline" id="rv-grid">
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="spam">
-          <article id="r-debbietomkies" class="box rv-review">
+      <div class="rv-grid" id="rv-grid">
+        
+        
+        <div class="rv-col" data-topics="forms spam">
+          <article id="r-missmeaghan" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">Sign-up spam</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>Was battling spam signups on my website and tried several other options first and nothing worked. I installed this plugin. Within minutes my spam signup problem was resolved. So grateful!</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">M</span>
+              <p class="rv-who-text"><strong>missmeaghan</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Oct 2026</span></p>
+              <a class="rv-original" href="https://wordpress.org/support/topic/worked-perfectly-346/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="forms support">
+          <article id="r-alpineio" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">Agencies</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>OOPSpam has made a real difference across the WordPress sites we manage for our clients. Spam submissions on our contact and quote forms have dropped substantially. Setup was quick, the settings are detailed and clear, and it works well with the form plugins we use.</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">A</span>
+              <p class="rv-who-text"><strong>alpine.io</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Oct 2026</span></p>
+              <a class="rv-original" href="https://wordpress.org/support/topic/great-product-and-amazing-support-15/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="support">
+          <article id="r-tatof" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">Agencies</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>Asked some questions by mail and received very quick and good response. … Settings -&gt; import/export also works great even takes the API key. So quick setup for all your clients!</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">T</span>
+              <p class="rv-who-text"><strong>tatof</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Nov 2026</span></p>
+              <a class="rv-original" href="https://wordpress.org/support/topic/good-plugin-and-very-good-support-12/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="spam">
+          <article id="r-debbietomkies" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Persistent spam</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>Following a major spamming attack on our site we tried all manner of ways/plugins etc. to stop it. Oopspam was the one that finally did the trick&hellip;</blockquote>
+            <blockquote>Following a major spamming attack on our site we tried all manner of ways/plugins etc. to stop it. OOPSpam was the one that finally did the trick…</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">D</span>
               <p class="rv-who-text"><strong>debbietomkies</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Aug 2026</span></p>
@@ -383,9 +360,9 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="spam">
-          <article id="r-debbie-tp" class="box rv-review">
+        
+        <div class="rv-col" data-topics="spam">
+          <article id="r-debbie-tp" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Persistent spam</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
@@ -398,9 +375,24 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="orders">
-          <article id="r-ladreamer" class="box rv-review">
+        
+        <div class="rv-col" data-topics="spam">
+          <article id="r-ericbonetti2017" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">VPN spam</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>We’re a small nonprofit that helps people who have been abused. Needless to say, we get some really nasty spam — OOOPSpam completely eliminated this, since most of it was coming in via addresses associated with VPNs.</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">E</span>
+              <p class="rv-who-text"><strong>ericbonetti2017</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Jul 2026</span></p>
+              <a class="rv-original" href="https://wordpress.org/support/topic/great-plugin-41646/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="orders">
+          <article id="r-ladreamer" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Card testing</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
@@ -413,14 +405,44 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="orders">
-          <article id="r-customfit" class="box rv-review">
+        
+        <div class="rv-col" data-topics="orders">
+          <article id="r-malcolm-tp" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Fake orders</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>They've received around 800 fake orders daily and total of 60,000 in 1 week. All of them had the origin "Unknown"&hellip; after installing it with a valid API key I was able to disable WooCommerce orders coming from an Unknown origin.</blockquote>
+            <blockquote>This stopped the fake orders straight away in my woocommerrce store.</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">M</span>
+              <p class="rv-who-text"><strong>Malcolm Hart</strong><span><span class="rv-badge is-tp">Trustpilot</span> &middot; Jun 2026</span></p>
+              <a class="rv-original" href="https://www.trustpilot.com/reviews/6a27cdf2f31ee9039d3b3b0c" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on Trustpilot (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="orders">
+          <article id="r-customerservice2018" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">Card testing</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>I had been receiving credit card testing attempts about every 15 minutes, but I haven’t seen one in the past couple of hours.</blockquote>
+            <div class="rv-who">
+              <span class="rv-avatar" aria-hidden="true">C</span>
+              <p class="rv-who-text"><strong>customerservice2018</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Sep 2025</span></p>
+              <a class="rv-original" href="https://wordpress.org/support/topic/great-plugin-for-woocommerce-23/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+            </div>
+          </article>
+        </div>
+        
+        <div class="rv-col" data-topics="orders">
+          <article id="r-customfit" class="rv-review">
+            <div class="rv-review-head">
+              <p class="rv-tag">Fake orders</p>
+              <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
+            </div>
+            <blockquote>They’ve received around 800 fake orders daily and total of 60,000 in 1 week. All of them had the origin “Unknown”… after installing it with a valid API key I was able to disable WooCommerce orders coming from an Unknown origin.</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">C</span>
               <p class="rv-who-text"><strong>customfit</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Mar 2025</span></p>
@@ -428,14 +450,14 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="forms">
-          <article id="r-simplywebservices" class="box rv-review">
+        
+        <div class="rv-col" data-topics="forms">
+          <article id="r-simplywebservices" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Registration spam</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>We were getting a ton of registration and contact form spam. CAPTCHA wasn't doing much to slow it down. Installed Oopspam and it instantly stopped the spam but allowed valid registrations and contact messages to come through.</blockquote>
+            <blockquote>We were getting a ton of registration and contact form spam. CAPTCHA wasn’t doing much to slow it down. Installed OOPSpam and it instantly stopped the spam but allowed valid registrations and contact messages to come through.</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">S</span>
               <p class="rv-who-text"><strong>simplywebservices</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Mar 2025</span></p>
@@ -443,14 +465,14 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="support">
-          <article id="r-woodcock02" class="box rv-review">
+        
+        <div class="rv-col" data-topics="support">
+          <article id="r-woodcock02" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Support</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>I noticed a missing country in this amazing indispensable plugin, but wasn't expecting an almost instant reply &ndash; and a fix !! The next day an update was issued and the problem sorted. Incredible support.</blockquote>
+            <blockquote>I noticed a missing country in this amazing indispensable plugin, but wasn’t expecting an almost instant reply – and a fix !! The next day an update was issued and the problem sorted. Incredible support</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">W</span>
               <p class="rv-who-text"><strong>Woodcock02</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Nov 2025</span></p>
@@ -458,14 +480,14 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="switch forms">
-          <article id="r-allynagle9" class="box rv-review">
+        
+        <div class="rv-col" data-topics="switch forms">
+          <article id="r-allynagle9" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Switched tools</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>I implemented this for my client when other spam filters weren't working so great (Akismet and CleanTalk). After installing this, spam entries were cut down considerably &ndash; and the client was happy.</blockquote>
+            <blockquote>I implemented this for my client when other spam filters weren’t working so great (Akismet and CleanTalk). After installing this, spam entries were cut down considerably – and the client was happy.</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">A</span>
               <p class="rv-who-text"><strong>allynagle9</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Jul 2025</span></p>
@@ -473,9 +495,9 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="forms">
-          <article id="r-osaegrov" class="box rv-review">
+        
+        <div class="rv-col" data-topics="forms">
+          <article id="r-osaegrov" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Contact Form 7</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
@@ -488,14 +510,14 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="switch">
-          <article id="r-webmazing" class="box rv-review">
+        
+        <div class="rv-col" data-topics="switch">
+          <article id="r-webmazing" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Switched from Akismet</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>Very good, effective and good spam plugin that does what it says&hellip; I like the fact that you have control over the Sensitivity level. Also nice pricing and therefore we transferred from Akismet.</blockquote>
+            <blockquote>Very good, effective and good spam plugin that does what it says… I like the fact that you have control over the Sensitivity level. Also nice pricing and therefore we transferred from Akismet.</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">W</span>
               <p class="rv-who-text"><strong>Webmazing</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Oct 2024</span></p>
@@ -503,14 +525,14 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="switch support">
-          <article id="r-scialabbas" class="box rv-review">
+        
+        <div class="rv-col" data-topics="switch support">
+          <article id="r-scialabbas" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Switched from CleanTalk</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
             </div>
-            <blockquote>I'm coming from CleanTalk, who just had a major outage&hellip; I was desperate&hellip; I found Oopspam and got this set up in 15mins, cannot be happier!</blockquote>
+            <blockquote>I’m coming from CleanTalk, who just had a major outage… I was desperate… I found OOPSpam and got this set up in 15mins, cannot be happier!</blockquote>
             <div class="rv-who">
               <span class="rv-avatar" aria-hidden="true">S</span>
               <p class="rv-who-text"><strong>scialabbas</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Sep 2024</span></p>
@@ -518,9 +540,9 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="spam support">
-          <article id="r-jade-tp" class="box rv-review">
+        
+        <div class="rv-col" data-topics="spam support">
+          <article id="r-jade-tp" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">Filtering &amp; support</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
@@ -533,9 +555,9 @@
             </div>
           </article>
         </div>
-
-        <div class="column is-12-mobile is-6-tablet is-4-desktop rv-col" data-topics="orders">
-          <article id="r-rainingbrains" class="box rv-review">
+        
+        <div class="rv-col" data-topics="orders">
+          <article id="r-rainingbrains" class="rv-review">
             <div class="rv-review-head">
               <p class="rv-tag">WooCommerce</p>
               <span class="rv-stars" role="img" aria-label="5 out of 5 stars"><span style="width:100%"></span></span>
@@ -548,146 +570,106 @@
             </div>
           </article>
         </div>
+        
+      </div>
+  </section>
 
+  <section class="wrap block-gap" id="critical-review" aria-labelledby="rv-critical">
+    <div class="sec-head">
+      <h2 id="rv-critical">Not every review is five stars</h2>
+      <p>Here is the most critical point raised in a recent review. It was about price.</p>
+    </div>
+    <article id="r-alissaesafetyinc" class="rv-critical">
+      <div class="rv-review">
+        <div class="rv-review-head">
+          <p class="rv-tag">Pricing</p>
+          <span class="rv-stars" role="img" aria-label="4 out of 5 stars"><span style="width:80%"></span></span>
+        </div>
+        <blockquote>I've had it set up for a few weeks and it worked really well! The spam form fills I was getting was extremely aggravating&hellip; The monthly prices STARTING at $49 shocked and disappointed me.</blockquote>
+        <div class="rv-who">
+          <p class="rv-who-text"><strong>alissaesafetyinc</strong><span>WordPress.org &middot; Mar 2025</span></p>
+          <a class="rv-original" href="https://wordpress.org/support/topic/it-works-well-but-is-not-practical-cost-wise/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
+        </div>
+      </div>
+      <p class="rv-update">Since then, the Starter plan is listed on our <a href="https://www.oopspam.com/pricing">pricing page</a>: $23/month for 25,000 spam checks, on unlimited websites.</p>
+    </article>
+  </section>
+
+  <section class="wrap block-gap" id="platforms" aria-labelledby="rv-platforms">
+    <div class="sec-head">
+      <h2 id="rv-platforms">Where customers use Oopspam</h2>
+      <p>What Oopspam supports, and what customers mention in the reviews above.</p>
+    </div>
+    <div class="rv-platforms">
+      <div>
+        <h3>WordPress and WooCommerce</h3>
+        <p>The official WordPress plugin filters form submissions, comments and WooCommerce orders on your server, with no CAPTCHA for visitors. See <a href="https://www.oopspam.com/wordpress">spam protection for WordPress</a> and <a href="https://www.oopspam.com/woocommerce">for WooCommerce</a>.</p>
+        <p class="fine">Reviews above mention Contact Form 7 and WooCommerce.</p>
+      </div>
+      <div>
+        <h3>API and custom applications</h3>
+        <p>Developers add spam and abuse detection to their own apps and workflows with the Oopspam API. Start with the <a href="https://www.oopspam.com/docs/">API documentation</a>.</p>
+      </div>
+      <div>
+        <h3>Automation platforms</h3>
+        <p>Screen submissions before they reach your tools with the official <a href="https://zapier.com/apps/oopspam/integrations" target="_blank" rel="noopener">Zapier app</a>, the official <a href="https://bubble.io/plugin/oopspam-spam-detection-1582908608700x936823858020745200" target="_blank" rel="noopener">Bubble.io plugin</a>, or <a href="https://www.make.com/en/integrations/oopspam-anti-spam" target="_blank" rel="noopener">Make</a>. See all <a href="https://www.oopspam.com/integrations/">integrations</a>.</p>
       </div>
     </div>
   </section>
 
-  <!-- 6. A critical review, with our reply -->
-  <section id="critical-review" class="section">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <h2 class="title has-text-centered is-spaced">Not every review is five stars</h2>
-          <p class="has-text-centered mb-5">Here is the most critical point raised in a recent review, and our reply. It was about price.</p>
-          <article id="r-alissaesafetyinc" class="box rv-critical">
-            <div class="rv-review-head">
-              <p class="rv-tag">Pricing</p>
-              <span class="rv-stars" role="img" aria-label="4 out of 5 stars"><span style="width:80%"></span></span>
-            </div>
-            <div class="rv-review" style="border:0;padding:0;">
-              <blockquote>I've had it set up for a few weeks and it worked really well! The spam form fills I was getting was extremely aggravating&hellip; The monthly prices STARTING at $49 shocked and disappointed me.</blockquote>
-              <div class="rv-who">
-                <span class="rv-avatar" aria-hidden="true">A</span>
-                <p class="rv-who-text"><strong>alissaesafetyinc</strong><span><span class="rv-badge is-wp">WordPress.org</span> &middot; Mar 2025</span></p>
-                <a class="rv-original" href="https://wordpress.org/support/topic/it-works-well-but-is-not-practical-cost-wise/" target="_blank" rel="nofollow noopener">Original <span aria-hidden="true">&#8599;</span><span class="is-sr-only"> review on WordPress.org (opens in a new tab)</span></a>
-              </div>
-            </div>
-            <div class="rv-reply">
-              <p><strong>Our reply, Mar 2025</strong></p>
-              <p>&ldquo;All our plans come with unlimited websites. So if you run multiple websites, this is cheaper than alternatives that charge per site. That said, I agree, for a single site $49/m is a lot. We do have a starter plan that may be better suited for your use case.&rdquo;</p>
-            </div>
-            <p class="rv-update">Since then, the Starter plan is listed on our <a href="https://www.oopspam.com/pricing">pricing page</a>: $23/month for 25,000 spam checks, on unlimited websites.</p>
-          </article>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7. Where oopspam runs -->
-  <section id="platforms" class="section has-background-white-ter">
-    <div class="container">
-      <h2 class="title has-text-centered is-spaced">Where customers use Oopspam</h2>
-      <p class="has-text-centered mb-6">What Oopspam supports, and what customers mention in the reviews above.</p>
-      <div class="columns is-multiline">
-        <div class="column is-12-mobile is-4-desktop">
-          <div class="content rv-platform">
-            <h3>WordPress and WooCommerce</h3>
-            <p>The official WordPress plugin filters form submissions, comments and WooCommerce orders on your server, with no CAPTCHA for visitors. See <a href="https://www.oopspam.com/wordpress">spam protection for WordPress</a> and <a href="https://www.oopspam.com/woocommerce">for WooCommerce</a>.</p>
-            <p class="is-size-7 has-text-grey">Reviews above mention Contact Form 7 and WooCommerce.</p>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-4-desktop">
-          <div class="content rv-platform">
-            <h3>API and custom applications</h3>
-            <p>Developers add spam and abuse detection to their own apps and workflows with the Oopspam API. Start with the <a href="https://www.oopspam.com/docs/">API documentation</a>.</p>
-          </div>
-        </div>
-        <div class="column is-12-mobile is-4-desktop">
-          <div class="content rv-platform">
-            <h3>Automation platforms</h3>
-            <p>Screen submissions before they reach your tools with the official <a href="https://zapier.com/apps/oopspam/integrations" target="_blank" rel="noopener">Zapier app</a>, the official <a href="https://bubble.io/plugin/oopspam-spam-detection-1582908608700x936823858020745200" target="_blank" rel="noopener">Bubble.io plugin</a>, or <a href="https://www.make.com/en/integrations/oopspam-anti-spam" target="_blank" rel="noopener">Make</a>. See all <a href="https://www.oopspam.com/integrations/">integrations</a>.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 8. FAQ (mirrored in the FAQPage structured data at the bottom of the page; keep both in sync) -->
-  <section id="faq" class="section">
-    <div class="container">
-      <h2 class="title has-text-centered is-spaced">Questions people ask before choosing Oopspam</h2>
-      <div class="rv-faq">
+  <!-- FAQ (mirrored in the FAQPage structured data at the bottom of the page; keep both in sync) -->
+  <section class="wrap block-gap" id="faq" aria-labelledby="rv-faq">
+    <h2 id="rv-faq">Questions people ask before choosing Oopspam</h2>
+    <div class="faq">
         <details open>
           <summary>Are these reviews real?</summary>
-          <div class="content"><p>Yes. Every review on this page was published by a customer on WordPress.org or Trustpilot, and each one links to the original so you can check it. We show a selection, including a critical one, and mark any words left out with an ellipsis (&hellip;).</p></div>
+          <p>Yes. Every review on this page was published by a customer on WordPress.org or Trustpilot, and each one links to the original so you can check it. We show a selection, including a critical one, and mark any words left out with an ellipsis (&hellip;).</p>
         </details>
         <details>
           <summary>Does Oopspam work with WooCommerce?</summary>
-          <div class="content"><p>Yes. The WordPress plugin protects WooCommerce orders and checkout on your server. Store owners use it against spam orders and card testing, for example <a href="#r-customfit">this review about 800 fake orders a day</a>. More on the <a href="https://www.oopspam.com/woocommerce">WooCommerce page</a>.</p></div>
+          <p>Yes. The WordPress plugin protects WooCommerce orders and checkout on your server. Store owners use it against spam orders and card testing, for example <a href="#r-customfit">this review about 800 fake orders a day</a>. More on the <a href="https://www.oopspam.com/woocommerce">WooCommerce page</a>.</p>
         </details>
         <details>
           <summary>Do I still need a CAPTCHA?</summary>
-          <div class="content"><p>No. Oopspam checks submissions on your server, so visitors never see a puzzle. One reviewer found that &ldquo;CAPTCHA wasn't doing much to slow it down&rdquo; before switching (<a href="#r-simplywebservices">read the review</a>).</p></div>
+          <p>No. Oopspam checks submissions on your server, so visitors never see a puzzle. One reviewer found that &ldquo;CAPTCHA wasn't doing much to slow it down&rdquo; before switching (<a href="#r-simplywebservices">read the review</a>).</p>
         </details>
         <details>
           <summary>What happens if a real message is marked as spam?</summary>
-          <div class="content"><p>Every submission gets a spam score, and you choose how strict the filter is with the sensitivity setting. In WordPress, blocked entries are kept in the plugin's <a href="https://help.oopspam.com/wordpress/form-entries">logs</a>, where you can review them and report a misdetection so the filter learns from it.</p></div>
+          <p>Every submission gets a spam score, and you choose how strict the filter is with the sensitivity setting. In WordPress, blocked entries are kept in the plugin's <a href="https://help.oopspam.com/wordpress/form-entries">logs</a>, where you can review them and report a misdetection so the filter learns from it.</p>
         </details>
         <details>
           <summary>Is Oopspam GDPR compliant?</summary>
-          <div class="content"><p>Yes. The Oopspam API doesn't store submission data by default, so there is no data to identify or track your visitors. See the <a href="https://www.oopspam.com/gdpr">GDPR notice</a> and the <a href="https://www.oopspam.com/dpa">Data Processing Agreement</a>.</p></div>
+          <p>Yes. The Oopspam API doesn't store submission data by default, so there is no data to identify or track your visitors. See the <a href="https://www.oopspam.com/gdpr">GDPR notice</a> and the <a href="https://www.oopspam.com/dpa">Data Processing Agreement</a>.</p>
         </details>
         <details>
           <summary>How much does Oopspam cost?</summary>
-          <div class="content"><p>You can start with 40 free spam checks a month, no credit card required. Paid plans start at $23/month for 25,000 checks, and every plan covers unlimited websites. See <a href="https://www.oopspam.com/pricing">pricing</a>.</p></div>
+          <p>You can start with 40 free spam checks a month, no credit card required. Paid plans start at $23/month for 25,000 checks, and every plan covers unlimited websites. See <a href="https://www.oopspam.com/pricing">pricing</a>.</p>
         </details>
-      </div>
+    </div>
+
+    <div class="rv-method" id="sources">
+      <h2>Where these reviews come from</h2>
+      <ul>
+        <li>All reviews come from independent platforms where customers post publicly: <a href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener">WordPress.org</a> and <a href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener">Trustpilot</a>.</li>
+        <li>This page shows a selection, not every review. We picked reviews that describe different problems and setups, and included a critical one.</li>
+        <li>Quotes are the reviewers' own words. Where a quote is shortened, &hellip; marks the words left out.</li>
+        <li>Every review links to its original, so you can read it in full with its date and rating.</li>
+      </ul>
     </div>
   </section>
 
-  <!-- 9. Where these reviews come from -->
-  <section id="sources" class="section pt-0">
-    <div class="container">
-      <div class="columns is-centered">
-        <div class="column is-8">
-          <div class="rv-method">
-            <h2 class="title is-4 is-spaced">Where these reviews come from</h2>
-            <div class="content">
-            <ul>
-              <li>All reviews come from independent platforms where customers post publicly: <a href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/" target="_blank" rel="nofollow noopener">WordPress.org</a> and <a href="https://www.trustpilot.com/review/oopspam.com" target="_blank" rel="nofollow noopener">Trustpilot</a>.</li>
-              <li>This page shows a selection, not every review. We picked reviews that describe different problems and setups, and included a critical one.</li>
-              <li>Quotes are the reviewers' own words. Where a quote is shortened, &hellip; marks the words left out.</li>
-              <li>Every review links to its original, so you can read it in full with its date and rating.</li>
-            </ul>
-            </div>
-          </div>
-        </div>
+  <section class="close" id="reviews-cta" aria-labelledby="rv-close">
+    <div class="wrap">
+      <h2 id="rv-close">See what Oopspam can do for your site</h2>
+      <p>Try Oopspam and see how it handles spam, abusive submissions, and other unwanted activity on your site.</p>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Try Oopspam free</a>
+        <a class="link-arrow" href="https://www.oopspam.com/pricing">View pricing</a>
       </div>
+      <p class="fine">40 spam checks free every month. No credit card required.</p>
     </div>
   </section>
-
-  <!-- 10. CTA -->
-  <section id="reviews-cta" class="section has-background-white-ter">
-    <div class="container">
-      <div class="columns is-centered is-vcentered">
-        <div class="column is-8 has-text-centered">
-          <h2 class="title">See what Oopspam can do for your site</h2>
-          <div class="content">
-            <p>Try Oopspam and see how it handles spam, abusive submissions, and other unwanted activity on your site.</p>
-            <p class="mt-4">
-              <a class="button has-text-black is-medium is-warning is-rounded" href="https://app.oopspam.com/Identity/Account/Register">Try Oopspam free</a>
-              <a class="button is-medium is-light is-rounded ml-2" href="https://www.oopspam.com/pricing">View pricing</a>
-            </p>
-            <p class="pt-3 is-size-7">40 spam checks free every month. No credit card required.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
  </main>
-
  <footer class="footer has-background-black site-footer">
   <style>
     .site-footer { padding: 3.5rem 1.5rem 2.5rem; }
@@ -728,7 +710,7 @@
           <li><a href="https://www.oopspam.com/anti-spam-filter-for-gravity-forms">Gravity Forms</a></li>
           <li><a href="https://www.oopspam.com/spam-filter-for-contactform7">Contact Form 7</a></li>
           <li><a href="https://www.oopspam.com/anti-spam-filter-for-ninja-forms">Ninja Forms</a></li>
-          <li><a href="https://www.oopspam.com/blog/spam-protection-for-elementor-forms">Elementor Forms</a></li>
+          <li><a href="https://www.oopspam.com/wordpress/elementor-forms-spam-filter">Elementor Forms</a></li>
           <li><a href="https://www.oopspam.com/integrations/">View all integrations</a></li>
         </ul>
       </div>
@@ -795,7 +777,6 @@
     </div>
  <script async defer src="https://scripts.withcabin.com/hello.js"></script>
 <script async src="/scripts/app.min.js"></script>
-
  <script>
   (function () {
     var bar = document.querySelector('.rv-filters');

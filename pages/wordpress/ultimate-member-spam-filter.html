@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stop Ultimate Member spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/wordpress/ultimate-member-spam-filter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Ultimate Member Spam Filter (No CAPTCHA) | Oopspam" />
+  <meta property="og:description" content="Stop Ultimate Member spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month." />
+  <meta property="og:image" content="https://www.oopspam.com/blog/assets/posts/umember/meta.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Ultimate Member Spam Filter (No CAPTCHA) | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/wordpress/ultimate-member-spam-filter" />
+  {% include "partials/headScript.njk" %}
+</head>
+
+<body class="alternative">
+  {% include "partials/navigation.njk" %}
+  {# Page content lives in partials/form-plugin-page.njk; only the plugin-specific copy is here. #}
+  {% set fp = {
+  "name": "Ultimate Member",
+  "heroSub": "The Oopspam Anti-Spam plugin checks every Ultimate Member registration in the background. It blocks fake accounts from bots and real people before they're created, with nothing for new members to solve.",
+  "whyTitle": "Why Ultimate Member still gets spam",
+  "why": [
+    "Ultimate Member already has a honeypot, a time delay when registering and nonce checks, and they stop many simple bots.",
+    "Fake accounts still get through: bots that act like people, and real people signing up to spam your community.",
+    "Every fake account sits in your member list, can receive your emails and may try to reach members-only content."
+  ],
+  "builtins": [
+    {
+      "name": "Honeypot, time delay and nonces",
+      "text": "Built in and on without setup. They stop simple bots, not people or smarter bots."
+    },
+    {
+      "name": "Email verification",
+      "text": "Makes new members confirm their email. Fake accounts with real inboxes still get through."
+    },
+    {
+      "name": "reCAPTCHA v2 and v3",
+      "text": "Needs the separate Ultimate Member reCAPTCHA plugin, and loads a Google script."
+    }
+  ],
+  "blocked": "The visitor sees the message you wrote, and the account isn't created. It is saved in the plugin's Spam Entries log with its score and the reason it was blocked.",
+  "guides": [
+    {
+      "title": "5 Ways to Block Spam in Ultimate Member Registration Forms",
+      "url": "https://www.oopspam.com/blog/spam-protection-for-ultimate-member",
+      "image": "https://www.oopspam.com/blog/assets/posts/umember/meta.png"
+    },
+    {
+      "title": "How to Block Countries in Ultimate Member",
+      "url": "https://www.oopspam.com/blog/how-to-block-countries-in-ultimate-member",
+      "image": "https://www.oopspam.com/blog/assets/posts/ultimate_header.png"
+    },
+    {
+      "title": "How to Block VPN and Data Center IP Submissions in Ultimate Member",
+      "url": "https://www.oopspam.com/blog/how-to-block-vpn-and-data-center-ip-submissions-in-ultimate-member",
+      "image": "https://www.oopspam.com/blog/assets/posts/um_meta.jpg"
+    },
+    {
+      "title": "How to Limit Form Submissions in Ultimate Member",
+      "url": "https://www.oopspam.com/blog/how-to-limit-form-submissions-in-ultimate-member",
+      "image": "https://www.oopspam.com/blog/assets/posts/limitform_um.jpg"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does Oopspam work with Ultimate Member's built-in checks and reCAPTCHA?",
+      "a": "Yes. Oopspam runs alongside them, so you can keep them or remove them. If you remove reCAPTCHA, your pages no longer have to load Google's script."
+    },
+    {
+      "q": "Do I need to change my forms?",
+      "a": "No. Switch on protection once in the plugin settings and it covers every Ultimate Member form on your site."
+    },
+    {
+      "q": "Will it slow down my site?",
+      "a": "No. The check happens on your server when the form is submitted. Nothing extra loads in your visitors' browsers."
+    },
+    {
+      "q": "What if a real message gets blocked?",
+      "a": "Find it in the plugin's Spam Entries log, which shows why it was blocked. To make sure it doesn't happen again, add the sender's email or IP address to your allowed list, or lower the sensitivity level."
+    },
+    {
+      "q": "Is Oopspam GDPR compliant?",
+      "a": "Yes. Logs stay in your own WordPress database, and nothing is stored on our servers unless you turn on remote logging. You can also switch off checks that use personal data. See our <a class=\"text-link\" href=\"/gdpr\">GDPR notice</a> and <a class=\"text-link\" href=\"/dpa\">Data Processing Agreement</a>."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Every account includes 40 free spam checks a month. Paid plans are priced by the number of checks, not the number of sites, so one API key covers every website you manage. See the pricing above."
+    }
+  ],
+  "path": "/wordpress/ultimate-member-spam-filter",
+  "settings": {
+    "src": "/assets/form-plugins/settings-um.png",
+    "w": 2656,
+    "h": 618,
+    "alt": "The Ultimate Member Form section of the Oopspam Anti-Spam settings: Activate Spam Protection and the Ultimate Member spam message"
+  },
+  "ctaTitle": "Your member list, minus the fake accounts"
+} %}
+  {% include "partials/form-plugin-page.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+</body>
+
+</html>

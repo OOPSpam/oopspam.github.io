@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stop Spectra Forms spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/wordpress/spectra-forms-spam-filter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Spectra Forms Spam Filter (No CAPTCHA) | Oopspam" />
+  <meta property="og:description" content="Stop Spectra Forms spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month." />
+  <meta property="og:image" content="https://www.oopspam.com/blog/assets/posts/meta_spectra_protect_spam.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>Spectra Forms Spam Filter (No CAPTCHA) | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/wordpress/spectra-forms-spam-filter" />
+  {% include "partials/headScript.njk" %}
+</head>
+
+<body class="alternative">
+  {% include "partials/navigation.njk" %}
+  {# Page content lives in partials/form-plugin-page.njk; only the plugin-specific copy is here. #}
+  {% set fp = {
+  "name": "Spectra Forms",
+  "heroSub": "The Oopspam Anti-Spam plugin checks every Spectra Form block submission and every Spectra Pro Register block sign-up in the background. It blocks spam and fake accounts from bots and real people, with nothing for visitors to solve.",
+  "whyTitle": "Why Spectra Forms still gets spam",
+  "why": [
+    "Each Spectra form submission is a single request to your server, so a bot can post straight to it without ever loading your page.",
+    "reCAPTCHA stops many bots, but paid spammers solve any CAPTCHA, and it can't judge the message or the sign-up details.",
+    "Fake accounts cost more than fake messages: each one sits in your user list, can receive emails and may try to reach member content."
+  ],
+  "builtins": [
+    {
+      "name": "reCAPTCHA v2 and v3 (Form block)",
+      "text": "Built in and set per form. Loads a Google script and sends visitor data to Google."
+    },
+    {
+      "name": "reCAPTCHA on the Register block (Spectra Pro)",
+      "text": "The same check for sign-ups. It doesn't stop human spammers or fake accounts with real-looking details."
+    },
+    {
+      "name": "Required and validated fields",
+      "text": "Stop malformed entries, but not a bot that fills in valid-looking data."
+    }
+  ],
+  "blocked": "On the Form block, the visitor sees the form's own failure message, which you edit in the block's <strong>Error Message Text</strong>. On the Register block, they see the Spectra spam message from the Oopspam settings. Either way, the submission doesn't go through, and it is saved in the plugin's Spam Entries log with its score and the reason it was blocked.",
+  "settings": {
+    "src": "/assets/form-plugins/settings-spectra.png",
+    "w": 2660,
+    "h": 1326,
+    "alt": "The Spectra Forms and Spectra Pro Register section of the Oopspam Anti-Spam settings: Activate Spam Protection, the Spectra spam message, content field mapping and forms to skip"
+  },
+  "guides": [
+    {
+      "title": "5 Ways to Protect Your Spectra Forms from Spam",
+      "url": "https://www.oopspam.com/blog/5-ways-to-protect-your-spectra-forms-from-spam",
+      "image": "https://www.oopspam.com/blog/assets/posts/meta_spectra_protect_spam.png"
+    },
+    {
+      "title": "How to Block Countries in Spectra Forms",
+      "url": "https://www.oopspam.com/blog/how-to-block-countries-in-spectra-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/meta_spectra_blockcountries.png"
+    },
+    {
+      "title": "How to Block VPN and Data Center IP Submissions in Spectra Forms",
+      "url": "https://www.oopspam.com/blog/how-to-block-vpn-and-data-center-ip-submissions-in-spectra-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/meta_spectra_vpn_dc.png"
+    },
+    {
+      "title": "How to Limit Form Submissions in Spectra Forms",
+      "url": "https://www.oopspam.com/blog/how-to-limit-form-submissions-in-spectra-forms",
+      "image": "https://www.oopspam.com/blog/assets/posts/meta_spectra_limit_submissions.png"
+    }
+  ],
+  "faqs": [
+    {
+      "q": "Does it protect the Spectra Pro Register block too?",
+      "a": "Yes. One switch in the <strong>Spectra Forms and Spectra Pro Register</strong> section protects both the Form block and the Register block."
+    },
+    {
+      "q": "Why don't visitors see my Spectra spam message on the Form block?",
+      "a": "The Form block always shows its own failure message when a submission is blocked. Edit the <strong>Error Message Text</strong> in the Form block's settings. The Register block does show the Spectra spam message."
+    },
+    {
+      "q": "Can I check only the message field?",
+      "a": "Yes. By default, Oopspam checks every field of a Form block. Under <strong>Content field mapping</strong>, add the form's ID (the ID of the page that holds it) and the field's label, such as Message."
+    },
+    {
+      "q": "Do I need to change my forms?",
+      "a": "No. Switch on protection once in the plugin settings and it covers every Spectra Forms form on your site."
+    },
+    {
+      "q": "Will it slow down my site?",
+      "a": "No. The check happens on your server when the form is submitted. Nothing extra loads in your visitors' browsers."
+    },
+    {
+      "q": "What if a real message gets blocked?",
+      "a": "Find it in the plugin's Spam Entries log, which shows why it was blocked. To make sure it doesn't happen again, add the sender's email or IP address to your allowed list, or lower the sensitivity level."
+    },
+    {
+      "q": "Is Oopspam GDPR compliant?",
+      "a": "Yes. Logs stay in your own WordPress database, and nothing is stored on our servers unless you turn on remote logging. You can also switch off checks that use personal data. See our <a class=\"text-link\" href=\"/gdpr\">GDPR notice</a> and <a class=\"text-link\" href=\"/dpa\">Data Processing Agreement</a>."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Every account includes 40 free spam checks a month. Paid plans are priced by the number of checks, not the number of sites, so one API key covers every website you manage. See the pricing above."
+    }
+  ],
+  "path": "/wordpress/spectra-forms-spam-filter"
+} %}
+  {% include "partials/form-plugin-page.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+</body>
+
+</html>

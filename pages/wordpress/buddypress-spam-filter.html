@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Stop BuddyPress spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/wordpress/buddypress-spam-filter" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="BuddyPress Spam Filter (No CAPTCHA) | Oopspam" />
+  <meta property="og:description" content="Stop BuddyPress spam without a CAPTCHA. Oopspam blocks bots and human spammers in the background, with country, VPN and rate-limit filters. 40 free checks a month." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <title>BuddyPress Spam Filter (No CAPTCHA) | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/wordpress/buddypress-spam-filter" />
+  {% include "partials/headScript.njk" %}
+</head>
+
+<body class="alternative">
+  {% include "partials/navigation.njk" %}
+  {# Page content lives in partials/form-plugin-page.njk; only the plugin-specific copy is here. #}
+  {% set fp = {
+  "name": "BuddyPress",
+  "heroSub": "The Oopspam Anti-Spam plugin checks every BuddyPress registration in the background. It blocks fake accounts from bots and real people before they join your community, with nothing for new members to solve.",
+  "whyTitle": "Why BuddyPress still gets spam",
+  "why": [
+    "Spam sign-ups are the first step of most community spam: once an account exists, it can post to your activity stream and message members.",
+    "BuddyPress uses Akismet to scan activity stream updates, but that only catches spam after the account is already in.",
+    "Closing public registration stops spam sign-ups, but it also stops real people from joining."
+  ],
+  "builtins": [
+    {
+      "name": "Akismet for activity streams",
+      "text": "Scans activity updates for spam. It doesn't check the registration itself."
+    },
+    {
+      "name": "Restricting public registration",
+      "text": "Adds members without a public form. Effective, but closes your community to new sign-ups."
+    }
+  ],
+  "blocked": "The visitor sees the message you wrote, and the account isn't created. It is saved in the plugin's Spam Entries log with its score and the reason it was blocked.",
+  "guides": [],
+  "faqs": [
+    {
+      "q": "Do I need to change my forms?",
+      "a": "No. Switch on protection once in the plugin settings and it covers every BuddyPress form on your site."
+    },
+    {
+      "q": "Will it slow down my site?",
+      "a": "No. The check happens on your server when the form is submitted. Nothing extra loads in your visitors' browsers."
+    },
+    {
+      "q": "What if a real message gets blocked?",
+      "a": "Find it in the plugin's Spam Entries log, which shows why it was blocked. To make sure it doesn't happen again, add the sender's email or IP address to your allowed list, or lower the sensitivity level."
+    },
+    {
+      "q": "Is Oopspam GDPR compliant?",
+      "a": "Yes. Logs stay in your own WordPress database, and nothing is stored on our servers unless you turn on remote logging. You can also switch off checks that use personal data. See our <a class=\"text-link\" href=\"/gdpr\">GDPR notice</a> and <a class=\"text-link\" href=\"/dpa\">Data Processing Agreement</a>."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Every account includes 40 free spam checks a month. Paid plans are priced by the number of checks, not the number of sites, so one API key covers every website you manage. See the pricing above."
+    }
+  ],
+  "path": "/wordpress/buddypress-spam-filter",
+  "settings": {
+    "src": "/assets/form-plugins/settings-buddypress.png",
+    "w": 2660,
+    "h": 624,
+    "alt": "The BuddyPress Registration section of the Oopspam Anti-Spam settings: Activate Spam Protection switched on and the BuddyPress registration spam message"
+  },
+  "ctaTitle": "Your community, minus the fake accounts"
+} %}
+  {% include "partials/form-plugin-page.njk" %}
+  {% include "partials/footer.njk" %}
+  {% include "partials/footerScript.njk" %}
+</body>
+
+</html>

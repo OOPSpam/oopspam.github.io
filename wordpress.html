@@ -4,12 +4,12 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Stop form spam, fake sign-ups and card testing on WordPress without CAPTCHA. Works with 40+ form plugins and WooCommerce. Rated 4.9 on WordPress.org.">
+  <meta name="description" content="Stop form spam, fake sign-ups and card testing on WordPress without CAPTCHA. Works with 45+ form plugins and WooCommerce. Rated 4.9 on WordPress.org.">
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/wordpress" />
   <meta property="og:title" content="WordPress Spam Protection Plugin (No CAPTCHA) | Oopspam" />
-  <meta property="og:description" content="Stop form spam, fake sign-ups and card testing on WordPress without CAPTCHA. Works with 40+ form plugins and WooCommerce. Rated 4.9 on WordPress.org." />
+  <meta property="og:description" content="Stop form spam, fake sign-ups and card testing on WordPress without CAPTCHA. Works with 45+ form plugins and WooCommerce. Rated 4.9 on WordPress.org." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
 
@@ -20,8 +20,9 @@
   <link rel="stylesheet" href="/styles/bulma-pricingtable.min.css" />
   <link rel="stylesheet" href="/styles/main.min.css" />
   <link rel="stylesheet" href="/styles/contact.css">
- <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/styles/paper.css">
+ <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
 
   <!-- Placeholder for head scripts (assuming Nunjucks include) -->
   
@@ -73,16 +74,12 @@
 </script>
 
   <style>
-    /* Keep wide columns and quotes inside narrow screens */
-    @media (max-width: 1023px) {
-      .app-content .columns.is-variable { --bulma-column-gap: .75rem; }
-    }
+    .pp .stars { display: inline-flex; gap: 1px; vertical-align: -1px; margin-right: .3rem; }
   </style>
 </head>
 
 <body>
 <div class="app-container">
-  <!-- Navigation (Nunjucks include) -->
    <header >
     <div class="navbar has-background-white	">
       <div class="container">
@@ -129,276 +126,245 @@
     </div>
   </header>
 
-  <main class="app-content">
-    <!-- Notification Section -->
+  <main class="app-content pp">
     <section id="notify" class="is-hidden">
-      <div class="notification has-text-black" style="padding-bottom:0.8rem; text-align: center; background-color: #fcdc56;">
-        <!-- Notification content can be dynamically added -->
-      </div>
+      <div class="notification has-text-black" style="padding-bottom:0.8rem; text-align: center; background-color: #fcdc56;"></div>
     </section>
 
-    <!-- Main Hero Section -->
-    <section id="main" class="section" style="background-color: #fbf6ed;">
-      <div class="container has-text-centered is-fluid px-0 hero-container">
-        <div class="columns is-vcentered">
-          <!-- Left Column -->
-          <div class="column is-8 has-text-left is-7-fullhd">
-            <div class="content is-flex is-flex-direction-column mb-0">
-              <p class="has-text-black is-size-4 has-text-weight-bold mb-0 is-brico">WordPress spam protection plugin</p>
-              <h1 class="has-text-black has-text-weight-bold mt-0 page-hero-title">
-                Stop WordPress spam without a CAPTCHA
-              </h1>
-            </div>
-            <p class="lead-copy has-text-black pb-5">
-              The Oopspam Anti-Spam plugin blocks form spam, fake sign-ups, comment spam and WooCommerce card testing in the background. No puzzles for your visitors, and no logs on our servers by default.
-            </p>
-            <div class="is-flex is-flex-direction-column is-flex-wrap-wrap">
-              <div class="control mb-5">
-                <a class="button-has-shadow button has-text-black is-warning is-rounded is-bg-orange" style="border:solid; border-width: 1px;"
-                  href="https://app.oopspam.com/Identity/Account/Register">
-                  Get started with free spam checks →
-                </a>
-              </div>
-              <div class="control">
-                <a class="button-has-shadow has-text-black button is-rounded has-background-white" style="border:solid; border-width: 1px; background-image: unset;"
-                  href="https://wordpress.org/plugins/oopspam-anti-spam/">
-                  Install the WordPress plugin →
-                </a>
-              </div>
-            </div>
-            <ul class="hero-bullets copy has-text-black mt-5 mb-0">
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>Privacy by design</li>
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>No credit card required</li>
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>Works with 40+ form plugins</li>
-            </ul>
-            <div class="hero-logos mt-5">
-              <img loading="lazy" src="/assets/home/UsedByLogos2026.webp" alt="Webflow, Harvard Medical School and Better Business Bureau"/>
-            </div>
-            <p class="mt-4 has-text-black wp-rating"><a class="has-text-black" href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/"><span aria-hidden="true">★★★★★</span> 4.9 on WordPress.org</a> · 6,000+ active installs · <a class="has-text-black" href="/reviews/">Read reviews</a></p>
-          </div>
+  <section class="wrap hero" id="main" aria-labelledby="pp-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="pp-title">Stop WordPress spam without a CAPTCHA</h1>
+        <p class="lead-in">WordPress spam protection plugin</p>
+        <p class="lede">The Oopspam Anti-Spam plugin blocks form spam, fake sign-ups, comment spam and WooCommerce card testing in the background. No puzzles for your visitors, and no logs on our servers by default.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get started with free spam checks</a>
+          <a class="link-arrow" href="https://wordpress.org/plugins/oopspam-anti-spam/">Install the WordPress plugin<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <ul class="ticks">
+          <li>Privacy by design</li>
+          <li>No credit card required</li>
+          <li>Works with 45+ form plugins</li>
+        </ul>
+        <div class="proof-row">
+          <img class="logos" loading="lazy" src="/assets/api/used-by-logos.webp" width="934" height="83" alt="Webflow, Harvard Medical School and Better Business Bureau">
+          <p><a href="https://wordpress.org/support/plugin/oopspam-anti-spam/reviews/"><span class="stars" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z" fill="currentColor"/></svg><svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.2l2.95 6.1 6.7.8-4.95 4.6 1.3 6.6L12 17l-6 3.3 1.3-6.6L2.35 9.1l6.7-.8z" fill="currentColor"/></svg></span>4.9 on WordPress.org</a> · 6,000+ active installs · <a href="/reviews/">Read reviews</a></p>
+        </div>
+      </div>
+      <div class="hero-art">
+        <img src="/assets/WordpressHero2026.webp" fetchpriority="high" width="1010" height="922" alt="Oopspam Anti-Spam plugin illustration: a protected WordPress form">
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block-gap" id="millions" aria-labelledby="pp-millions">
+    <h2 id="pp-millions">Join the <span class="hl">millions</span> of websites already using Oopspam.</h2>
+      <div class="stats">
+        <p><b>3.5M+</b><span>Protected Websites</span></p>
+        <p><b>1B+</b><span>Caught Spam</span></p>
+        <p><b>350M+</b><span>Emails &amp; IPs in our Blocklist</span></p>
+        <p><b>24/7</b><span>Human Support</span></p>
+      </div>
+    <div class="cta stats-cta"><a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get started</a></div>
+  </section>
+
+  <section class="wrap block-gap" id="inside" aria-labelledby="pp-inside">
+    <div class="sec-head">
+      <h2 id="pp-inside">Inside the plugin</h2>
+      <p>The screens you get after installing it, from the plugin's page on <a href="https://wordpress.org/plugins/oopspam-anti-spam/" target="_blank" rel="noopener">WordPress.org</a>.</p>
+    </div>
+    
+    
+
+
+<div class="tour" data-tour>
+  <ul class="tour-list" role="tablist" aria-label="Plugin screens" aria-orientation="vertical">
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-1" aria-controls="wp-tour-panel-1" aria-selected="true" tabindex="0"><span>General settings</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-3" aria-controls="wp-tour-panel-3" aria-selected="false" tabindex="-1"><span>Spam entries</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-4" aria-controls="wp-tour-panel-4" aria-selected="false" tabindex="-1"><span>Manual moderation</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-5" aria-controls="wp-tour-panel-5" aria-selected="false" tabindex="-1"><span>Privacy</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-6" aria-controls="wp-tour-panel-6" aria-selected="false" tabindex="-1"><span>Countries &amp; languages</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-7" aria-controls="wp-tour-panel-7" aria-selected="false" tabindex="-1"><span>More settings</span></button></li>
+    
+    <li role="presentation"><button type="button" class="tour-tab" role="tab" id="wp-tour-tab-2" aria-controls="wp-tour-panel-2" aria-selected="false" tabindex="-1"><span>WooCommerce card testing</span></button></li>
+    
+  </ul>
+  <div class="tour-stage">
+    <p class="tour-bar" aria-hidden="true"><span>Oopspam Anti-Spam for WordPress</span><span class="count" data-count>1 / 7</span></p>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-1" aria-labelledby="wp-tour-tab-1">
+      <img src="/assets/plugin-screens/screenshot-1.webp" width="1237" height="889" alt="The Oopspam Anti-Spam General settings: current usage, API key and sensitivity level" loading="lazy" decoding="async">
+      <figcaption>Oopspam starts protecting your website right away. Just install and enable spam protection to cut the spam noise.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-3" aria-labelledby="wp-tour-tab-3" hidden>
+      <img src="/assets/plugin-screens/screenshot-3.webp" width="1237" height="889" alt="The Spam Entries table with filters, search and the reason each submission was blocked" loading="lazy" decoding="async">
+      <figcaption>Don’t wonder why a submission was blocked. The Spam and Valid Entries tables log all submissions, and Spam Entries show you why a submission was blocked.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-4" aria-labelledby="wp-tour-tab-4" hidden>
+      <img src="/assets/plugin-screens/screenshot-4.webp" width="1237" height="889" alt="Manual Moderation settings: blocked emails, IPs, keywords and phrases, and allowed emails and IPs" loading="lazy" decoding="async">
+      <figcaption>Have your own blocked keywords, IPs, or emails? Add them under Manual Moderation.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-5" aria-labelledby="wp-tour-tab-5" hidden>
+      <img src="/assets/plugin-screens/screenshot-5.webp" width="1237" height="889" alt="Privacy settings: do not analyze IP addresses, do not analyze email addresses, remove sensitive information from messages" loading="lazy" decoding="async">
+      <figcaption>Just like the Oopspam API, the plugin is built with privacy-first principles. You can turn off any PII-based spam checks and still keep your website protected.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-6" aria-labelledby="wp-tour-tab-6" hidden>
+      <img src="/assets/plugin-screens/screenshot-6.webp" width="1237" height="889" alt="Country filtering: trusted countries, country allowlist, country blocklist and language allowlist" loading="lazy" decoding="async">
+      <figcaption>With Oopspam, you don’t need to block access to your website. Just limit submissions with Block Countries, or simply allow access only from selected countries.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-7" aria-labelledby="wp-tour-tab-7" hidden>
+      <img src="/assets/plugin-screens/screenshot-7.webp" width="1237" height="889" alt="More settings: disable local logging, block messages containing URLs, empty the entries tables, short messages, disposable emails and internal search spam" loading="lazy" decoding="async">
+      <figcaption>Many more features have been built into Oopspam and improved since 2017 based on customer feedback.</figcaption>
+    </figure>
+    
+    <figure class="tour-panel" role="tabpanel" id="wp-tour-panel-2" aria-labelledby="wp-tour-tab-2" hidden>
+      <img src="/assets/plugin-screens/screenshot-2.webp" width="1237" height="889" alt="The WooCommerce section of the Oopspam Anti-Spam settings: block orders from unknown origin, payment methods to check, minimum session page views and device type" loading="lazy" decoding="async">
+      <figcaption>Oopspam is a leading plugin for card testing protection in WooCommerce. We investigate attacks and deploy mitigation rules instantly.</figcaption>
+    </figure>
+    
+  </div>
+</div>
+<script>
+(function () {
+  var root = document.currentScript.previousElementSibling;
+  var tabs = Array.prototype.slice.call(root.querySelectorAll('.tour-tab'));
+  var count = root.querySelector('[data-count]');
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var select = function (tab, focus) {
+    tabs.forEach(function (t, i) {
+      var on = t === tab, panel = document.getElementById(t.getAttribute('aria-controls'));
+      t.setAttribute('aria-selected', on); t.tabIndex = on ? 0 : -1; panel.hidden = !on;
+      if (on) {
+        count.textContent = (i + 1) + ' / ' + tabs.length;
+        var img = panel.querySelector('img'); if (img.loading === 'lazy') img.loading = 'eager';
+        if (!reduce) { panel.classList.remove('is-in'); void panel.offsetWidth; panel.classList.add('is-in'); }
+      }
+    });
+    if (focus) tab.focus();
+  };
+  tabs.forEach(function (t, i) {
+    t.addEventListener('click', function () { select(t); });
+    t.addEventListener('keydown', function (e) {
+      var k = e.key, d = (k === 'ArrowDown' || k === 'ArrowRight') ? 1 : (k === 'ArrowUp' || k === 'ArrowLeft') ? -1 : 0;
+      if (k === 'Home') { e.preventDefault(); select(tabs[0], true); return; }
+      if (k === 'End') { e.preventDefault(); select(tabs[tabs.length - 1], true); return; }
+      if (!d) return;
+      e.preventDefault(); select(tabs[(i + d + tabs.length) % tabs.length], true);
+    });
+  });
+  // Warm the next screens once the viewer is near the viewport
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) {
+      if (!es[0].isIntersecting) return; io.disconnect();
+      root.querySelectorAll('.tour-panel img').forEach(function (img) { var p = new Image(); p.src = img.currentSrc || img.src; });
+    }, { rootMargin: '400px' });
+    io.observe(root);
+  }
+})();
+</script>
+
+  </section>
+
+  <!-- wp-cloud:start (generated by gen/cloud.py) -->
+  <section class="block-gap" id="integrations" aria-labelledby="pp-integrations">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="pp-integrations">Works with 45+ WordPress plugins</h2>
+        <p>The Oopspam Anti-Spam plugin protects 45+ WordPress plugins out of the box: contact forms, page builders, newsletters, memberships, donations, comments and checkouts.</p>
+        <p>Switch on spam protection for the plugins you use in the plugin settings. There's nothing to change on your forms.</p>
+        <p>Pick yours to see how Oopspam works with it.</p>
+      </div>
+    </div>
+    <div class="belts" aria-label="WordPress plugins Oopspam works with" role="region">
+      <div class="belt" style="--dur:70s">
+        <ul class="belt-track"><li class="belt-set"><ul><li><a class="badge" href="/spam-filter-for-contactform7" title="Contact Form 7"><img src="/assets/integration/wp/logos/contact-form-7.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Contact Form 7</span></a></li><li><a class="badge" href="/wordpress/elementor-forms-spam-filter" title="Elementor Forms"><img src="/assets/integration/wp/logos/elementor-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Elementor Forms</span></a></li><li><a class="badge" href="/wordpress/jetpack-forms-spam-filter" title="Jetpack Forms"><img src="/assets/integration/wp/logos/jetpack-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Jetpack Forms</span></a></li><li><a class="badge" href="/wordpress/fluent-forms-spam-filter" title="Fluent Forms"><img src="/assets/integration/wp/logos/fluent-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Fluent Forms</span></a></li><li><a class="badge" href="/wordpress/mailpoet-spam-filter" title="MailPoet"><img src="/assets/integration/wp/logos/mailpoet.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MailPoet</span></a></li><li><a class="badge" href="/wordpress/avada-forms-spam-filter" title="Avada Forms"><img src="/assets/integration/wp/logos/avada-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Avada Forms</span></a></li><li><a class="badge" href="/wordpress/metform-spam-filter" title="MetForm"><img src="/assets/integration/wp/logos/metform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MetForm</span></a></li><li><a class="badge" href="/wordpress/jetformbuilder-spam-filter" title="JetFormBuilder"><img src="/assets/integration/wp/logos/jetformbuilder.png" alt="" width="28" height="28" loading="lazy"><span class="sr">JetFormBuilder</span></a></li><li><a class="badge" href="/wordpress/ws-form-spam-filter" title="WS Form"><img src="/assets/integration/wp/logos/ws-form.png" alt="" width="28" height="28" loading="lazy"><span class="sr">WS Form</span></a></li><li><a class="badge" href="/wordpress/eform-spam-filter" title="eForm"><img src="/assets/integration/wp/logos/eform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">eForm</span></a></li><li><a class="badge" href="/wordpress/piotnet-forms-spam-filter" title="Piotnet Forms"><img src="/assets/integration/wp/logos/piotnet-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Piotnet Forms</span></a></li><li><a class="badge" href="/wordpress/quform-spam-filter" title="Quform"><img src="/assets/integration/wp/logos/quform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Quform</span></a></li><li><a class="badge" href="/wordpress/meta-box-frontend-submission-spam-filter" title="Meta Box Frontend Submission"><img src="/assets/integration/wp/logos/meta-box-frontend-submission.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Meta Box Frontend Submission</span></a></li><li><a class="badge" href="/wordpress/fluentcart-spam-filter" title="FluentCart"><img src="/assets/integration/wp/logos/fluentcart.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">FluentCart</span></a></li></ul></li><li class="belt-set" aria-hidden="true"><ul><li><a class="badge" href="/spam-filter-for-contactform7" title="Contact Form 7" tabindex="-1"><img src="/assets/integration/wp/logos/contact-form-7.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Contact Form 7</span></a></li><li><a class="badge" href="/wordpress/elementor-forms-spam-filter" title="Elementor Forms" tabindex="-1"><img src="/assets/integration/wp/logos/elementor-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Elementor Forms</span></a></li><li><a class="badge" href="/wordpress/jetpack-forms-spam-filter" title="Jetpack Forms" tabindex="-1"><img src="/assets/integration/wp/logos/jetpack-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Jetpack Forms</span></a></li><li><a class="badge" href="/wordpress/fluent-forms-spam-filter" title="Fluent Forms" tabindex="-1"><img src="/assets/integration/wp/logos/fluent-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Fluent Forms</span></a></li><li><a class="badge" href="/wordpress/mailpoet-spam-filter" title="MailPoet" tabindex="-1"><img src="/assets/integration/wp/logos/mailpoet.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MailPoet</span></a></li><li><a class="badge" href="/wordpress/avada-forms-spam-filter" title="Avada Forms" tabindex="-1"><img src="/assets/integration/wp/logos/avada-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Avada Forms</span></a></li><li><a class="badge" href="/wordpress/metform-spam-filter" title="MetForm" tabindex="-1"><img src="/assets/integration/wp/logos/metform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MetForm</span></a></li><li><a class="badge" href="/wordpress/jetformbuilder-spam-filter" title="JetFormBuilder" tabindex="-1"><img src="/assets/integration/wp/logos/jetformbuilder.png" alt="" width="28" height="28" loading="lazy"><span class="sr">JetFormBuilder</span></a></li><li><a class="badge" href="/wordpress/ws-form-spam-filter" title="WS Form" tabindex="-1"><img src="/assets/integration/wp/logos/ws-form.png" alt="" width="28" height="28" loading="lazy"><span class="sr">WS Form</span></a></li><li><a class="badge" href="/wordpress/eform-spam-filter" title="eForm" tabindex="-1"><img src="/assets/integration/wp/logos/eform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">eForm</span></a></li><li><a class="badge" href="/wordpress/piotnet-forms-spam-filter" title="Piotnet Forms" tabindex="-1"><img src="/assets/integration/wp/logos/piotnet-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Piotnet Forms</span></a></li><li><a class="badge" href="/wordpress/quform-spam-filter" title="Quform" tabindex="-1"><img src="/assets/integration/wp/logos/quform.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Quform</span></a></li><li><a class="badge" href="/wordpress/meta-box-frontend-submission-spam-filter" title="Meta Box Frontend Submission" tabindex="-1"><img src="/assets/integration/wp/logos/meta-box-frontend-submission.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Meta Box Frontend Submission</span></a></li><li><a class="badge" href="/wordpress/fluentcart-spam-filter" title="FluentCart" tabindex="-1"><img src="/assets/integration/wp/logos/fluentcart.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">FluentCart</span></a></li></ul></li></ul>
+      </div>
+      <div class="belt is-rev" style="--dur:82s">
+        <ul class="belt-track"><li class="belt-set"><ul><li><a class="badge" href="/anti-spam-filter-for-gravity-forms" title="Gravity Forms"><img src="/assets/integration/wp/logos/gravity-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Gravity Forms</span></a></li><li><a class="badge" href="/wordpress/elementor-atomic-forms-spam-filter" title="Elementor Atomic Forms"><img src="/assets/integration/wp/logos/elementor-atomic-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Elementor Atomic Forms</span></a></li><li><a class="badge" href="/wordpress/mc4wp-spam-filter" title="MC4WP"><img src="/assets/integration/wp/logos/mc4wp.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MC4WP</span></a></li><li><a class="badge" href="/wordpress/forminator-spam-filter" title="Forminator"><img src="/assets/integration/wp/logos/forminator.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Forminator</span></a></li><li><a class="badge" href="/wordpress/formidable-forms-spam-filter" title="Formidable Forms"><img src="/assets/integration/wp/logos/formidable-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Formidable Forms</span></a></li><li><a class="badge" href="/wordpress/ultimate-member-spam-filter" title="Ultimate Member"><img src="/assets/integration/wp/logos/ultimate-member.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Ultimate Member</span></a></li><li><a class="badge" href="/wordpress/memberpress-spam-filter" title="MemberPress"><img src="/assets/integration/wp/logos/memberpress.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MemberPress</span></a></li><li><a class="badge" href="/wordpress/bricks-forms-spam-filter" title="Bricks Forms"><img src="/assets/integration/wp/logos/bricks-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Bricks Forms</span></a></li><li><a class="badge" href="/wordpress/wpdiscuz-spam-filter" title="wpDiscuz"><img src="/assets/integration/wp/logos/wpdiscuz.png" alt="" width="28" height="28" loading="lazy"><span class="sr">wpDiscuz</span></a></li><li><a class="badge" href="/wordpress/wp-booking-system-spam-filter" title="WP Booking System"><img src="/assets/integration/wp/logos/wp-booking-system.png" alt="" width="28" height="28" loading="lazy"><span class="sr">WP Booking System</span></a></li><li><a class="badge" href="/wordpress/beaver-builder-spam-filter" title="Beaver Builder"><img src="/assets/integration/wp/logos/beaver-builder.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Beaver Builder</span></a></li><li><a class="badge" href="/wordpress/happyforms-spam-filter" title="HappyForms"><img src="/assets/integration/wp/logos/happyforms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">HappyForms</span></a></li><li><a class="badge" href="/wordpress/buddypress-spam-filter" title="BuddyPress"><img src="/assets/integration/wp/logos/buddypress.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">BuddyPress</span></a></li><li><a class="badge" href="/woocommerce" title="WooCommerce"><img src="/assets/integration/wp/logos/woocommerce.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">WooCommerce</span></a></li></ul></li><li class="belt-set" aria-hidden="true"><ul><li><a class="badge" href="/anti-spam-filter-for-gravity-forms" title="Gravity Forms" tabindex="-1"><img src="/assets/integration/wp/logos/gravity-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">Gravity Forms</span></a></li><li><a class="badge" href="/wordpress/elementor-atomic-forms-spam-filter" title="Elementor Atomic Forms" tabindex="-1"><img src="/assets/integration/wp/logos/elementor-atomic-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Elementor Atomic Forms</span></a></li><li><a class="badge" href="/wordpress/mc4wp-spam-filter" title="MC4WP" tabindex="-1"><img src="/assets/integration/wp/logos/mc4wp.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MC4WP</span></a></li><li><a class="badge" href="/wordpress/forminator-spam-filter" title="Forminator" tabindex="-1"><img src="/assets/integration/wp/logos/forminator.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Forminator</span></a></li><li><a class="badge" href="/wordpress/formidable-forms-spam-filter" title="Formidable Forms" tabindex="-1"><img src="/assets/integration/wp/logos/formidable-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Formidable Forms</span></a></li><li><a class="badge" href="/wordpress/ultimate-member-spam-filter" title="Ultimate Member" tabindex="-1"><img src="/assets/integration/wp/logos/ultimate-member.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Ultimate Member</span></a></li><li><a class="badge" href="/wordpress/memberpress-spam-filter" title="MemberPress" tabindex="-1"><img src="/assets/integration/wp/logos/memberpress.png" alt="" width="28" height="28" loading="lazy"><span class="sr">MemberPress</span></a></li><li><a class="badge" href="/wordpress/bricks-forms-spam-filter" title="Bricks Forms" tabindex="-1"><img src="/assets/integration/wp/logos/bricks-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Bricks Forms</span></a></li><li><a class="badge" href="/wordpress/wpdiscuz-spam-filter" title="wpDiscuz" tabindex="-1"><img src="/assets/integration/wp/logos/wpdiscuz.png" alt="" width="28" height="28" loading="lazy"><span class="sr">wpDiscuz</span></a></li><li><a class="badge" href="/wordpress/wp-booking-system-spam-filter" title="WP Booking System" tabindex="-1"><img src="/assets/integration/wp/logos/wp-booking-system.png" alt="" width="28" height="28" loading="lazy"><span class="sr">WP Booking System</span></a></li><li><a class="badge" href="/wordpress/beaver-builder-spam-filter" title="Beaver Builder" tabindex="-1"><img src="/assets/integration/wp/logos/beaver-builder.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Beaver Builder</span></a></li><li><a class="badge" href="/wordpress/happyforms-spam-filter" title="HappyForms" tabindex="-1"><img src="/assets/integration/wp/logos/happyforms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">HappyForms</span></a></li><li><a class="badge" href="/wordpress/buddypress-spam-filter" title="BuddyPress" tabindex="-1"><img src="/assets/integration/wp/logos/buddypress.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">BuddyPress</span></a></li><li><a class="badge" href="/woocommerce" title="WooCommerce" tabindex="-1"><img src="/assets/integration/wp/logos/woocommerce.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">WooCommerce</span></a></li></ul></li></ul>
+      </div>
+      <div class="belt" style="--dur:94s">
+        <ul class="belt-track"><li class="belt-set"><ul><li><a class="badge" href="/anti-spam-filter-for-ninja-forms" title="Ninja Forms"><img src="/assets/integration/wp/logos/ninja-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Ninja Forms</span></a></li><li><a class="badge" href="/wordpress/wpforms-spam-filter" title="WPForms"><img src="/assets/integration/wp/logos/wpforms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">WPForms</span></a></li><li><a class="badge" href="/wordpress/spectra-forms-spam-filter" title="Spectra"><img src="/assets/integration/wp/logos/spectra.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Spectra</span></a></li><li><a class="badge" href="/wordpress/kadence-forms-spam-filter" title="Kadence"><img src="/assets/integration/wp/logos/kadence.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Kadence</span></a></li><li><a class="badge" href="/wordpress/givewp-spam-filter" title="GiveWP"><img src="/assets/integration/wp/logos/givewp.png" alt="" width="28" height="28" loading="lazy"><span class="sr">GiveWP</span></a></li><li><a class="badge" href="/wordpress/sureforms-spam-filter" title="SureForms"><img src="/assets/integration/wp/logos/sureforms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">SureForms</span></a></li><li><a class="badge" href="/wordpress/paid-memberships-pro-spam-filter" title="Paid Memberships Pro"><img src="/assets/integration/wp/logos/paid-memberships-pro.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Paid Memberships Pro</span></a></li><li><a class="badge" href="/wordpress/breakdance-forms-spam-filter" title="Breakdance Forms"><img src="/assets/integration/wp/logos/breakdance-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Breakdance Forms</span></a></li><li><a class="badge" href="/wordpress/bricksforge-spam-filter" title="Bricksforge"><img src="/assets/integration/wp/logos/bricksforge.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Bricksforge</span></a></li><li><a class="badge" href="/wordpress/toolset-forms-spam-filter" title="Toolset Forms"><img src="/assets/integration/wp/logos/toolset-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Toolset Forms</span></a></li><li><a class="badge" href="/wordpress/super-forms-spam-filter" title="Super Forms"><img src="/assets/integration/wp/logos/super-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Super Forms</span></a></li><li><a class="badge" href="/wordpress/acf-frontend-forms-spam-filter" title="ACF Frontend Forms"><img src="/assets/integration/wp/logos/acf-frontend-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">ACF Frontend Forms</span></a></li><li><a class="badge" href="/wordpress/surecart-spam-filter" title="SureCart"><img src="/assets/integration/wp/logos/surecart.png" alt="" width="28" height="28" loading="lazy"><span class="sr">SureCart</span></a></li><li><span class="badge" title="Newsletters by Tribulant"><img src="/assets/integration/wp/logos/newsletters-by-tribulant.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Newsletters by Tribulant</span></span></li></ul></li><li class="belt-set" aria-hidden="true"><ul><li><a class="badge" href="/anti-spam-filter-for-ninja-forms" title="Ninja Forms" tabindex="-1"><img src="/assets/integration/wp/logos/ninja-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Ninja Forms</span></a></li><li><a class="badge" href="/wordpress/wpforms-spam-filter" title="WPForms" tabindex="-1"><img src="/assets/integration/wp/logos/wpforms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">WPForms</span></a></li><li><a class="badge" href="/wordpress/spectra-forms-spam-filter" title="Spectra" tabindex="-1"><img src="/assets/integration/wp/logos/spectra.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Spectra</span></a></li><li><a class="badge" href="/wordpress/kadence-forms-spam-filter" title="Kadence" tabindex="-1"><img src="/assets/integration/wp/logos/kadence.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Kadence</span></a></li><li><a class="badge" href="/wordpress/givewp-spam-filter" title="GiveWP" tabindex="-1"><img src="/assets/integration/wp/logos/givewp.png" alt="" width="28" height="28" loading="lazy"><span class="sr">GiveWP</span></a></li><li><a class="badge" href="/wordpress/sureforms-spam-filter" title="SureForms" tabindex="-1"><img src="/assets/integration/wp/logos/sureforms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">SureForms</span></a></li><li><a class="badge" href="/wordpress/paid-memberships-pro-spam-filter" title="Paid Memberships Pro" tabindex="-1"><img src="/assets/integration/wp/logos/paid-memberships-pro.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Paid Memberships Pro</span></a></li><li><a class="badge" href="/wordpress/breakdance-forms-spam-filter" title="Breakdance Forms" tabindex="-1"><img src="/assets/integration/wp/logos/breakdance-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Breakdance Forms</span></a></li><li><a class="badge" href="/wordpress/bricksforge-spam-filter" title="Bricksforge" tabindex="-1"><img src="/assets/integration/wp/logos/bricksforge.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Bricksforge</span></a></li><li><a class="badge" href="/wordpress/toolset-forms-spam-filter" title="Toolset Forms" tabindex="-1"><img src="/assets/integration/wp/logos/toolset-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Toolset Forms</span></a></li><li><a class="badge" href="/wordpress/super-forms-spam-filter" title="Super Forms" tabindex="-1"><img src="/assets/integration/wp/logos/super-forms.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Super Forms</span></a></li><li><a class="badge" href="/wordpress/acf-frontend-forms-spam-filter" title="ACF Frontend Forms" tabindex="-1"><img src="/assets/integration/wp/logos/acf-frontend-forms.svg" alt="" width="28" height="28" loading="lazy"><span class="sr">ACF Frontend Forms</span></a></li><li><a class="badge" href="/wordpress/surecart-spam-filter" title="SureCart" tabindex="-1"><img src="/assets/integration/wp/logos/surecart.png" alt="" width="28" height="28" loading="lazy"><span class="sr">SureCart</span></a></li><li><span class="badge" title="Newsletters by Tribulant"><img src="/assets/integration/wp/logos/newsletters-by-tribulant.png" alt="" width="28" height="28" loading="lazy"><span class="sr">Newsletters by Tribulant</span></span></li></ul></li></ul>
+      </div>
+    </div>
+  </section>
+<!-- wp-cloud:end -->
+
+  <section class="wrap block-gap scrolly" aria-label="Features">
+    <div class="scrolly-grid">
+      <div class="scrolly-art" aria-hidden="true"><img src="/assets/integration/wp/Opportunities.svg" alt="" loading="lazy" data-step="0" class="is-on"><img src="/assets/integration/wp/UnlimitedWebsites.svg" alt="" loading="lazy" data-step="1"><img src="/assets/integration/wp/Lightweight.svg" alt="" loading="lazy" data-step="2"><img src="/assets/integration/wp/Logs.svg" alt="" loading="lazy" data-step="3"><img src="/assets/integration/wp/Features.svg" alt="" loading="lazy" data-step="4"></div>
+      <div class="scrolly-steps">
+        <article class="step is-active" id="request" data-step="0">
+          <img class="step-art" src="/assets/integration/wp/Opportunities.svg" alt="" loading="lazy">
+          <h2>No missed opportunities</h2>
+          <div class="body"><p><a href="https://wordpress.org/plugins/oopspam-anti-spam/">The Oopspam WordPress plugin</a> is powered by <a href="/">Oopspam API</a> that has caught over 1B+ spam to date. You're protected from both human and bot spammers with high accuracy detection.</p></div>
+          <figure class="quote-box"><blockquote>It’s eliminated all spam, and even the need for Captcha.</blockquote><figcaption><a href="https://wordpress.org/support/topic/very-solid-spam-control/" target="_blank" rel="nofollow noopener">@websolplus</a></figcaption></figure>
+        </article>
+        <article class="step" id="unlimited-websites" data-step="1">
+          <img class="step-art" src="/assets/integration/wp/UnlimitedWebsites.svg" alt="" loading="lazy">
+          <h2>Protect as many websites as you want, at no extra cost</h2>
+          <div class="body"><p>All plans come with unlimited websites. Running an agency with multiple websites? Use one API key for all your websites.</p></div>
+          <figure class="quote-box"><blockquote>Pricing is perfect for agencies as they do tiers by actual # of API calls and no limit on the number of sites you can install this on. Most competitors we were looking at had per-site license structures that were not going to work for us.</blockquote><figcaption><a href="https://wordpress.org/support/topic/great-service-438/" target="_blank" rel="nofollow noopener">@squarecandy</a></figcaption></figure>
+        </article>
+        <article class="step" id="testyourdata" data-step="2">
+          <img class="step-art" src="/assets/integration/wp/Lightweight.svg" alt="" loading="lazy">
+          <h2>Lightweight, privacy and accessibility friendly</h2>
+          <div class="body"><p>No impact on website speed, no puzzles to solve, no data collection.</p></div>
+          <figure class="quote-box"><blockquote>… I’m very happy with the usable data and tools provided to me. It’s eliminated all spam, and even the need for Captcha. I like being able to solve my own problems, and I’ve learned a lot about spam control since installing this!</blockquote><figcaption><a href="https://wordpress.org/support/topic/very-solid-spam-control/" target="_blank" rel="nofollow noopener">@websolplus</a></figcaption></figure>
+        </article>
+        <article class="step" id="logs" data-step="3">
+          <img class="step-art" src="/assets/integration/wp/Logs.svg" alt="" loading="lazy">
+          <h2>Keep logs wherever you like</h2>
+          <div class="body"><p>Oopspam doesn't keep logs by default. All the logs are stored in your WordPress database.</p><p>Would you like to see all your websites' logs in a centralized place? Enable the <code>Log submissions to Oopspam</code> setting in the plugin settings and monitor logs in the Oopspam dashboard.</p></div>
           
-          <!-- Right Column Illustration -->
-          <div class="column is-flex is-justify-content-center" style="padding-right: 0;">
-            <img src="/assets/WordpressHero2026.webp" fetchpriority="high" width="1010" height="922" alt="Oopspam Anti-Spam plugin illustration: a protected WordPress form" style="width: 100%; max-width: 600px; height: auto;">
-          </div>
-        </div>
-      </div>
-    </section>
-  
-  <section id="millions" class="section has-background-white">
-    <div class="container has-text-centered">
-      <h2 class="is-brico has-text-black mb-0">
-        Join the <span class="px-1" style="background-color: #F3DFD6; background-image: linear-gradient(180deg, #E9D9C8 0%, #FEE5E5 100%);">millions</span> of websites<br>
-        already using Oopspam.
-      </h2>
-      <div class="columns is-mobile is-multiline is-centered pt-6 mb-0">
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">3.5M+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Protected Websites</p>
-        </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">1B+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Caught Spam</p>
-        </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">350M+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Emails &amp; IPs in our Blocklist</p>
-        </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">24/7</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Human Support</p>
-        </div>
-      </div>
-      <div class="content pt-5 mb-0">
-        <a class="button has-text-black is-medium is-default is-rounded button-has-shadow copy is-opensans-semibold" style="background-color: #fcdd56; border-color: black;"
-          href="https://app.oopspam.com/Identity/Account/Register">
-          Get started →
-        </a>
+        </article>
+        <article class="step" id="features" data-step="4">
+          <img class="step-art" src="/assets/integration/wp/Features.svg" alt="" loading="lazy">
+          <h2>Packed with features</h2>
+          <div class="body"><p>Oopspam WordPress plugin works out of the box, but if you need more protection, we got you covered.</p><ul><li>Block or allow by country</li><li>Block by language</li><li>Do not analyze IP addresses</li><li>Do not analyze Email addresses</li><li>Remove sensitive information from messages</li></ul><p class="more">... and more</p></div>
+          <figure class="quote-box"><blockquote>With OOPSpam you get just the options you need, no more, no less.</blockquote><figcaption><a href="https://wordpress.org/support/topic/good-solution-and-works-on-scale/" target="_blank" rel="nofollow noopener">@adkoen</a></figcaption></figure>
+        </article>
       </div>
     </div>
   </section>
+  <script>
+  (function () {
+    var root = document.currentScript.previousElementSibling, steps = root.querySelectorAll('.step'), arts = root.querySelectorAll('.scrolly-art img');
+    if (!('IntersectionObserver' in window)) return;
+    root.classList.add('is-live');
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var n = e.target.getAttribute('data-step');
+        steps.forEach(function (s) { s.classList.toggle('is-active', s === e.target); });
+        arts.forEach(function (a) { a.classList.toggle('is-on', a.getAttribute('data-step') === n); });
+      });
+    }, { rootMargin: '-45% 0px -45% 0px' });
+    steps.forEach(function (s) { io.observe(s); });
+  })();
+  </script>
 
-   <section id="request" class="section is-mobile my-6" >
-    <div class="container">
-      <div class="columns is-vcentered is-centered is-8 is-variable">
-        <div class="column is-5 has-text-centered">
-          <img loading="lazy" src="/assets/integration/wp/Opportunities.svg" alt="" width="500">
-        </div>
-        <div class="column is-1"></div>
-        <div class="column is-5">
-          <h2 class="title content has-text-black">No missed opportunities</h2>
-          <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
-            <div class="column is-full is-inline-flex flex-alignitems-center my-3">
-              <div><div style="line-height: 33px;" class="content subtitle">
-                <a href="https://wordpress.org/plugins/oopspam-anti-spam/">The Oopspam WordPress plugin</a> is powered by <a href="/">Oopspam API</a> that has caught over 1B+ spam to date. You're protected from both human and bot spammers with high accuracy detection.
-              </div>
-              <blockquote class="is-italic is-size-5  box has-text-black" style="background-color: #FBFBED;">
-                " It’s eliminated all spam, and even the need for Captcha." <br>
-                <a href="https://wordpress.org/support/topic/very-solid-spam-control/">by @gotmick</a>
-              </blockquote>
-            </div>
-            </div>
-        
-           
-          </div>
-        </div>
+  <section class="wrap block-gap" id="support" aria-labelledby="pp-support">
+    <div class="support">
+      <div class="sec-head">
+        <h2 id="pp-support">...and if you need us, we are here for you 24/7</h2>
+        <p>Things happen! We pride ourselves on providing world-class customer support!</p>
       </div>
-    </div>
-  </section>
-
-  <section id="unlimited-websites" class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column">
-          <h2 class="content title has-text-black">
-            Protect as many websites as you want, at no extra cost
-          </h2>
-          <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
-            <div class="column is-full is-inline-flex flex-alignitems-center my-3">
-              <div><div style="line-height: 33px;" class="content subtitle">
-                All plans come with unlimited websites. Running an agency with multiple websites? Use one API key for all your websites. 
-              </div>
-              <blockquote class="is-italic is-size-5 has-text-black  box" style="background-color: #FBFBED;">
-               " Pricing is perfect for agencies as they do tiers by actual # of API calls and no limit on the number of sites you can install this on. Most competitors we were looking at had per-site license structures that were not going to work for us. "<br>
-                <a href="https://wordpress.org/support/topic/great-service-438/">by @squarecandy</a>
-              </blockquote>
-            </div>
-            </div>        
-          </div>  
-        </div>
-
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/integration/wp/UnlimitedWebsites.svg" alt="An illustration on how Oopspam Anti-Spam API detects spam."
-            width="500">
-        </div>
-      
-      </div>
-    </div>
-  </section>
-
-  
-
-  <section id="testyourdata" class="section is-mobile my-6" >
-    <div class="container">
-      <div class="columns is-vcentered is-centered is-8 is-variable">
-       
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/integration/wp/Lightweight.svg" alt="" width="500">
-        </div>
-        <div class="column">
-          <h2 class="title content has-text-black">Lightweight, privacy and accessibility friendly</h2>
-          
-          <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
-            <div class="column is-full is-inline-flex flex-alignitems-center my-3">
-              <div><div style="line-height: 33px;" class="content subtitle">
-                No impact on website speed, no puzzles to solve, no data collection. 
-              </div>
-              <blockquote class="is-italic is-size-5 has-text-black  box" style="background-color: #FBFBED;">
-                "... I’m very happy with the usable data and tools provided to me. It’s eliminated all spam, and even the need for Captcha. I like being able to solve my own problems, and I’ve learned a lot about spam control since installing this! "<br>
-                <a href="https://wordpress.org/support/topic/very-solid-spam-control/">by @gotmick</a>
-              </blockquote>
-            </div>
-            </div>        
-          </div> 
-         
-        </div>
-
-      </div>
-      
-    </div>
-  </section>
-
-  <section id="logs" class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column">
-          <h2 class="content title has-text-black">
-            Keep logs wherever you like
-          </h2>
-          <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
-            <div class="column is-full is-inline-flex flex-alignitems-center my-3">
-              <div><div style="line-height: 33px;" class="content subtitle">
-                Oopspam doesn't keep logs by default. All the logs are stored in your WordPress database. <br>
-                Would you like to see all your websites' logs in a centralized place? Enable the <code>Log submissions to Oopspam</code> setting in the plugin settings and monitor logs in the Oopspam dashboard.
-              
-              </div>
-            </div>
-            </div>         
-          </div>  
-        </div>
-
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/integration/wp/Logs.svg" alt=""
-            width="500">
-        </div>
-      
-      </div>
-    </div>
-  </section>
-
-  <section id="features" class="section is-mobile my-6" >
-    <div class="container">
-      <div class="columns is-vcentered is-centered is-8 is-variable">
-       
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/integration/wp/Features.svg" alt="" width="450">
-        </div>
-        <div class="column">
-          <h2 class="title content has-text-black">Packed with features</h2>
-          
-          <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
-            <div class="column is-full is-inline-flex flex-alignitems-center my-3">
-              <div><div style="line-height: 33px;" class="content subtitle">
-                Oopspam WordPress plugin works out of the box, but if you need more protection, we got you covered.
-                <ul>
-                  <li>Block or allow by country</li>
-                  <li>Block by language</li>
-                  <li>Do not analyze IP addresses</li>
-                  <li>Do not analyze Email addresses</li>
-                  <li>Remove sensitive information from messages</li>
-                  ... and more
-                </ul>
-              </div>
-              <blockquote class="is-italic is-size-5 has-text-black  box" style="background-color: #FBFBED;">
-                " With Oopspam you get just the options you need, no more, no less. " <br>
-                <a href="https://wordpress.org/support/topic/good-solution-and-works-on-scale/">by @adkoen</a>
-              </blockquote>
-            </div>
-            </div>        
-          </div> 
-         
-        </div>
-
-      </div>
-      
+      <figure class="quote-box"><blockquote>.. any time I have any sort of issue, the response time from the oops team is immediate and they always fix the problem or answer my questions.</blockquote><figcaption><a href="https://wordpress.org/support/topic/great-plugin-38290/" target="_blank" rel="nofollow noopener">@winter1</a></figcaption></figure>
     </div>
   </section>
 
   
-
-  <section id="support" class="section py-6" style=" background-color: #FBFBED;">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column is-flex is-flex-direction-column is-align-items-center">
-          <h2 class="content title has-text-black">
-            ...and if you need us, we are here for you 24/7
-          </h2>
-
-          <div class="has-text-centered"><div style="line-height: 33px;" class="content subtitle">
-            Things happen! We pride ourselves on providing world-class customer support! 
-          </div>
-          <blockquote class="is-italic is-size-5 has-text-black  box has-background-white" style="max-width: 720px; margin: 0 auto;">
-           " .. any time I have any sort of issue, the response time from the oops team is immediate and they always fix the problem or answer my questions. "<br>
-            <a href="https://wordpress.org/support/topic/great-plugin-38290/">by @winter1</a>
-          </blockquote>
-        </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-   <!-- Pricing -->
-     
   
 
 
@@ -443,7 +409,7 @@
       transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); }
     #pricing .pr-btn:hover { background: #222; transform: translateY(-1px); }
     #pricing .pr-btn:active { transform: translateY(0); }
-    #pricing .pr-arr { margin-left: .55rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    #pricing .pr-arr { margin-left: .4rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
     #pricing .pr-btn:hover .pr-arr { transform: translateX(3px); }
     #pricing .pr-more { font-size: 15px; }
 
@@ -525,7 +491,7 @@
             <p class="plan-scope" id="plan-scope" data-short="checks" data-scope="unlimited websites">25,000 checks a month · <b>unlimited websites</b></p>
             <p class="billing-note" id="billing-note">$230 billed once a year. <b>You save $46.</b></p>
           </div>
-          <a class="pr-btn" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start with Starter<svg class="pr-arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="pr-btn" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start with Starter<svg class="pr-arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="pr-more" href="/pricing">Compare all plans</a>
         </div>
       </div>
@@ -544,7 +510,7 @@
       { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8 },
       { checks: '1,000,000+', name: 'Enterprise', enterprise: true }
     ];
-    var ARROW = "<svg class=\"pr-arr\" width=\"18\" height=\"12\" viewBox=\"0 0 18 12\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+    var ARROW = "<svg class=\"pr-arr\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
     var vol = document.getElementById('vol');
     if (!vol) return;
     var billing = 'yearly';
@@ -591,126 +557,80 @@
   })();
   </script>
 
-  <!-- Guides -->
-  <section id="guides" class="section">
-    <style>
-      #guides .wp-guides { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 2rem; }
-      #guides a.wp-guide { display: flex; flex-direction: column; border: 1.5px solid #000; border-radius: 14px; overflow: hidden; background: #fff; color: #000; background-image: none; transition: transform .15s, box-shadow .15s; }
-      #guides a.wp-guide:hover { transform: translateY(-2px); box-shadow: 4px 5px 0 #fcdd56; }
-      #guides a.wp-guide img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-bottom: 1px solid #000; background: #fbf6ed; display: block; }
-      #guides a.wp-guide span { padding: 14px 16px 18px; font-family: 'Open Sans SemiBold', sans-serif; font-size: 15px; line-height: 1.4; color: #000 !important; }
-      #guides .wp-plugins { margin-top: 1.75rem; font-size: 16px; }
-      #guides .wp-plugins a { color: #000; text-decoration: underline; text-underline-offset: .15em; }
-      @media (max-width: 1023px) { #guides .wp-guides { grid-template-columns: 1fr 1fr; } }
-      @media (max-width: 600px) { #guides .wp-guides { grid-template-columns: 1fr; } }
-      .wp-rating a { text-decoration: underline; text-underline-offset: .15em; }
-    </style>
-    <div class="container">
-      <h2 class="title has-text-black">WordPress spam guides</h2>
-      <div class="wp-guides">
-        <a class="wp-guide" href="https://www.oopspam.com/blog/7-best-anti-spam-plugins-for-wordpress"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/social-media-meta.png" alt="" width="400" height="225"><span>Best Anti-Spam Plugins for WordPress in 2026</span></a>
-        <a class="wp-guide" href="https://www.oopspam.com/blog/honeypot-spam-protection-for-wordpress-how-it-works-when-it-fails-and-better-alternatives"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/meta_honeypot_spam.png" alt="" width="400" height="225"><span>Honeypot Spam Protection for WordPress: How It Works and When It Fails</span></a>
-        <a class="wp-guide" href="https://www.oopspam.com/blog/why-legitimate-form-submissions-get-flagged-as-spam-and-how-to-reduce-false-positives"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/false_orders_meta.png" alt="" width="400" height="225"><span>Why Legitimate Form Submissions Get Flagged as Spam</span></a>
-        <a class="wp-guide" href="https://www.oopspam.com/blog/so-youre-using-oopspam-and-still-getting-spam"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/header-oopspam.png" alt="" width="400" height="225"><span>So, you're using Oopspam and still getting spam?</span></a>
-      </div>
-      <p class="wp-plugins has-text-black">Setting up a specific form plugin? See <a href="/spam-filter-for-contactform7">Contact Form 7</a>, <a href="/anti-spam-filter-for-gravity-forms">Gravity Forms</a>, <a href="/anti-spam-filter-for-ninja-forms">Ninja Forms</a> and <a href="/woocommerce">WooCommerce</a>.</p>
+
+  <section class="wrap" id="guides" aria-labelledby="pp-guides">
+    <h2 id="pp-guides">WordPress spam guides</h2>
+    <div class="guides">
+      <a class="guide" href="https://www.oopspam.com/blog/7-best-anti-spam-plugins-for-wordpress"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/social-media-meta.png" alt="" width="400" height="225"><span>Best Anti-Spam Plugins for WordPress in 2026</span></a>
+        <a class="guide" href="https://www.oopspam.com/blog/honeypot-spam-protection-for-wordpress-how-it-works-when-it-fails-and-better-alternatives"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/meta_honeypot_spam.png" alt="" width="400" height="225"><span>Honeypot Spam Protection for WordPress: How It Works and When It Fails</span></a>
+        <a class="guide" href="https://www.oopspam.com/blog/why-legitimate-form-submissions-get-flagged-as-spam-and-how-to-reduce-false-positives"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/false_orders_meta.png" alt="" width="400" height="225"><span>Why Legitimate Form Submissions Get Flagged as Spam</span></a>
+        <a class="guide" href="https://www.oopspam.com/blog/so-youre-using-oopspam-and-still-getting-spam"><img loading="lazy" src="https://www.oopspam.com/blog/assets/posts/header-oopspam.png" alt="" width="400" height="225"><span>So, you're using Oopspam and still getting spam?</span></a>
+    </div>
+    <p class="wp-plugins">Setting up a specific form plugin? See <a href="/spam-filter-for-contactform7">Contact Form 7</a>, <a href="/anti-spam-filter-for-gravity-forms">Gravity Forms</a>, <a href="/anti-spam-filter-for-ninja-forms">Ninja Forms</a>, <a href="/wordpress/elementor-forms-spam-filter">Elementor Forms</a>, <a href="/wordpress/elementor-atomic-forms-spam-filter">Elementor Atomic Forms</a>, <a href="/wordpress/wpforms-spam-filter">WPForms</a>, <a href="/wordpress/jetpack-forms-spam-filter">Jetpack Forms</a>, <a href="/wordpress/mc4wp-spam-filter">MC4WP</a>, <a href="/wordpress/spectra-forms-spam-filter">Spectra</a>, <a href="/wordpress/fluent-forms-spam-filter">Fluent Forms</a>, <a href="/wordpress/forminator-spam-filter">Forminator</a>, <a href="/wordpress/kadence-forms-spam-filter">Kadence</a>, <a href="/wordpress/mailpoet-spam-filter">MailPoet</a>, <a href="/wordpress/formidable-forms-spam-filter">Formidable Forms</a>, <a href="/wordpress/givewp-spam-filter">GiveWP</a>, <a href="/wordpress/avada-forms-spam-filter">Avada Forms</a>, <a href="/wordpress/ultimate-member-spam-filter">Ultimate Member</a>, <a href="/wordpress/sureforms-spam-filter">SureForms</a>, <a href="/wordpress/metform-spam-filter">MetForm</a>, <a href="/wordpress/memberpress-spam-filter">MemberPress</a>, <a href="/wordpress/paid-memberships-pro-spam-filter">Paid Memberships Pro</a>, <a href="/wordpress/jetformbuilder-spam-filter">JetFormBuilder</a>, <a href="/wordpress/bricks-forms-spam-filter">Bricks Forms</a>, <a href="/wordpress/breakdance-forms-spam-filter">Breakdance Forms</a>, <a href="/wordpress/ws-form-spam-filter">WS Form</a>, <a href="/wordpress/wpdiscuz-spam-filter">wpDiscuz</a>, <a href="/wordpress/bricksforge-spam-filter">Bricksforge</a>, <a href="/wordpress/eform-spam-filter">eForm</a>, <a href="/wordpress/wp-booking-system-spam-filter">WP Booking System</a>, <a href="/wordpress/toolset-forms-spam-filter">Toolset Forms</a>, <a href="/wordpress/piotnet-forms-spam-filter">Piotnet Forms</a>, <a href="/wordpress/beaver-builder-spam-filter">Beaver Builder</a>, <a href="/wordpress/super-forms-spam-filter">Super Forms</a>, <a href="/wordpress/quform-spam-filter">Quform</a>, <a href="/wordpress/happyforms-spam-filter">HappyForms</a>, <a href="/wordpress/acf-frontend-forms-spam-filter">ACF Frontend Forms</a>, <a href="/wordpress/meta-box-frontend-submission-spam-filter">Meta Box Frontend Submission</a>, <a href="/wordpress/buddypress-spam-filter">BuddyPress</a>, <a href="/wordpress/surecart-spam-filter">SureCart</a>, <a href="/wordpress/fluentcart-spam-filter">FluentCart</a> and <a href="/woocommerce">WooCommerce</a>.</p>
+  </section>
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="pp-faq">
+    <h2 id="pp-faq">Frequently Asked <span class="hl">Questions</span> (FAQ)</h2>
+    <div class="faq">
+      <details> 
+<summary>How many API calls do I need?</summary> 
+<p>1 API call = 1 spam check</p> 
+<p>When someone submits a form on your website, that counts as one API call. For example:</p> 
+<ul> 
+<li>The Starter plan (25,000 API calls) typically covers ~25 websites</li> 
+<li>The Freelance plan (100,000 API calls) typically covers ~100 websites</li> 
+<li>Average website gets 20-50 form submissions daily</li> 
+<li>WordPress users: count your monthly form submissions across all sites  </li> 
+</ul>  
+</details> 
+<details> 
+<summary>Does the Oopspam WordPress plugin support the Form Builder plugin I use?</summary> 
+<p> 
+It supports 45+ form builders and WordPress plugins, so most popular ones are covered. See <a href="https://wordpress.org/plugins/oopspam-anti-spam/">the full list</a>. If yours isn't on it, reach out to our support at <a href="mailto:contact@oopspam.com">contact@oopspam.com</a>. 
+</p> 
+</details> 
+<details> 
+<summary>How do I configure the Oopspam WordPress plugin?</summary> 
+<p> 
+Once the plugin is installed, the <a href="https://help.oopspam.com/wordpress/setup-wizard/">Setup Wizard</a> guides you through a few simple steps: adding your API key, turning on form protection and setting up country filtering. For more options, check out the <a href="https://help.oopspam.com/wordpress/configuration/">Configuration</a> page on <a href="https://help.oopspam.com/">the knowledge base</a>. If something isn't working as expected, see <a href="https://help.oopspam.com/wordpress/troubleshooting/">Troubleshooting</a>. 
+</p> 
+</details> 
+<details> 
+<summary>Is the Oopspam WordPress plugin free?</summary> 
+<p>The plugin is free to install from WordPress.org. It needs an Oopspam API key, and every account includes 40 free spam checks a month. Paid plans are priced by number of checks, not by number of sites.</p> 
+</details> 
+<details> 
+<summary>Will it slow down my website?</summary> 
+<p>No. Checks run on your server when a form is submitted, so nothing extra loads in your visitors' browsers and there is no CAPTCHA script on your pages.</p> 
+</details> 
+<details> 
+<summary>Does it protect WooCommerce, logins and registrations?</summary> 
+<p>Yes. Besides contact forms and comments, it protects WordPress login, registration and lost-password forms, WooCommerce orders and registrations, and membership plugins. In WooCommerce it also helps stop card testing on checkout.</p> 
+</details> 
+<details> 
+<summary>Is it GDPR compliant? Where are submissions stored?</summary> 
+<p>Logs are kept in your own WordPress database, and nothing is stored on Oopspam's servers unless you turn on remote logging. You can stop IP and email checks and strip sensitive details from messages in the Privacy settings. See our <a href="/gdpr">GDPR notice</a> and <a href="/dpa">Data Processing Agreement</a>.</p> 
+</details> 
+<details> 
+<summary>What if a real message is blocked?</summary> 
+<p>Find the entry and mark it as not spam, either on the Logs page in your Oopspam dashboard or in the <strong>Spam Entries</strong> table in the WordPress plugin. Oopspam learns from your reports, so similar messages are less likely to be blocked again. See <a href="https://help.oopspam.com/wordpress/form-entries/">Spam Logs: Review and Report Form Entries</a> for the steps.</p> 
+</details> 
+<details> 
+<summary>Can I keep reCAPTCHA or a honeypot?</summary> 
+<p>Yes. Oopspam works alongside them. If you remove reCAPTCHA, your pages no longer load Google's script.</p> 
+</details>
     </div>
   </section>
 
-  <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="container">
-      <div class="columns">
-        <div class="column is-10 is-offset-2">
-          <div class="content has-text-left subtitle">
-            <h2 class="title has-text-black">Frequently Asked <span class="shadow is-success">Questions</span> (FAQ)</h2>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                How many API calls do I need? 🤔
-              </summary>
-              <p>1 API call = 1 spam check</p>
-              <p>When someone submits a form on your website, that counts as one API call. For example:</p>
-                <ul>
-                  <li>The Freelance plan (100,000 API calls) typically covers ~100 websites</li>
-                  <li>Average website gets 20-50 form submissions daily</li>
-                  <li>WordPress users: count your monthly form submissions across all sites  </li>
-                </ul> 
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Does the Oopspam WordPress plugin support the Form Builder plugin I use?</summary>
-              <p>
-                It supports most of the popular contact form builders. See <a href="https://wordpress.org/plugins/oopspam-anti-spam/">the full list</a>.
-              </p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">How do I configure the Oopspam WordPress plugin?</summary>
-              <p>
-               Check out the <a href="https://help.oopspam.com/wordpress/configuration/">Configuration</a> page on <a href="https://help.oopspam.com/">the knowledge base</a>. If something isn't working as expected, see <a href="https://help.oopspam.com/wordpress/troubleshooting/">Troubleshooting</a>.
-              </p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Is the Oopspam WordPress plugin free?</summary>
-              <p>The plugin is free to install from WordPress.org. It needs an Oopspam API key, and every account includes 40 free spam checks a month. Paid plans are priced by number of checks, not by number of sites.</p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Will it slow down my website?</summary>
-              <p>No. Checks run on your server when a form is submitted, so nothing extra loads in your visitors' browsers and there is no CAPTCHA script on your pages.</p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Does it protect WooCommerce, logins and registrations?</summary>
-              <p>Yes. Besides contact forms and comments, it protects WordPress login, registration and lost-password forms, WooCommerce orders and registrations, and membership plugins. In WooCommerce it also helps stop card testing on checkout.</p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Is it GDPR compliant? Where are submissions stored?</summary>
-              <p>Logs are kept in your own WordPress database, and nothing is stored on Oopspam's servers unless you turn on remote logging. You can stop IP and email checks and strip sensitive details from messages in the Privacy settings. See our <a href="/gdpr">GDPR notice</a> and <a href="/dpa">Data Processing Agreement</a>.</p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">What if a real message is blocked?</summary>
-              <p>Find it in the plugin's spam entries log, which shows why it was blocked. Add the sender's email or IP to your allowed lists, or lower the sensitivity level.</p>
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;"
-                class="has-text-weight-bold not-selectable">Can I keep reCAPTCHA or a honeypot?</summary>
-              <p>Yes. Oopspam works alongside them. If you remove reCAPTCHA, your pages no longer load Google's script.</p>
-            </details>
-          </div>
-        </div>
+  <section class="close" id="get-started" aria-labelledby="pp-close">
+    <div class="wrap">
+      <h2 id="pp-close">Automate your spam and fraud detection with Oopspam.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Start testing for free</a>
       </div>
     </div>
   </section>
-   <!-- Join to oopspam -->
-   <section id="get-started" class="section">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column"></div>
-        <div class="column is-10 p-6" style="background-color: rgb(255, 221, 87); border-radius: 2em;">
-          <div class="is-flex is-flex-direction-column is-justify-content-center is-align-items-center is-flex-wrap-wrap">
-            <p class="has-text-black is-brico has-text-weight-bold" style="font-size: 60px; line-height: 1.2em; text-align: center;">
-              Automate your spam and fraud detection with Oopspam.
-            </p>
-            <div class="mt-4">
-              <a style="border-style: solid; border-color: black;" 
-                 class="button has-text-black is-medium is-default is-rounded button-has-shadow is-size-6-mobile"
-                 href="https://app.oopspam.com/Identity/Account/Register">
-                Start testing for free →
-              </a>
-            </div>
-          </div>
-        </div>
-        <div class="column"></div>
-      </div>
-    </div>
-  </section>
-  
 
-  <!-- Contact Section (Nunjucks include) -->
     <!-- Contact form -->
   <section id="contact" class="section" style="padding-top:6em; padding-bottom:5em;">
     <div class="container">
@@ -753,9 +673,8 @@
       </div>
     </div>
   </section>
-</main>
+  </main>
 
-<!-- Footer Sections (Nunjucks includes) -->
 <footer class="footer has-background-black site-footer">
   <style>
     .site-footer { padding: 3.5rem 1.5rem 2.5rem; }
@@ -796,7 +715,7 @@
           <li><a href="https://www.oopspam.com/anti-spam-filter-for-gravity-forms">Gravity Forms</a></li>
           <li><a href="https://www.oopspam.com/spam-filter-for-contactform7">Contact Form 7</a></li>
           <li><a href="https://www.oopspam.com/anti-spam-filter-for-ninja-forms">Ninja Forms</a></li>
-          <li><a href="https://www.oopspam.com/blog/spam-protection-for-elementor-forms">Elementor Forms</a></li>
+          <li><a href="https://www.oopspam.com/wordpress/elementor-forms-spam-filter">Elementor Forms</a></li>
           <li><a href="https://www.oopspam.com/integrations/">View all integrations</a></li>
         </ul>
       </div>
@@ -871,10 +790,10 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How many API calls do I need? 🤔",
+      "name": "How many API calls do I need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1 API call = 1 spam check When someone submits a form on your website, that counts as one API call. For example: The Freelance plan (100,000 API calls) typically covers ~100 websites Average website gets 20-50 form submissions daily WordPress users: count your monthly form submissions across all sites"
+        "text": "1 API call = 1 spam check When someone submits a form on your website, that counts as one API call. For example: The Starter plan (25,000 API calls) typically covers ~25 websites The Freelance plan (100,000 API calls) typically covers ~100 websites Average website gets 20-50 form submissions daily WordPress users: count your monthly form submissions across all sites"
       }
     },
     {
@@ -882,7 +801,7 @@
       "name": "Does the Oopspam WordPress plugin support the Form Builder plugin I use?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It supports most of the popular contact form builders. See the full list ."
+        "text": "It supports 45+ form builders and WordPress plugins, so most popular ones are covered. See the full list . If yours isn't on it, reach out to our support at contact@oopspam.com ."
       }
     },
     {
@@ -890,7 +809,7 @@
       "name": "How do I configure the Oopspam WordPress plugin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Check out the Configuration page on the knowledge base . If something isn't working as expected, see Troubleshooting ."
+        "text": "Once the plugin is installed, the Setup Wizard guides you through a few simple steps: adding your API key, turning on form protection and setting up country filtering. For more options, check out the Configuration page on the knowledge base . If something isn't working as expected, see Troubleshooting ."
       }
     },
     {
@@ -930,7 +849,7 @@
       "name": "What if a real message is blocked?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Find it in the plugin's spam entries log, which shows why it was blocked. Add the sender's email or IP to your allowed lists, or lower the sensitivity level."
+        "text": "Find the entry and mark it as not spam, either on the Logs page in your Oopspam dashboard or in the Spam Entries table in the WordPress plugin. Oopspam learns from your reports, so similar messages are less likely to be blocked again. See Spam Logs: Review and Report Form Entries for the steps."
       }
     },
     {

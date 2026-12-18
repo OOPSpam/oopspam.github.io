@@ -2,445 +2,312 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-  <link rel="stylesheet" href="/styles/bulma-pricingtable.min.css" />
-  <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/contact.css">
-
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description"
-    content="Stop bots and manual spam from reaching you or your customer with over 6000 integrations. All with high accuracy and privacy.">
+  <title>Oopspam Integrations: WordPress, WooCommerce, Zapier, Make and More</title>
+  <meta name="description" content="Add Oopspam spam protection to WordPress form plugins, WooCommerce, email lists, Zapier, Make, n8n and Bubble, or call the API from your own code.">
+  <link rel="canonical" href="https://www.oopspam.com/integrations/" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/integrations/" />
-  <meta name="og:title" content="Integrations | Oopspam: Accessible And Privacy Friendly Spam Protection" />
-  <meta name="og:description" content="Stop bots and manual spam from reaching you or your customer with over 6000 integrations. All with high accuracy and privacy. " />
-  <meta name="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta property="og:title" content="Oopspam Integrations: WordPress, WooCommerce, Zapier, Make and More" />
+  <meta property="og:description" content="Add Oopspam spam protection to WordPress form plugins, WooCommerce, email lists, Zapier, Make, n8n and Bubble, or call the API from your own code." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
- <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="icon" href="../favicon.ico" sizes="any">
-  <title>Integrations | Oopspam: Accessible And Privacy Friendly Spam Protection</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/paper.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   {% include "partials/headScript.njk" %}
-  <style>
-  .box:hover {
-    transition: all 0.2s ease-in-out;
-    box-shadow: rgba(0,0,0,.15) 0px 3px 10px;
-  }
-  a {
-    background-image: none;
-  }
-</style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Oopspam integrations",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "WordPress plugin",
+      "url": "https://www.oopspam.com/wordpress"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "WooCommerce",
+      "url": "https://www.oopspam.com/woocommerce"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "FluentCart",
+      "url": "https://www.oopspam.com/wordpress/fluentcart-spam-filter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "SureCart",
+      "url": "https://www.oopspam.com/wordpress/surecart-spam-filter"
+    },
+    {
+      "@type": "ListItem",
+      "position": 5,
+      "name": "ActiveCampaign",
+      "url": "https://www.oopspam.com/integrations/activecampaign"
+    },
+    {
+      "@type": "ListItem",
+      "position": 6,
+      "name": "Mailchimp",
+      "url": "https://www.oopspam.com/integrations/mailchimp"
+    },
+    {
+      "@type": "ListItem",
+      "position": 7,
+      "name": "Brevo",
+      "url": "https://www.oopspam.com/integrations/brevo"
+    },
+    {
+      "@type": "ListItem",
+      "position": 8,
+      "name": "beehiiv",
+      "url": "https://www.oopspam.com/integrations/beehiiv"
+    },
+    {
+      "@type": "ListItem",
+      "position": 9,
+      "name": "EmailOctopus",
+      "url": "https://www.oopspam.com/integrations/emailoctopus"
+    },
+    {
+      "@type": "ListItem",
+      "position": 10,
+      "name": "Zapier",
+      "url": "https://www.oopspam.com/integrations/zapier/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 11,
+      "name": "Make",
+      "url": "https://www.oopspam.com/integrations/make"
+    },
+    {
+      "@type": "ListItem",
+      "position": 12,
+      "name": "n8n",
+      "url": "https://www.oopspam.com/integrations/n8n"
+    },
+    {
+      "@type": "ListItem",
+      "position": 13,
+      "name": "Bubble",
+      "url": "https://www.oopspam.com/integrations/bubble"
+    }
+  ]
+}
+  </script>
 </head>
-
 <body>
 <div class="app-container">
-    {% include "partials/navigation.njk" %}
+  {% include "partials/navigation.njk" %}
+  <main class="app-content pp ix">
+    <section id="notify" class="is-hidden">
+      <div class="notification has-text-black" style="padding-bottom:0.8rem; text-align: center; background-color: #fcdc56;"></div>
+    </section>
 
-<main class="app-content">
-  <!-- is-hidden -->
-<section id="notify" class="is-hidden">
-<div class="notification has-text-black" style="padding-bottom:0.8rem; text-align: center; background-color: #fcdc56;">
-  </div>
-</section>
-
-  <!-- The Main Section -->
-  <section id="main" class="section" style="background-color: #FBFBED;">    
-      <div class="container has-text-centered is-fluid px-0">
-        <div class="columns is-vcentered">
-       
-          <div class="column is-5 has-text-left is-5-fullhd is-offset-1-fullhd p-auto">
-           
-            <div class="content is-flex is-flex-direction-column mb-0">
-              <h1 class="title has-text-black is-flex is-flex-direction-row  is-flex-wrap-nowrap is-size-4  has-text-weight-bold mb-0" 
-              style="font-family: 'Playfair Display',serif;">         
-            Integrations.
-              </h1>
-              <p class="has-text-black subtitle my-5" >
-                Connect with over 6,000 popular apps and software to improve productivity, automate workflows and free up time to focus on the work that matters.
-              </p>
-            </div>
-                   </div>
-       
-                   <div class="column">
-                    <img class="" loading="lazy" src="/assets/IntegrationsMain.svg" alt="Oopspam Integration illustration">
-               </div>
-
+  <section class="wrap hero" id="main" aria-labelledby="pp-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="pp-title">Oopspam integrations</h1>
+        <p class="lede">Add spam protection to the tools you already use: WordPress and its form plugins, online stores, email lists, and automation and no-code platforms. If your tool isn't listed, the API works from any code.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key</a>
+          <a class="link-arrow" href="#request">Request an integration<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
         </div>
       </div>
-    
-  </section>
-  
-<section class="section">
-<div class="container">
-  
-  <div class="columns">
-    <div class="column "></div>
-    <div class="column is-10">
-      <div class="mb-5">
-        <h2 class="is-size-5 my-5">Featured integrations & direct connections</h2>
-        <p class="has-text-grey-dark mb-4">Official apps, plugins and direct dashboard workflows.</p>
-        <div class="columns is-multiline">
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="../wordpress">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/Wordpress-logo.png" alt="Wordpress logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>WordPress</strong> <span class="tag is-success is-light">official</span>
-                      <p>The official WordPress plugin by the Oopspam Team. Add accessible, privacy-friendly spam protection to your WordPress website.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/activecampaign">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/integration/ac_logo.svg" alt="ActiveCampaign logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>ActiveCampaign</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
-                        <p>A direct dashboard integration by the Oopspam team. Pull ActiveCampaign email lists into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/emailoctopus">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/integration/emailoctopus.svg" alt="EmailOctopus icon" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>EmailOctopus</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
-                        <p>A direct dashboard integration by the Oopspam team. Pull EmailOctopus subscribers into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/mailchimp">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/integration/mailchimp.png" alt="Mailchimp logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Mailchimp</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
-                        <p>A direct dashboard integration by the Oopspam team. Pull Mailchimp audiences into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/brevo">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="https://app.oopspam.com/image/brevo.jpeg" alt="Brevo logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Brevo</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
-                        <p>A direct dashboard integration by the Oopspam team. Connect Brevo with your API key, scan your lists for spammy and risky contacts, then act on the ones flagged.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/beehiiv">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="https://app.oopspam.com/image/beehiiv.svg" alt="beehiiv logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>beehiiv</strong> <span class="tag is-success is-light">official</span> <span class="tag is-link is-light">direct</span>
-                        <p>A direct dashboard integration by the Oopspam team. Pull your beehiiv subscribers into Oopspam and review spammy and risky contacts.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://www.make.com/en/register?promo=oopspam-anti-spam-app-partner-program">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/make.png" alt="Make logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Make</strong> <span class="tag is-success is-light">official</span>
-                        <p>The official Make app from the Oopspam team. Automate spam protection with code-free automation for hundreds of apps.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="/integrations/zapier/">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/zapier.png" alt="Zapier logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Zapier</strong>  <span class="tag is-success is-light">official</span>
-                        <p>The official Zapier app by the Oopspam Team. Automate spam protection with 
-                          No-code automation across 6,000+ apps</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://n8n.io/integrations/oopspam/">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/n8n.svg" alt="n8n logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>n8n</strong>  <span class="tag is-success is-light">official</span>
-                        <p>The official n8n node by the Oopspam Team, verified by n8n. Check submissions for spam, check domain reputation and report misdetections in your workflows.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://www.oopspam.com/blog/spam-protection-for-bubble.io">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/bubble.png" alt="Bubble logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Bubble</strong>  <span class="tag is-success is-light">official</span>
-                        <p>The official Bubble.io plugin by the Oopspam Team. Add accessible, privacy-friendly spam protection to your Bubble website.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <h2 class="is-size-5 my-5">Community integrations</h2>
-        <p class="has-text-grey-dark mb-4">Community-built plugins, storefront apps and connector projects.</p>
-        <div class="columns is-multiline">
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://plugins.craftcms.com/oopspam?craft5=">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/craft-cms-logo.jpg" alt="Craft CMS logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Craft CMS</strong> <span class="tag is-info is-light">unofficial</span>
-                        <p>The unofficial Craft CMS plugin by Cloud Gray Pty Ltd. Add accessible, privacy-friendly spam protection to your Craft CMS website.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://apps.shopify.com/blogcomments">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/logo-better-comments.png" alt="Better Blog Comments logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Better Blog Comments</strong> <span class="tag is-info is-light">unofficial</span> <span class="tag is-warning is-light">Shopify</span>
-                      <p>Improved blog comment management on Shopify.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://apps.shopify.com/judgeme">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-64x64">
-                      <img src="/assets/logo-judgeme.png" alt="Make logo" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Judge.me</strong> <span class="tag is-info is-light">unofficial</span> <span class="tag is-warning is-light">Shopify</span>
-                        <p>The fully customizable product review app.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-          <div class="column  is-one-third ">
-            <div class="box">
-              <a tabindex="0" href="https://github.com/jaimealnassim/oopspam-login-shield">
-                <article class="media" height="320px">
-                  <div class="media-left">
-                    <figure class="image is-96x96">
-                      <img src="/assets/ENT.png" alt="" icon/>
-                    </figure>
-                  </div>
-                  <div class="media-content is-clipped" style="display: -webkit-box;
-                    -webkit-line-clamp: 6;
-                    -webkit-box-orient: vertical; height: 160px;">
-                    <div class="content">
-                      <p>
-                        <strong>Oopspam Login Shield</strong> <span class="tag is-info is-light">unofficial</span> <span class="tag is-link is-light">WordPress</span>
-                        <p>A community-built WordPress connector plugin that adds oopspam-powered login page protection, verification, and lockout controls.</p>
-                      </p>
-                    </div>
-                  </div>
-                </article>
-              </a>
-            </div>
-          </div>
-        </div>
+      <div class="hero-art">
+        <img src="/assets/IntegrationsMain.svg" fetchpriority="high" width="449" height="286" alt="The Oopspam logo connected to WordPress, Zapier, Make, Bubble and other app logos">
       </div>
-</div>
-  </div>
-</div>
-</section>
-<section id="get-started" class="section">
-  <div class="container">
-    <div class="columns is-vcentered is-centered">
-      <div class="column"></div>
-      <div class="column is-10 p-6 " style="background-color: rgb(255, 221, 87); border-radius: 2em;">
-        
-        <div class=" is-flex is-flex-direction-column is-justify-content-left is-align-content-left is-flex-wrap-wrap">
-          <p class="has-text-black is-brico has-text-weight-bold is-size-1" style=" line-height: 1.2em" >Automate your spam and fraud detection with Oopspam.</p>
-          <div class=" mt-4"><a style="border-style: solid; border-color: black;" class=" button has-text-black is-medium is-default is-rounded button-has-shadow is-size-6-mobile "
-            href="https://app.oopspam.com/Identity/Account/Register">
-            Start testing for free →
-          </a></div>
-          </div>
-      </div>
-      <div class="column"></div>
-
     </div>
-  </div>
-</section>
+  </section>
+
+  <section class="wrap" aria-label="Find your tool"><div class="ix-find">
+    <label class="ix-label" for="ix-q">Find your tool</label>
+    <input id="ix-q" class="ix-search" type="search" placeholder="WPForms, Mailchimp, Make…" autocomplete="off">
+    <nav aria-label="Integration groups"><ul class="ix-jump"><li><a href="#wordpress">WordPress</a></li><li><a href="#stores">Online stores</a></li><li><a href="#email">Email lists</a></li><li><a href="#automation">Automation and no-code</a></li><li><a href="#community">Community integrations</a></li><li><a href="#api">API</a></li></ul></nav>
+    <p class="ix-count" id="ix-none" hidden>Nothing matches. Use the <a href="#api">API</a>, or <a href="#request">tell us which tool you use</a>.</p>
+  </div></section>
+
+  <section class="wrap ix-group" id="wordpress" aria-labelledby="ix-wordpress" data-group>
+    <div class="sec-head">
+      <h2 id="ix-wordpress">WordPress</h2>
+      <p>The official plugin checks forms, comments, sign-ups and orders on your WordPress site.</p>
+    </div>
+    <ul class="ix-rows">
+      <li><a class="ix-row" href="/wordpress" data-q="wordpress plugin wordpress plugin"><span class="ix-logo"><img src="/assets/Wordpress-logo.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">WordPress plugin<span class="ix-tag">Official</span></span><span class="ix-desc">The official WordPress plugin by the Oopspam Team. Add accessible, privacy-friendly spam protection to your WordPress website.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+    <h3 class="ix-sub" id="ix-wp-plugins">Setup pages for each plugin</h3>
+    <p class="ix-subnote">The WordPress plugin protects these form, membership, community and store plugins.</p>
+    <ul class="ix-chips">
+      <li><a class="ix-chip" href="/wordpress/acf-frontend-forms-spam-filter" data-q="acf frontend forms wordpress plugin"><img src="/assets/integration/wp/logos/acf-frontend-forms.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>ACF Frontend Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/avada-forms-spam-filter" data-q="avada forms wordpress plugin"><img src="/assets/integration/wp/logos/avada-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Avada Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/beaver-builder-spam-filter" data-q="beaver builder wordpress plugin"><img src="/assets/integration/wp/logos/beaver-builder.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Beaver Builder</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/breakdance-forms-spam-filter" data-q="breakdance forms wordpress plugin"><img src="/assets/integration/wp/logos/breakdance-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Breakdance Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/bricks-forms-spam-filter" data-q="bricks forms wordpress plugin"><img src="/assets/integration/wp/logos/bricks-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Bricks Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/bricksforge-spam-filter" data-q="bricksforge wordpress plugin"><img src="/assets/integration/wp/logos/bricksforge.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Bricksforge</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/buddypress-spam-filter" data-q="buddypress wordpress plugin"><img src="/assets/integration/wp/logos/buddypress.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>BuddyPress</span></a></li>
+      <li><a class="ix-chip" href="/spam-filter-for-contactform7" data-q="contact form 7 wordpress plugin"><img src="/assets/integration/wp/logos/contact-form-7.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Contact Form 7</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/eform-spam-filter" data-q="eform wordpress plugin"><img src="/assets/integration/wp/logos/eform.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>eForm</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/elementor-atomic-forms-spam-filter" data-q="elementor atomic forms wordpress plugin"><img src="/assets/integration/wp/logos/elementor-atomic-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Elementor Atomic Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/elementor-forms-spam-filter" data-q="elementor forms wordpress plugin"><img src="/assets/integration/wp/logos/elementor-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Elementor Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/fluent-forms-spam-filter" data-q="fluent forms wordpress plugin"><img src="/assets/integration/wp/logos/fluent-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Fluent Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/fluentcart-spam-filter" data-q="fluentcart wordpress plugin"><img src="/assets/integration/wp/logos/fluentcart.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>FluentCart</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/formidable-forms-spam-filter" data-q="formidable forms wordpress plugin"><img src="/assets/integration/wp/logos/formidable-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Formidable Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/forminator-spam-filter" data-q="forminator wordpress plugin"><img src="/assets/integration/wp/logos/forminator.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Forminator</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/givewp-spam-filter" data-q="givewp wordpress plugin"><img src="/assets/integration/wp/logos/givewp.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>GiveWP</span></a></li>
+      <li><a class="ix-chip" href="/anti-spam-filter-for-gravity-forms" data-q="gravity forms wordpress plugin"><img src="/assets/integration/wp/logos/gravity-forms.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Gravity Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/happyforms-spam-filter" data-q="happyforms wordpress plugin"><img src="/assets/integration/wp/logos/happyforms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>HappyForms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/jetformbuilder-spam-filter" data-q="jetformbuilder wordpress plugin"><img src="/assets/integration/wp/logos/jetformbuilder.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>JetFormBuilder</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/jetpack-forms-spam-filter" data-q="jetpack forms wordpress plugin"><img src="/assets/integration/wp/logos/jetpack-forms.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Jetpack Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/kadence-forms-spam-filter" data-q="kadence wordpress plugin"><img src="/assets/integration/wp/logos/kadence.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Kadence</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/mailpoet-spam-filter" data-q="mailpoet wordpress plugin"><img src="/assets/integration/wp/logos/mailpoet.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>MailPoet</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/mc4wp-spam-filter" data-q="mc4wp wordpress plugin"><img src="/assets/integration/wp/logos/mc4wp.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>MC4WP</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/memberpress-spam-filter" data-q="memberpress wordpress plugin"><img src="/assets/integration/wp/logos/memberpress.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>MemberPress</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/meta-box-frontend-submission-spam-filter" data-q="meta box frontend submission wordpress plugin"><img src="/assets/integration/wp/logos/meta-box-frontend-submission.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Meta Box Frontend Submission</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/metform-spam-filter" data-q="metform wordpress plugin"><img src="/assets/integration/wp/logos/metform.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>MetForm</span></a></li>
+      <li><a class="ix-chip" href="/anti-spam-filter-for-ninja-forms" data-q="ninja forms wordpress plugin"><img src="/assets/integration/wp/logos/ninja-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Ninja Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/paid-memberships-pro-spam-filter" data-q="paid memberships pro wordpress plugin"><img src="/assets/integration/wp/logos/paid-memberships-pro.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Paid Memberships Pro</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/piotnet-forms-spam-filter" data-q="piotnet forms wordpress plugin"><img src="/assets/integration/wp/logos/piotnet-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Piotnet Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/quform-spam-filter" data-q="quform wordpress plugin"><img src="/assets/integration/wp/logos/quform.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Quform</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/spectra-forms-spam-filter" data-q="spectra wordpress plugin"><img src="/assets/integration/wp/logos/spectra.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Spectra</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/super-forms-spam-filter" data-q="super forms wordpress plugin"><img src="/assets/integration/wp/logos/super-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Super Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/surecart-spam-filter" data-q="surecart wordpress plugin"><img src="/assets/integration/wp/logos/surecart.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>SureCart</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/sureforms-spam-filter" data-q="sureforms wordpress plugin"><img src="/assets/integration/wp/logos/sureforms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>SureForms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/toolset-forms-spam-filter" data-q="toolset forms wordpress plugin"><img src="/assets/integration/wp/logos/toolset-forms.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Toolset Forms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/ultimate-member-spam-filter" data-q="ultimate member wordpress plugin"><img src="/assets/integration/wp/logos/ultimate-member.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>Ultimate Member</span></a></li>
+      <li><a class="ix-chip" href="/woocommerce" data-q="woocommerce wordpress plugin"><img src="/assets/integration/wp/logos/woocommerce.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>WooCommerce</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/wp-booking-system-spam-filter" data-q="wp booking system wordpress plugin"><img src="/assets/integration/wp/logos/wp-booking-system.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>WP Booking System</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/wpdiscuz-spam-filter" data-q="wpdiscuz wordpress plugin"><img src="/assets/integration/wp/logos/wpdiscuz.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>wpDiscuz</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/wpforms-spam-filter" data-q="wpforms wordpress plugin"><img src="/assets/integration/wp/logos/wpforms.svg" alt="" width="28" height="28" loading="lazy" decoding="async"><span>WPForms</span></a></li>
+      <li><a class="ix-chip" href="/wordpress/ws-form-spam-filter" data-q="ws form wordpress plugin"><img src="/assets/integration/wp/logos/ws-form.png" alt="" width="28" height="28" loading="lazy" decoding="async"><span>WS Form</span></a></li>
+    </ul>
+  </section>
+  <section class="wrap ix-group" id="stores" aria-labelledby="ix-stores" data-group>
+    <div class="sec-head">
+      <h2 id="ix-stores">Online stores</h2>
+      <p>Stop fake orders and card testing at checkout.</p>
+    </div>
+    <ul class="ix-rows">
+      <li><a class="ix-row" href="/woocommerce" data-q="woocommerce woocommerce shop checkout card testing"><span class="ix-logo"><img src="/assets/integration/wp/logos/woocommerce.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">WooCommerce<span class="ix-tag">Official</span></span><span class="ix-desc">Stop fake and failed orders with Oopspam&#x27;s fraud &amp; spam detection plugin.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/wordpress/fluentcart-spam-filter" data-q="fluentcart fluentcart shop checkout"><span class="ix-logo"><img src="/assets/integration/wp/logos/fluentcart.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">FluentCart<span class="ix-tag">Official</span></span><span class="ix-desc">Stop fake orders and card testing in FluentCart without a CAPTCHA. Oopspam checks every order in the background, with country, VPN and rate-limit filters.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/wordpress/surecart-spam-filter" data-q="surecart surecart shop checkout"><span class="ix-logo"><img src="/assets/integration/wp/logos/surecart.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">SureCart<span class="ix-tag">Official</span></span><span class="ix-desc">Stop fake orders and card testing in SureCart without a CAPTCHA. Oopspam checks every order in the background, with country, VPN and rate-limit filters.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+  </section>
+  <section class="wrap ix-group" id="email" aria-labelledby="ix-email" data-group>
+    <div class="sec-head">
+      <h2 id="ix-email">Email lists</h2>
+      <p>Direct dashboard integrations: scan your lists for spammy and risky contacts.</p>
+    </div>
+    <ul class="ix-rows">
+      <li><a class="ix-row" href="/integrations/activecampaign" data-q="activecampaign activecampaign email list"><span class="ix-logo"><img src="/assets/integration/ac_logo.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">ActiveCampaign<span class="ix-tag">Official</span><span class="ix-tag">Direct</span></span><span class="ix-desc">A direct dashboard integration by the Oopspam team. Pull ActiveCampaign email lists into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/mailchimp" data-q="mailchimp mailchimp audience email list"><span class="ix-logo"><img src="/assets/integration/mailchimp.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Mailchimp<span class="ix-tag">Official</span><span class="ix-tag">Direct</span></span><span class="ix-desc">A direct dashboard integration by the Oopspam team. Pull Mailchimp audiences into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/brevo" data-q="brevo brevo sendinblue email list"><span class="ix-logo"><img src="/assets/integration/brevo.webp" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Brevo<span class="ix-tag">Official</span><span class="ix-tag">Direct</span></span><span class="ix-desc">A direct dashboard integration by the Oopspam team. Connect Brevo with your API key, scan your lists for spammy and risky contacts, then act on the ones flagged.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/beehiiv" data-q="beehiiv beehiiv newsletter subscribers"><span class="ix-logo"><img src="/assets/integration/beehiiv.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">beehiiv<span class="ix-tag">Official</span><span class="ix-tag">Direct</span></span><span class="ix-desc">A direct dashboard integration by the Oopspam team. Pull your beehiiv subscribers into Oopspam and review spammy and risky contacts.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/emailoctopus" data-q="emailoctopus emailoctopus email list"><span class="ix-logo"><img src="/assets/integration/emailoctopus.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">EmailOctopus<span class="ix-tag">Official</span><span class="ix-tag">Direct</span></span><span class="ix-desc">A direct dashboard integration by the Oopspam team. Pull EmailOctopus subscribers into Oopspam, review spammy and risky contacts, then unsubscribe or delete them.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+  </section>
+  <section class="wrap ix-group" id="automation" aria-labelledby="ix-automation" data-group>
+    <div class="sec-head">
+      <h2 id="ix-automation">Automation and no-code</h2>
+      <p>Add a spam check as one step in a workflow, between your form and everything after it.</p>
+    </div>
+    <ul class="ix-rows">
+      <li><a class="ix-row" href="/integrations/zapier/" data-q="zapier zapier zap automation"><span class="ix-logo"><img src="/assets/zapier.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Zapier<span class="ix-tag">Official</span></span><span class="ix-desc">The official Zapier app by the Oopspam Team. Add the Oopspam step after any trigger, and a Filter stops spam before your next step.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/make" data-q="make make integromat scenario automation"><span class="ix-logo"><img src="/assets/make.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Make<span class="ix-tag">Official</span></span><span class="ix-desc">The verified Oopspam Anti-Spam app for Make. Its Check for Spam module returns a spam score, and a Router filter keeps spam out of your scenario.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/n8n" data-q="n8n n8n workflow automation node"><span class="ix-logo"><img src="/assets/n8n.svg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">n8n<span class="ix-tag">Official</span></span><span class="ix-desc">The official n8n node by the Oopspam Team, verified by n8n. Check submissions for spam, check domain reputation and report misdetections in your workflows.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="/integrations/bubble" data-q="bubble bubble bubble.io no-code app"><span class="ix-logo"><img src="/assets/bubble.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Bubble<span class="ix-tag">Official</span></span><span class="ix-desc">The official Bubble.io plugin by the Oopspam Team. Add accessible, privacy-friendly spam protection to your Bubble website.</span></span><span class="ix-go">Set up<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+  </section>
+  <section class="wrap ix-group" id="community" aria-labelledby="ix-community" data-group>
+    <div class="sec-head">
+      <h2 id="ix-community">Community integrations</h2>
+      <p>Community-built plugins, storefront apps and connector projects. They're made and supported by their authors.</p>
+    </div>
+    <ul class="ix-rows">
+      <li><a class="ix-row" href="https://plugins.craftcms.com/oopspam?craft5=" rel="noopener" data-q="craft cms craft cms"><span class="ix-logo"><img src="/assets/craft-cms-logo.jpg" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Craft CMS<span class="ix-tag">Community</span></span><span class="ix-desc">The unofficial Craft CMS plugin by Cloud Gray Pty Ltd. Add accessible, privacy-friendly spam protection to your Craft CMS website.</span></span><span class="ix-go">Visit<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="https://apps.shopify.com/blogcomments" rel="noopener" data-q="better blog comments shopify blog comments"><span class="ix-logo"><img src="/assets/logo-better-comments.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Better Blog Comments<span class="ix-tag">Community</span><span class="ix-tag">Shopify</span></span><span class="ix-desc">Improved blog comment management on Shopify.</span></span><span class="ix-go">Visit<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="https://apps.shopify.com/judgeme" rel="noopener" data-q="judge.me shopify product reviews"><span class="ix-logo"><img src="/assets/logo-judgeme.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><span class="ix-main"><span class="ix-name">Judge.me<span class="ix-tag">Community</span><span class="ix-tag">Shopify</span></span><span class="ix-desc">The fully customizable product review app.</span></span><span class="ix-go">Visit<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+      <li><a class="ix-row" href="https://github.com/jaimealnassim/oopspam-login-shield" rel="noopener" data-q="oopspam login shield wordpress login"><span class="ix-logo"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" focusable="false"><path d="M12 3 L19 6 V11.5 C19 16 16 19.2 12 21 C8 19.2 5 16 5 11.5 V6 Z M9 12 L11.2 14.2 L15.2 10" fill="none" stroke="#000" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="ix-main"><span class="ix-name">Oopspam Login Shield<span class="ix-tag">Community</span><span class="ix-tag">WordPress</span></span><span class="ix-desc">A community-built WordPress connector plugin that adds oopspam-powered login page protection, verification, and lockout controls.</span></span><span class="ix-go">Visit<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></li>
+    </ul>
+  </section>
+
+  <section class="wrap ix-group ix-api" id="api" aria-labelledby="ix-api-h">
+    <div class="ix-api-grid">
+      <div class="sec-head">
+        <h2 id="ix-api-h">Not listed? Use the API</h2>
+        <p>One REST call checks a submission's message, IP and email and returns a 0–6 spam score. Call it from your own backend, or from any tool that can send an HTTP request.</p>
+        <div class="cta">
+          <a class="link-arrow" href="/spam-detection-api">Spam detection API<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="link-arrow" href="https://www.oopspam.com/docs/">Read the docs<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+      </div>
+      <figure class="ix-code">
+        <figcaption>cURL</figcaption>
+        <pre><code>curl --request POST \
+  --url <span class="hl">https://api.oopspam.com/v1/spamdetection</span> \
+  --header 'Content-Type: application/json' \
+  --header 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>' \
+  --data '{
+    "content": "Dear Agent, we are unable to follow up payments...",
+    "senderIP": "185.234.219.246",
+    "email": "testing@example.com"
+  }'</code></pre>
+      </figure>
+    </div>
+    <div class="ix-request" id="request">
+      <h3>Request an integration</h3>
+      <p>Email us the name of the tool you'd like Oopspam to work with, and what you use it for.</p>
+      <p><a class="link-arrow" href="mailto:contact@oopspam.com?subject=Integration%20request">contact@oopspam.com<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+    </div>
+  </section>
+
+  <section class="close" id="get-started" aria-labelledby="pp-close">
+    <div class="wrap">
+      <h2 id="pp-close">Automate your spam and fraud detection with Oopspam.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Start testing for free</a>
+      </div>
+    </div>
+  </section>
   {% include "partials/contact.njk" %}
-</main >
-  {% include "partials/footer.njk" %}
-  {% include "partials/footerScript.njk" %}
-
+  </main>
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
 </div>
+<script>
+  (function () {
+    var q = document.getElementById('ix-q');
+    if (!q) return;
+    var groups = document.querySelectorAll('[data-group]'), none = document.getElementById('ix-none');
+    q.addEventListener('input', function () {
+      var t = q.value.trim().toLowerCase(), any = false;
+      for (var i = 0; i < groups.length; i++) {
+        var hits = 0, els = groups[i].querySelectorAll('[data-q]');
+        for (var j = 0; j < els.length; j++) {
+          var ok = !t || els[j].getAttribute('data-q').indexOf(t) > -1;
+          els[j].parentNode.hidden = !ok;
+          if (ok) hits++;
+        }
+        var sub = groups[i].querySelectorAll('.ix-sub, .ix-subnote, .ix-chips'), chipHits = groups[i].querySelectorAll('.ix-chips li:not([hidden])').length;
+        for (var k = 0; k < sub.length; k++) sub[k].hidden = !!t && chipHits === 0;
+        groups[i].hidden = hits === 0;
+        if (hits) any = true;
+      }
+      none.hidden = any;
+    });
+  })();
+</script>
 </body>
-
-
 </html>

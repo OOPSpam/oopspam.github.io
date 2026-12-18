@@ -5,10 +5,13 @@
 #}
 {% from "partials/zap-macros.njk" import ring, glyph %}
 {% set ex = flow.examples.spam %}
+{% set tag = flow.tag or 'Zap' %}
+{% set nt = flow.notes or {} %}
+{% set g = flow.gate or { app: 'Filter by Zapier', step: 'Only continue if…', stepShort: 'Only if Score is less than 3', rule: 'Score is less than 3', stop: 'Stopped here', pass: 'Passes', note: '3 or more is spam. The Zap ends here for it.', image: false } %}
 <section class="band wrap" aria-labelledby="zap-label">
-  <div class="zap is-spam no-js" data-zap data-examples='{{ flow.examples | dump }}'>
-    <div class="zap-head">
-      <p class="what" id="zap-label"><b class="tag">Zap</b>{{ flow.label }}</p>
+  <div class="zap is-spam no-js" data-zap data-examples='{{ flow.examples | dump }}' data-stop="{{ g.stop }}" data-pass="{{ g.pass }}" data-gate="{{ g.gateName or 'the Filter' }}">
+    <div class="zap-head" data-tag="{{ tag }}">
+      <p class="what" id="zap-label"><b class="tag">{{ tag }}</b>{{ flow.label }}</p>
       <div class="zap-tools">
         <div class="switch" role="group" aria-label="Example message">
           <button type="button" data-show="spam" aria-pressed="true">Spam</button>
@@ -30,29 +33,29 @@
             <p class="meta" data-k="email">{{ ex.email }}</p>
           </div>
         </div>
-        <p class="note"><span>A new {{ flow.item }} starts the Zap.</span></p>
+        {% if nt.start !== false %}<p class="note"><span>{{ flow.startNote or ("A new " + flow.item + " starts the Zap.") }}</span></p>{% endif %}
       </li>
       <li class="wire wire-1" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-2">
         <div class="card">
-          <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">Oopspam</span><span class="step">Check for Spam</span></p></div>
+          <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">{{ flow.checkApp or "Oopspam" }}</span><span class="step">{{ flow.checkStep or "Check for Spam" }}</span></p></div>
           <div class="card-body">
             <p class="scorebox">Score {{ ring(ex.score) }}<span class="of">of 6</span></p>
             <p class="why" data-k="why">{{ ex.why }}</p>
           </div>
         </div>
-        <p class="note"><span>Checks the message and the sender, and returns a score.</span></p>
+        {% if nt.check !== false %}<p class="note"><span>Checks the message and the sender, and returns a score.</span></p>{% endif %}
       </li>
       <li class="wire wire-2" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-3">
         <div class="card">
-          <div class="card-head">{{ glyph('filter') }}<p><span class="app">Filter by Zapier</span><span class="step d">Only continue if…</span><span class="step m">Only if Score is less than 3</span></p></div>
+          <div class="card-head">{% if g.image %}<img src="{{ g.image }}" alt="" width="32" height="32" decoding="async">{% else %}{{ glyph('filter') }}{% endif %}<p><span class="app">{{ g.app }}</span><span class="step d">{{ g.step }}</span><span class="step m">{{ g.stepShort }}</span></p></div>
           <div class="card-body">
-            <p class="rule">Score is less than 3</p>
-            <p class="stamp stop" data-k="gate"><span>Stopped here</span></p>
+            <p class="rule">{{ g.rule }}</p>
+            <p class="stamp stop" data-k="gate"><span>{{ g.stop }}</span></p>
           </div>
         </div>
-        <p class="note"><span>3 or more is spam. The Zap ends here for it.</span></p>
+        {% if g.note %}<p class="note"><span>{{ g.note }}</span></p>{% endif %}
       </li>
       <li class="wire wire-3" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-4">
@@ -63,7 +66,7 @@
             <p class="stamp idle" data-k="out" data-done="{{ flow.dest.done }}"><span>Nothing sent</span></p>
           </div>
         </div>
-        <p class="note"><span>Only real {{ flow.itemPlural }} get this far.</span></p>
+        {% if nt.dest !== false %}<p class="note"><span>Only real {{ flow.itemPlural }} get this far.</span></p>{% endif %}
       </li>
     </ol>
     <p class="sr-only" role="status" data-k="status"></p>

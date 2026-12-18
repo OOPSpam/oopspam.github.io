@@ -18,7 +18,7 @@
 {% set pUnit = pricingUnit or "spam checks" %}
 {% set pShort = pricingUnitShort or "checks" %}
 {% set scopeText = "" if pricingScope == "none" else (pricingScope or "unlimited websites") %}
-{% set pArrow = '<svg class="pr-arr" width="18" height="12" viewBox="0 0 18 12" aria-hidden="true" focusable="false"><path d="M1 6.5 C 6 5.5, 11 6, 16 6 M11.5 1.5 L 16.5 6 L 11.5 10.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
+{% set pArrow = '<svg class="pr-arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>' %}
   <style>
     /* Pricing: a rate card on paper (same design as /spam-detection-api) */
     #pricing { --ink: #000; --yellow: #FCDD56; --green: #166239; --rule: #e9e4e4; --muted: #4d4d4d;
@@ -57,7 +57,7 @@
       transition: background-color .2s cubic-bezier(.16,1,.3,1), transform .2s cubic-bezier(.16,1,.3,1); }
     #pricing .pr-btn:hover { background: #222; transform: translateY(-1px); }
     #pricing .pr-btn:active { transform: translateY(0); }
-    #pricing .pr-arr { margin-left: .55rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
+    #pricing .pr-arr { margin-left: .4rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
     #pricing .pr-btn:hover .pr-arr { transform: translateX(3px); }
     #pricing .pr-more { font-size: 15px; }
 

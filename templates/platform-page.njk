@@ -1,0 +1,162 @@
+{#
+  Landing page for an automation or app-builder platform (Make, n8n, Bubble).
+  Needs `p` = one entry of data/platforms.json. Same world and parts as the Zapier pages (.zp, styles/integrations.css).
+  Every line of copy comes from our blog guides and knowledge base; edit data/platforms.json, not this file.
+#}
+{% from "partials/zap-macros.njk" import arr %}
+{% set words = ["zero", "one", "two", "three", "four", "five", "six", "seven"] %}
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ p.title }}</title>
+  <meta name="description" content="{{ p.description }}">
+  <link rel="canonical" href="{{ p.url }}" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="{{ p.url }}" />
+  <meta property="og:title" content="{{ p.title }}" />
+  <meta property="og:description" content="{{ p.description }}" />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  {% include "partials/headScript.njk" %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Integrations", "item": "https://www.oopspam.com/integrations/" },
+    { "@type": "ListItem", "position": 2, "name": "{{ p.name }}", "item": "{{ p.url }}" }
+  ]
+}
+  </script>
+</head>
+<body>
+{% include "partials/navigation.njk" %}
+{% set flow = p.flow %}
+<main class="zp">
+  <header class="wrap hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">{{ p.name }}</span></nav>
+    <div class="hero-head">
+      <h1>{{ p.h1 }}</h1>
+      <div>
+        <p class="lede">{{ p.lede | safe }}</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+          <a class="go" href="{{ p.external.url }}" rel="noopener">{{ p.external.label }}{{ arr() }}</a>
+        </div>
+        <p class="fine">40 free checks a month. No credit card.</p>
+      </div>
+    </div>
+  </header>
+
+  {% include "partials/zap-flow.njk" %}
+
+  <section class="wrap block-gap" aria-labelledby="setup-h">
+    <h2 id="setup-h">Set it up in {{ words[p.steps.length] }} steps</h2>
+    <p class="lede">{{ p.setupLede | safe }}</p>
+    <ol class="setup">
+      {% for s in p.steps %}
+      <li>
+        <div class="step-main">
+          <b>{{ s.title }}</b>
+          {{ s.body | safe }}
+          {% if s.code %}<pre class="cond"><code>{{ s.code }}</code></pre>{% endif %}
+          {% if s.fields %}<dl class="fields">
+            {% for f in s.fields %}<div><dt><span class="lbl">{{ f[0] }}</span></dt><dd>{{ f[1] | safe }}{% if f[2] %}<small>{{ f[2] | safe }}</small>{% endif %}</dd></div>
+            {% endfor %}
+          </dl>{% endif %}
+          {% if s.optsLead %}<p class="opts-lead">{{ s.optsLead | safe }}</p>{% endif %}
+          {% if s.opts %}<ul class="opts">
+            {% for o in s.opts %}<li><span class="lbl">{{ o[0] }}</span><span>{{ o[1] | safe }}</span></li>
+            {% endfor %}
+          </ul>{% endif %}
+          {% if s.chips %}<ul class="chips">{% for c in s.chips %}<li class="lbl">{{ c }}</li>{% endfor %}</ul>{% endif %}
+          {% if s.shot %}<figure class="shot" style="max-width: {{ s.shot.max }}px"><div class="frame"><a href="{{ s.shot.src }}" title="Open full size"><img loading="lazy" decoding="async" src="{{ s.shot.src }}" alt="{{ s.shot.alt }}" width="{{ s.shot.w }}" height="{{ s.shot.h }}"></a></div><figcaption>{{ s.shot.caption }}</figcaption></figure>{% endif %}
+        </div>
+        {% if s.note %}<p class="note"><span>{{ s.note }}</span></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
+  </section>
+
+  {% if p.returns %}
+  <section class="wrap block-gap" aria-labelledby="returns-h">
+    <h2 id="returns-h">{{ p.returnsTitle }}</h2>
+    <dl class="fields returns">
+      {% for r in p.returns %}<div><dt><span class="lbl">{{ r[0] }}</span></dt><dd>{{ r[1] | safe }}</dd></div>
+      {% endfor %}
+    </dl>
+  </section>
+  {% endif %}
+
+  {% if p.uses %}
+  <section class="wrap block-gap" aria-labelledby="uses-h">
+    <h2 id="uses-h">{{ p.usesTitle }}</h2>
+    {% if p.usesLede %}<p class="lede">{{ p.usesLede | safe }}</p>{% endif %}
+    <div class="routes uses">
+      {% for u in p.uses %}<div class="route"><p class="name">{{ u[0] }}</p><p>{{ u[1] | safe }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  {% if p.uses2 %}
+  <section class="wrap block-gap" aria-labelledby="uses2-h">
+    <h2 id="uses2-h">{{ p.uses2Title }}</h2>
+    <div class="routes uses">
+      {% for u in p.uses2 %}<div class="route"><p class="name">{{ u[0] }}</p><p>{{ u[1] | safe }}</p></div>
+      {% endfor %}
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="wrap block-gap" aria-labelledby="alt-h">
+    <h2 id="alt-h">{{ p.altTitle }}</h2>
+    <p class="lede">The same check runs in other tools, or straight from your own code.</p>
+    <div class="routes">
+      {% for k in p.routes %}{% set r = platforms.routes[k] %}
+      <div class="route">
+        <p class="name">{{ r.name }}<small>{{ r.sub }}</small></p>
+        <p>{{ r.text }}</p>
+        <p class="links"><a class="go" href="{{ r.url }}">{{ r.label }}{{ arr() }}</a></p>
+      </div>
+      {% endfor %}
+    </div>
+  </section>
+
+  {% set guides = p.guides %}
+  {% include "partials/zap-guides.njk" %}
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      {% for q in p.faq %}<details><summary>{{ q[0] }}</summary><p>{{ q[1] | safe }}</p></details>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">{{ p.close }}</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key{{ arr() }}</a>
+        <a href="/integrations/">All integrations</a>
+      </div>
+      <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+  </section>
+</main>
+{% include "partials/contact.njk" %}
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
+<script src="/scripts/integrations.js" defer></script>
+</body>
+</html>

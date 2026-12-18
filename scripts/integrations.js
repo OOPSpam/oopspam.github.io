@@ -19,6 +19,7 @@
   var pause = q('.pause');
   var current = 'spam', paused = reduce, visible = false, timer = null;
   var DWELL = 6000;
+  var STOP = zap.getAttribute('data-stop') || 'Stopped here', PASS = zap.getAttribute('data-pass') || 'Passes', GATE = zap.getAttribute('data-gate') || 'the Filter';
 
   zap.classList.remove('no-js');
   if (reduce && pause) pause.hidden = true;
@@ -31,7 +32,7 @@
     var spam = kind === 'spam';
     setText(el.src, ex.src); setText(el.msg, ex.msg); setText(el.email, ex.email);
     setText(el.score, String(ex.score)); setText(el.why, ex.why);
-    if (el.gate) { el.gate.className = 'stamp ' + (spam ? 'stop' : 'pass'); el.gate.firstElementChild.textContent = spam ? 'Stopped here' : 'Passes'; }
+    if (el.gate) { el.gate.className = 'stamp ' + (spam ? 'stop' : 'pass'); el.gate.firstElementChild.textContent = spam ? STOP : PASS; }
     if (el.out) { el.out.className = 'stamp ' + (spam ? 'idle' : 'pass'); el.out.firstElementChild.textContent = spam ? 'Nothing sent' : el.out.getAttribute('data-done'); }
     zap.classList.toggle('is-spam', spam);
     zap.classList.toggle('is-real', !spam);
@@ -60,7 +61,7 @@
       show(k, true);
       setPaused(true);
       var ex = examples[k];
-      setText(el.status, (k === 'spam' ? 'Spam example: score ' + ex.score + ' of 6, stopped at the Filter, nothing sent.' : 'Real example: score ' + ex.score + ' of 6, passes the Filter and reaches the next step.'));
+      setText(el.status, (k === 'spam' ? 'Spam example: score ' + ex.score + ' of 6, stopped at ' + GATE + ', nothing sent.' : 'Real example: score ' + ex.score + ' of 6, passes ' + GATE + ' and reaches the next step.'));
     });
   }
   if (pause) pause.addEventListener('click', function () {

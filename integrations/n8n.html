@@ -1,0 +1,581 @@
+
+
+
+
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Spam Protection for n8n Workflows | Oopspam</title>
+  <meta name="description" content="Add the verified Oopspam node to any n8n workflow. It scores each submission from 0 to 6, and an If node sends spam to a log and real messages on. No CAPTCHA.">
+  <link rel="canonical" href="https://www.oopspam.com/integrations/n8n" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/integrations/n8n" />
+  <meta property="og:title" content="Spam Protection for n8n Workflows | Oopspam" />
+  <meta property="og:description" content="Add the verified Oopspam node to any n8n workflow. It scores each submission from 0 to 6, and an If node sends spam to a log and real messages on. No CAPTCHA." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://www.oopspam.com/#organization",
+      "name": "Oopspam",
+      "url": "https://www.oopspam.com/",
+      "logo": "https://www.oopspam.com/assets/oopspamLogo.svg",
+      "sameAs": [
+        "https://wordpress.org/plugins/oopspam-anti-spam/",
+        "https://www.trustpilot.com/review/oopspam.com",
+        "https://twitter.com/oopspamapi",
+        "https://github.com/OOPSpam",
+        "https://www.linkedin.com/company/oopspam/"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://www.oopspam.com/#website",
+      "url": "https://www.oopspam.com/",
+      "name": "Oopspam",
+      "publisher": { "@id": "https://www.oopspam.com/#organization" }
+    }
+  ]
+}
+</script>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    { "@type": "ListItem", "position": 1, "name": "Integrations", "item": "https://www.oopspam.com/integrations/" },
+    { "@type": "ListItem", "position": 2, "name": "n8n", "item": "https://www.oopspam.com/integrations/n8n" }
+  ]
+}
+  </script>
+</head>
+<body>
+ <header >
+    <div class="navbar has-background-white	">
+      <div class="container">
+        <div class="navbar-brand">
+          <a class="navbar-item" href="/">
+            <img src="/assets/oopspamLogo.svg" alt="Oopspam logo" width="120" height="30">
+          </a>
+          <a id="navbarBurger" role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
+            data-target="navigation-bar">
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+            <span aria-hidden="true"></span>
+          </a>
+        </div>
+        <div id="navigation-bar" class="navbar-menu">
+          <div class="navbar-start">
+          </div>
+          <div class="navbar-end">
+            <a href="https://www.oopspam.com/pricing" class="navbar-item  has-text-black">
+              Pricing
+            </a>
+            <a href="https://www.oopspam.com/help" class="navbar-item  has-text-black">
+              Documentation
+           </a>
+            <a href="https://www.oopspam.com/integrations" class="navbar-item  has-text-black">
+              Integrations
+           </a>
+            <a href="https://www.oopspam.com/#contact" class="navbar-item has-text-black">
+              Contact
+            </a>
+            <div class="navbar-item">
+                 <a href="https://app.oopspam.com/Identity/Account/Login" class="has-text-black button  is-light">
+              Log in
+            </a>
+            </div>
+            <div class="navbar-item">
+             <a href="https://app.oopspam.com/Identity/Account/Register" class="has-text-black button is-warning is-bg-orange">
+              Get started
+            </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+<main class="zp">
+  <header class="wrap hero">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><span aria-current="page">n8n</span></nav>
+    <div class="hero-head">
+      <h1>Stop spam in your n8n workflows</h1>
+      <div>
+        <p class="lede">Add the verified <b>Oopspam</b> node after your form trigger. It scores each submission from 0 to 6, and an <b>If</b> node sends spam to a log and real messages to your inbox. It works on n8n Cloud and self-hosted n8n.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="go" href="https://n8n.io/integrations/oopspam/" rel="noopener">Oopspam on n8n<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        </div>
+        <p class="fine">40 free checks a month. No credit card.</p>
+      </div>
+    </div>
+  </header>
+
+  
+
+
+
+
+
+<section class="band wrap" aria-labelledby="zap-label">
+  <div class="zap is-spam no-js" data-zap data-examples='{&quot;spam&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Get 1000 backlinks cheap, best SEO services, visit our site now!&quot;,&quot;email&quot;:&quot;rankfast@mailtemp.example&quot;,&quot;score&quot;:6,&quot;why&quot;:&quot;SEO offer packed with spam words&quot;},&quot;real&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Hi, I&#39;d like a quote for 20 custom t-shirts.&quot;,&quot;email&quot;:&quot;dana@harbourcafe.example&quot;,&quot;score&quot;:0,&quot;why&quot;:&quot;Clean message and a trusted email&quot;}}' data-stop="Logged as spam" data-pass="Not spam" data-gate="the If node">
+    <div class="zap-head" data-tag="Workflow">
+      <p class="what" id="zap-label"><b class="tag">Workflow</b>Contact form → Oopspam → Is it spam? → email your team</p>
+      <div class="zap-tools">
+        <div class="switch" role="group" aria-label="Example message">
+          <button type="button" data-show="spam" aria-pressed="true">Spam</button>
+          <button type="button" data-show="real" aria-pressed="false">Real<span class="d"> submission</span></button>
+        </div>
+        <button type="button" class="pause" aria-pressed="false" aria-label="Pause the example">
+          <svg class="i-pause" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 V 11.5 M10 2.5 V 11.5" stroke="#000" stroke-width="2" stroke-linecap="round"/></svg>
+          <svg class="i-play" viewBox="0 0 14 14" aria-hidden="true"><path d="M4 2.5 L 11.5 7 L 4 11.5 Z" fill="#000"/></svg>
+        </button>
+      </div>
+    </div>
+    <ol class="stations">
+      <li class="station station-1">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M3.5 2.5 H 14.5 V 15.5 H 3.5 Z M6 6 H 12 M6 9 H 12 M6 12 H 9.5" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><span class="app">Contact form</span><span class="step">n8n Form Trigger</span></p></div>
+          <div class="card-body">
+            <p class="meta" data-k="src">Contact form</p>
+            <p class="msg" data-k="msg">Get 1000 backlinks cheap, best SEO services, visit our site now!</p>
+            <p class="meta" data-k="email">rankfast@mailtemp.example</p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-1" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-2">
+        <div class="card">
+          <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">Oopspam</span><span class="step">Check for Spam</span></p></div>
+          <div class="card-body">
+            <p class="scorebox">Score <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span><span class="of">of 6</span></p>
+            <p class="why" data-k="why">SEO offer packed with spam words</p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-2" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-3">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 3.5 H 15.5 L 10.5 9.5 V 14.5 L 7.5 13 V 9.5 Z" fill="none" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg></span><p><span class="app">Is it spam?</span><span class="step d">If node</span><span class="step m">If Score is 3 or more</span></p></div>
+          <div class="card-body">
+            <p class="rule">Score is greater than or equal to 3</p>
+            <p class="stamp stop" data-k="gate"><span>Logged as spam</span></p>
+          </div>
+        </div>
+        
+      </li>
+      <li class="wire wire-3" aria-hidden="true"><span class="pkt"></span></li>
+      <li class="station station-4">
+        <div class="card">
+          <div class="card-head"><span class="glyph" aria-hidden="true"><svg viewBox="0 0 18 18"><path d="M2.5 10.5 V 15 H 15.5 V 10.5 M9 2.5 V 10.5 M5.5 7.5 L 9 11 L 12.5 7.5" fill="none" stroke="#000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><p><span class="app">Email your team</span><span class="step">Send Email</span></p></div>
+          <div class="card-body">
+            <p class="rule">Emails the message with Reply To set</p>
+            <p class="stamp idle" data-k="out" data-done="Sent"><span>Nothing sent</span></p>
+          </div>
+        </div>
+        
+      </li>
+    </ol>
+    <p class="sr-only" role="status" data-k="status"></p>
+    
+  </div>
+</section>
+
+
+  <section class="wrap block-gap" aria-labelledby="setup-h">
+    <h2 id="setup-h">Set it up in five steps</h2>
+    <p class="lede">You need n8n Cloud or a self-hosted instance and a free Oopspam API key. The steps follow our <a href="/blog/how-to-add-spam-protection-to-n8n-forms">n8n Forms guide</a>.</p>
+    <ol class="setup">
+      
+      <li>
+        <div class="step-main">
+          <b>Add the Oopspam node</b>
+          <p>Click <b>+</b> to open the nodes panel and search for <span class="lbl">Oopspam</span>. The verified badge shows it's the official node. If it isn't installed on your instance yet, click <span class="lbl">Install</span>.</p>
+          
+          
+          
+          
+          
+          <figure class="shot" style="max-width: 420px"><div class="frame"><a href="/assets/n8n/add-node.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/add-node.webp" alt="The verified Oopspam node in the n8n nodes panel" width="758" height="409"></a></div><figcaption>The verified Oopspam node in the nodes panel.</figcaption></figure>
+        </div>
+        <p class="note"><span>Only the instance owner or an admin can install it. After that, everyone on the instance can use it.</span></p>
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Add your API key</b>
+          <p>Create a new <span class="lbl">Oopspam API</span> credential and paste your key into <span class="lbl">API Key</span>. n8n tests the key and shows <i>Connection tested successfully</i>.</p>
+          
+          
+          
+          
+          
+          <figure class="shot" style="max-width: 450px"><div class="frame"><a href="/assets/n8n/credential.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/credential.webp" alt="The Oopspam API credential in n8n with Connection tested successfully" width="907" height="345"></a></div><figcaption>The credential after a successful connection test.</figcaption></figure>
+        </div>
+        
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Check for Spam</b>
+          <p>Set <span class="lbl">Operation</span> to <span class="lbl">Check for Spam</span> and map the fields from your trigger.</p>
+          
+          <dl class="fields">
+            <div><dt><span class="lbl">Content</span></dt><dd>The message field, such as <code>{{ $json.Message }}</code>.<small>The text the check reads.</small></dd></div>
+            <div><dt><span class="lbl">Email</span></dt><dd>The email field, such as <code>{{ $json.Email }}</code>.<small>Checked against blocklists and disposable inboxes.</small></dd></div>
+            <div><dt><span class="lbl">Sender IP</span></dt><dd>The visitor's IP address, if your trigger provides it. Turn on <b>Show Headers</b> in the Form Trigger and read it from the request headers.<small>Needed for the VPN, data center and country options.</small></dd></div>
+            
+          </dl>
+          <p class="opts-lead">Click <b>Add Field</b> under <b>Additional Fields</b> for more checks:</p>
+          
+          <ul class="chips"><li class="lbl">Allowed Languages</li><li class="lbl">Allowed Countries</li><li class="lbl">Blocked Countries</li><li class="lbl">Block Temporary Emails</li><li class="lbl">Block VPN, Proxy and Tor</li><li class="lbl">Block Data Center IPs</li><li class="lbl">Check for Length</li><li class="lbl">Content Context</li><li class="lbl">Log to Dashboard</li></ul>
+          <figure class="shot" style="max-width: 326px"><div class="frame"><a href="/assets/n8n/check-for-spam.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/check-for-spam.webp" alt="The Oopspam node in n8n: Credential, Operation Check for Spam, Content and Email mapped, Sender IP" width="326" height="559"></a></div><figcaption>Content and Email mapped from the form.</figcaption></figure>
+        </div>
+        <p class="note"><span>In the node&#39;s Settings, set On Error to Continue. If the check can&#39;t run, the message still reaches you.</span></p>
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Is it spam? (If node)</b>
+          <p>Add an <span class="lbl">If</span> node with one condition: the score <b>is greater than or equal to</b> 3.</p>
+          <pre class="cond"><code>{{ Number($json.Score ?? -1) }}  is greater than or equal to  3</code></pre>
+          
+          
+          
+          
+          
+        </div>
+        <p class="note"><span>The ?? -1 makes a failed check count as not spam, so the message goes to the false branch and reaches your inbox.</span></p>
+      </li>
+      
+      <li>
+        <div class="step-main">
+          <b>Log spam, email the rest</b>
+          <p>On the true branch, insert the submission and its score into a <span class="lbl">Data table</span> for review. On the false branch, add <span class="lbl">Send Email</span> with <b>Reply To</b> set to the sender's email.</p>
+          
+          
+          
+          
+          
+          <figure class="shot" style="max-width: 620px"><div class="frame"><a href="/assets/n8n/workflow.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/workflow.webp" alt="The finished n8n workflow: Contact form, Configuration, Check message for spam, Is it spam?, then Log spam submission or Email message to your team" width="1083" height="410"></a></div><figcaption>The finished workflow from our guide.</figcaption></figure>
+        </div>
+        <p class="note"><span>Click Execute workflow and send a normal message and an obvious spam message to test both branches.</span></p>
+      </li>
+      
+    </ol>
+  </section>
+
+  
+
+  
+  <section class="wrap block-gap" aria-labelledby="uses-h">
+    <h2 id="uses-h">One node, three actions</h2>
+    <p class="lede">Use them in any workflow, not just forms.</p>
+    <div class="routes uses">
+      <div class="route"><p class="name">Check for Spam</p><p>Scores a submission's content, email address and IP address from 0 to 6. Options can also block disposable emails, VPNs, data center IPs, countries and languages.</p></div>
+      <div class="route"><p class="name">Check Domain Reputation</p><p>Checks whether a domain is on reputation blocklists.</p></div>
+      <div class="route"><p class="name">Report Misdetection</p><p>Sends a false positive or false negative back to Oopspam so detection improves.</p></div>
+      
+    </div>
+  </section>
+  
+
+  
+  <section class="wrap block-gap" aria-labelledby="uses2-h">
+    <h2 id="uses2-h">Beyond n8n Forms</h2>
+    <div class="routes uses">
+      <div class="route"><p class="name">A form on your own website</p><p>Swap the Form Trigger for a <b>Webhook</b>. It includes the request headers by default, so the IP lookup works the same way.</p></div>
+      <div class="route"><p class="name">Your form app</p><p>Use the trigger for Typeform, Jotform, Webflow or any other form app n8n supports.</p></div>
+      <div class="route"><p class="name">Other destinations</p><p>Send real messages to Slack or your CRM, and log spam to Google Sheets instead of a data table.</p></div>
+      
+    </div>
+  </section>
+  
+
+  <section class="wrap block-gap" aria-labelledby="alt-h">
+    <h2 id="alt-h">Not on n8n?</h2>
+    <p class="lede">The same check runs in other tools, or straight from your own code.</p>
+    <div class="routes">
+      
+      <div class="route">
+        <p class="name">Zapier<small>Official Oopspam app</small></p>
+        <p>Add the Oopspam step after any trigger in a Zap, then a Filter on the Spam Score.</p>
+        <p class="links"><a class="go" href="/integrations/zapier/">Zapier integration<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">Make<small>Verified Oopspam Anti-Spam app</small></p>
+        <p>Add the Check for Spam module after your trigger in a scenario, then a Router filter on the score.</p>
+        <p class="links"><a class="go" href="/integrations/make">Make integration<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">API<small>For your own backend</small></p>
+        <p>One request with the message, email and IP returns the same 0–6 score.</p>
+        <p class="links"><a class="go" href="/spam-detection-api">Spam detection API<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+      <div class="route">
+        <p class="name">WordPress<small>Plugin</small></p>
+        <p>If your forms run on WordPress, the plugin checks them before anything reaches an automation.</p>
+        <p class="links"><a class="go" href="/wordpress">WordPress plugin<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></p>
+      </div>
+      
+    </div>
+  </section>
+
+  
+  
+
+
+<section class="wrap block-gap" aria-labelledby="guides-h">
+  <h2 id="guides-h">Guides</h2>
+  <ul class="guides">
+    
+    <li><a href="/blog/how-to-add-spam-protection-to-n8n-forms"><span class="img"><img src="https://www.oopspam.com/blog/assets/posts/meta_n8n_form_spam.jpg" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">How to add spam protection to n8n Forms</span><span class="k">Step-by-step guide<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li><a href="https://www.youtube.com/watch?v=DCVZKrrd6LI"><span class="img"><img src="https://www.oopspam.com/blog/assets/posts/n8n-oopspam-workflow.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">How to add spam protection to n8n workflows</span><span class="k">Video, 9 minutes<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li><li><a href="/blog/introducing-contextual-spam-detection"><span class="img"><img src="https://www.oopspam.com/blog/assets/posts/header_contextual.png" alt="" width="1200" height="630" loading="lazy" decoding="async"></span><span class="body"><span class="t">Context-aware spam detection: messages checked against your website&#39;s purpose</span><span class="k">Guide<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></li>
+  </ul>
+</section>
+
+
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <details><summary>Does n8n Form have a CAPTCHA?</summary><p>No. The Form Trigger has no CAPTCHA or honeypot. Its <b>Ignore Bots</b> option only skips link previewers and web crawlers, not spam bots.</p></details>
+      <details><summary>Can I use the Oopspam node on n8n Cloud?</summary><p>Yes. It's a verified node, so it works on n8n Cloud and self-hosted n8n. The instance owner or an admin installs it once from the nodes panel.</p></details>
+      <details><summary>What spam score should I block?</summary><p>We recommend 3. Oopspam scores from 0 to 6, and 3 or more means spam. Check your spam log now and then, and report any real messages that were flagged.</p></details>
+      <details><summary>What happens if Oopspam is down?</summary><p>With <b>On Error</b> set to <b>Continue</b> and the <code>?? -1</code> fallback in the If node, the submission goes to your inbox as normal, so you never lose a real message.</p></details>
+      <details><summary>Does spam still use my n8n executions?</summary><p>Yes. Each submission starts the workflow. The difference is that spam stops after the spam check, so it doesn't send emails, create records or use AI credits further down the workflow.</p></details>
+      
+    </div>
+  </section>
+
+  <section class="close" aria-labelledby="close-h">
+    <div class="wrap">
+      <h2 id="close-h">Keep spam out of your n8n workflows.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Get a free API key<svg class="arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+        <a href="/integrations/">All integrations</a>
+      </div>
+      <p class="fine">40 free checks a month. No credit card.</p>
+    </div>
+  </section>
+</main>
+  <!-- Contact form -->
+  <section id="contact" class="section" style="padding-top:6em; padding-bottom:5em;">
+    <div class="container">
+      <div class="columns is-vcentered is-centered">
+        <div class="column is-half ">
+          <h3 class=" has-text-centered has-text-black">Contact us</h3>
+          <p class="copy has-text-centered" style="padding-top:10px;">Need to know more? Don't hesitate to contact us.</p>
+       <div id="contact-container">
+        <form id="contact_form" action="https://auto.oopspam.com/webhook/cedfc4c4-e0fd-4d97-b133-56ea844627b5"
+            class="pageclip-form" method="post">
+            <div class="columns">
+                <div class="column">
+                    <div class="name">
+                        <label for="name_input">Full Name</label>
+                        <input type="text" placeholder="Fred Armisen" name="name" id="name_input" required>
+                    </div>
+                </div>
+                <div class="column">
+                    <div class="email">
+                        <label for="email_input">Email Address</label>
+                        <input type="email" placeholder="fred@mail.com" name="email" id="email_input" required>
+                    </div>
+                </div>
+            </div>
+
+            <div class="message">
+                <textarea name="message" placeholder="Your Message" id="message_input" cols="30" rows="5"
+                    required></textarea>
+            </div>
+
+            <div class="submit">
+                <button id="form_button" class="is-bg-orange pageclip-form__submit button is-warning is-rounded button-has-shadow" type="submit">
+                    <span>Submit</span>
+                </button>
+            </div>
+
+        </form>
+    </div>
+        </div>
+      </div>
+    </div>
+  </section>
+<footer class="footer has-background-black site-footer">
+  <style>
+    .site-footer { padding: 3.5rem 1.5rem 2.5rem; }
+    .site-footer .footer-col h6 { font-family: 'Open Sans Bold', sans-serif; font-size: 15px; color: #ffdd57 !important; margin: 0 0 .9rem; text-align: left; }
+    .site-footer .footer-col h6 a { color: #ffdd57 !important; background-image: none; }
+    .site-footer .footer-col ul { list-style: none; margin: 0; padding: 0; text-align: left; }
+    .site-footer .footer-col li { margin: 0 0 .55rem; }
+    .site-footer .footer-col li a { color: #fff !important; font-size: 15px; background-image: none; opacity: .9; }
+    .site-footer .footer-col li a:hover { opacity: 1; text-decoration: underline; text-underline-offset: .15em; }
+    .site-footer .footer-col li a .footer-status-badge { display: inline-block; width: auto; height: 20px; margin-left: .45rem; vertical-align: -4px; border-radius: 3px; opacity: 1; }
+    @media (max-width: 768px) { .site-footer .footer-col { margin-bottom: 1rem; } }
+  </style>
+  <div class="container">
+    <div class="columns is-multiline is-mobile">
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Product</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/spam-detection-api">Spam Detection API</a></li>
+          <li><a href="https://www.oopspam.com/wordpress">WordPress plugin</a></li>
+          <li><a href="https://www.oopspam.com/pricing">Pricing</a></li>
+          <li><a href="https://www.oopspam.com/reviews/">Customer Reviews</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Resources</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/blog">Blog</a></li>
+          <li><a href="https://www.oopspam.com/help">Documentation</a></li>
+          <li><a href="https://www.oopspam.com/#faq">FAQ</a></li>
+          <li><a href="https://www.oopspam.com/2025-spam-report">2025 Spam Report</a></li>
+          <li><a href="https://status.oopspam.com/">Status<img class="footer-status-badge" src="https://status.oopspam.com/api/status-page/default/badge" alt="Oopspam system status" width="25" height="20" loading="lazy"></a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/integrations/">Integrations</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/woocommerce">WooCommerce</a></li>
+          <li><a href="https://www.oopspam.com/anti-spam-filter-for-gravity-forms">Gravity Forms</a></li>
+          <li><a href="https://www.oopspam.com/spam-filter-for-contactform7">Contact Form 7</a></li>
+          <li><a href="https://www.oopspam.com/anti-spam-filter-for-ninja-forms">Ninja Forms</a></li>
+          <li><a href="https://www.oopspam.com/wordpress/elementor-forms-spam-filter">Elementor Forms</a></li>
+          <li><a href="https://www.oopspam.com/integrations/">View all integrations</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/compare/">Compare</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/akismet-alternative">Akismet alternative</a></li>
+          <li><a href="https://www.oopspam.com/recaptcha-alternative">reCAPTCHA alternative</a></li>
+          <li><a href="https://www.oopspam.com/hcaptcha-alternative">hCaptcha alternative</a></li>
+          <li><a href="https://www.oopspam.com/turnstile-alternative">Turnstile alternative</a></li>
+          <li><a href="https://www.oopspam.com/cleantalk-alternative">CleanTalk alternative</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6><a href="https://www.oopspam.com/tools/">Free Tools</a></h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/tools/spam-words-checker">Spam Words Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/domain-reputation-checker">Domain Reputation Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/disposable-email-checker">Disposable Email Checker</a></li>
+          <li><a href="https://www.oopspam.com/tools/report-ip">Report an IP</a></li>
+        </ul>
+      </div>
+      <div class="column footer-col is-6-mobile is-4-tablet is-2-desktop">
+        <h6>Company</h6>
+        <ul>
+          <li><a href="https://www.oopspam.com/about">About</a></li>
+          <li><a href="https://www.oopspam.com/careers">Careers</a></li>
+          <li><a href="https://www.oopspam.com/affiliate">Affiliate Program</a></li>
+          <li><a href="https://www.oopspam.com/#contact">Contact us</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</footer>
+    <div class="has-background-black has-text-white bottom">
+      <div class="container is-fluid">
+        <div class="columns">
+          <div class="column">
+            <p class="has-text-white footer-legal">© 2017–2026 Oopspam LLC<span aria-hidden="true"> · </span><a href="https://www.oopspam.com/terms">Terms</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/privacypolicy">Privacy</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/gdpr">GDPR</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/dpa">DPA</a><span aria-hidden="true"> · </span><a href="https://www.oopspam.com/security">Security</a></p>
+            <style>
+              .footer-legal { font-size: 14px; }
+              .footer-legal a { color: #fff !important; opacity: .8; background-image: none; }
+              .footer-legal a:hover { opacity: 1; text-decoration: underline; }
+              .footer-legal span { color: #888 !important; }
+            </style>
+          </div>
+          <div class="column has-text-right" style="display: flex; align-items: center; justify-content: flex-end;">
+            <style>
+              .footer-social { display: flex; align-items: center; justify-content: flex-end; gap: 18px; }
+              .footer-social a { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; opacity: .85; background-image: none; transition: opacity .15s, transform .15s; }
+              .footer-social a:hover, .footer-social a:focus-visible { opacity: 1; transform: translateY(-1px); }
+              .footer-social img { display: block; width: 20px; height: 20px; object-fit: contain; }
+              .footer-social img.is-round { width: 24px; height: 24px; }
+              @media (max-width: 768px) { .footer-social { justify-content: flex-start; } .bottom .column.has-text-right { justify-content: flex-start !important; } }
+            </style>
+            <div class="footer-social">
+              <a href="https://www.linkedin.com/company/oopspam"><img src="/assets/linkedin-logo.svg" width="20" height="20" alt="Oopspam on LinkedIn"></a>
+              <a href="https://twitter.com/oopspamapi"><img src="/assets/x-logo.svg" width="20" height="20" alt="Oopspam on X"></a>
+              <a href="https://github.com/OOPSpam"><img class="is-round" src="/assets/github-circle.svg" width="24" height="24" alt="Oopspam on GitHub"></a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+<script async defer src="https://scripts.withcabin.com/hello.js"></script>
+<script async src="/scripts/app.min.js"></script>
+<script src="/scripts/integrations.js" defer></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Does n8n Form have a CAPTCHA?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. The Form Trigger has no CAPTCHA or honeypot. Its Ignore Bots option only skips link previewers and web crawlers, not spam bots."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I use the Oopspam node on n8n Cloud?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. It's a verified node, so it works on n8n Cloud and self-hosted n8n. The instance owner or an admin installs it once from the nodes panel."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What spam score should I block?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "We recommend 3. Oopspam scores from 0 to 6, and 3 or more means spam. Check your spam log now and then, and report any real messages that were flagged."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What happens if Oopspam is down?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "With On Error set to Continue and the ?? -1 fallback in the If node, the submission goes to your inbox as normal, so you never lose a real message."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does spam still use my n8n executions?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Each submission starts the workflow. The difference is that spam stops after the spam check, so it doesn't send emails, create records or use AI credits further down the workflow."
+      }
+    }
+  ]
+}
+</script>
+</body>
+</html>
+
