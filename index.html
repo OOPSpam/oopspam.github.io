@@ -2,7 +2,6 @@
 <html lang="en" data-theme="light">
 <head>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-  <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'" href="/styles/bulma-pricingtable.min.css" />
   <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"  href="/styles/main.min.css" />
   <link rel="preload" as="style" onload="this.onload=null;this.rel='stylesheet'"  href="/styles/contact.css">
 
@@ -72,80 +71,23 @@
 }
 </script>
 
+  <link rel="stylesheet" href="/styles/home.css">
   <style>
-    /* "Enterprise" is an H2 (one H1 per page) but keeps the H1 size */
-    #enterprise h2.enterprise-title { font-size: 70px !important; line-height: 75px !important; }
-    @media (max-width: 768px) { #enterprise h2.enterprise-title { font-size: 40px !important; line-height: 48px !important; } }
-    .hero-title {
-      font-size: 60px !important;
-      line-height: 65px !important;
-    }
-
-    .use-case-item {
-      flex: 0 1 192px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    @media screen and (min-width: 1216px) {
-      .use-case-item { flex-basis: 168px; }
-    }
-
-    .use-case-icon {
-      height: 112px;
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-    }
-
-    .use-case-icon img {
-      max-width: 100%;
-      height: auto;
-    }
-
-    .use-case-label {
-      font-size: 21px;
-      line-height: 1.3;
-      min-height: 3.4rem;
-      margin: 1.25rem 0 0.5rem;
-    }
-
-    .use-case-desc {
-      flex: 1;
-      font-size: 13px;
-      line-height: 1.5;
-      text-align: left;
-      background-color: rgba(255, 255, 255, 0.35);
-      border-radius: 0.6rem;
-      padding: 0.6rem 0.7rem;
-      margin: 0;
-    }
-
+    /* Protection for the Essentials (kept from the previous homepage) */
+    .use-case-item { flex: 0 1 192px; display: flex; flex-direction: column; }
+    @media screen and (min-width: 1216px) { .use-case-item { flex-basis: 168px; } }
+    .use-case-icon { height: 112px; display: flex; align-items: flex-end; justify-content: center; }
+    .use-case-icon img { max-width: 100%; height: auto; }
+    .use-case-label { font-size: 21px; line-height: 1.3; min-height: 3.4rem; margin: 1.25rem 0 0.5rem; }
+    .use-case-desc { flex: 1; font-size: 13px; line-height: 1.5; text-align: left; background-color: rgba(255, 255, 255, 0.35); border-radius: 0.6rem; padding: 0.6rem 0.7rem; margin: 0; }
     @media screen and (max-width: 768px) {
-
-      .hero-title {
-        font-size: 40px !important;
-        line-height: 48px !important;
-      }
-
-      .use-case-item {
-        flex: 0 1 145px;
-      }
-
-      .use-case-icon {
-        height: 88px;
-      }
-
-      .use-case-label {
-        font-size: 18px;
-        min-height: 2.9rem;
-        margin-top: 1rem;
-      }
+      .use-case-item { flex: 0 1 145px; }
+      .use-case-icon { height: 88px; }
+      .use-case-label { font-size: 18px; min-height: 2.9rem; margin-top: 1rem; }
     }
   </style>
-
 </head>
-<body class="home">
+<body class="home hp">
 <div class="app-container">
  <header >
     <div class="navbar has-background-white	">
@@ -193,500 +135,233 @@
     </div>
   </header>
 
+
+
+
 <main class="app-content">
-  <!-- is-hidden -->
-<section id="notify" class="is-hidden">
-<div class="notification has-text-black" style=" text-align: center; background-color: #fcdc56;">
 
-</section>
+  <!-- 1. Hero -->
+  <header class="hero">
+    <img class="side l" src="/assets/home/2026/hero-left.webp" width="237" height="525" alt="">
+    <img class="side r" src="/assets/home/2026/hero-right.webp" width="217" height="548" alt="">
+    <div class="w c">
+      <h1 class="h-xl">Full-journey<br>Spam and Fraud Protection<br>You Trust.</h1>
+      <p class="lede">Combat online abuse every step your customer takes with no data collection and NO CAPTCHA. Just instant results for a safer world wide web.</p>
+      <a class="pill" href="https://app.oopspam.com/Identity/Account/Register">Get Started for Free →</a>
+      <ul class="trust">
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacy by design</li>
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No credit card required</li>
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted by industry leaders</li>
+      </ul>
+      <img class="logos" src="/assets/home/2026/used-by-logos-clear.webp" width="934" height="84" alt="Used by Webflow, Harvard Medical School and the Better Business Bureau">
+    </div>
+  </header>
 
-  <!-- The Main Section -->
-  <section id="main" class=" is-hero py-6">
-    <!-- <div class="hero-body"> -->
-      <div class="container is-fluid px-6 hero-container">
-        <div class="columns is-vcentered">
-          <!-- Left-side column -->
-          <div class="column is-8 is-7-fullhd has-text-left py-6">
-            <h1 class="hero-title has-text-black mb-4">
-              Spam and Fraud<br>Protection you Trust.
-            </h1>
-            <p class="lead-copy has-text-black mb-5">
-              Combat spam, card testing attacks and online abuse with NO CAPTCHA, no data collection, just instant results for a safer world wide web.
-            </p>
-            <a class="button-has-shadow button has-text-black is-medium is-warning is-rounded is-bg-orange is-opensans-semibold" style="border:solid; border-width: 1px;"
-              href="https://app.oopspam.com/Identity/Account/Register">
-              Get Started for Free →
-            </a>
-            <ul class="hero-bullets copy has-text-black mt-5 mb-0">
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>Privacy by design</li>
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>No credit card required</li>
-              <li><img loading="lazy" src="/assets/BlackCheck.svg" width="15" height="14" alt=""/>Trusted by industry leaders</li>
-            </ul>
-            <div class="hero-logos mt-6">
-              <img loading="lazy" src="/assets/home/UsedByLogos2026.webp" alt="Webflow, Harvard Medical School and Better Business Bureau"/>
-            </div>
-          </div>
-          <!-- Right-side Illustration -->
-          <div class="column is-flex is-justify-content-center py-6" style="padding-right: 0;">
-            <img loading="lazy" src="/assets/home/hero_2026.webp" alt="" style="width: 100%; max-width: 600px;" />
-          </div>
-        </div>
+  <!-- 2. One product -->
+  <section class="band one" aria-labelledby="one-h">
+    <div class="w c">
+      <h2 class="h-s" id="one-h">Protect + monitor everything<br>with <span class="hl">one product.</span></h2>
+      <p class="lede">Every step your user interacts with on your site is a vulnerability. Oopspam protects them all.</p>
+    </div>
+    <div class="stage flow-stage">
+      <div class="crop">
+        <svg class="flow" viewBox="0 0 2298 596" aria-hidden="true" focusable="false">
+          <defs><filter id="dotglow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+          <g class="lines">
+      <path data-in="forms" d="M705,198 L705,212 Q705,227.5 721,227.5 H950"/>
+      <path data-in="ecommerce" d="M488,208 C492,232 505,242.5 540,242.5 H950"/>
+      <path data-in="chats" d="M248,195 C252,238 270,257.5 330,257.5 H950"/>
+      <path data-in="card" d="M222,287 H950"/>
+      <path data-in="reviews" d="M470,329.5 H950"/>
+      <path data-in="subscribers" d="M745,344.5 H950"/>
+      <path data-in="onboarding" d="M277,425 C279,378 296,362 340,362 H950"/>
+      <path data-in="other" d="M530,410 C530,387 538,373.5 565,373.5 H950"/>
+      <path data-out="spam" d="M1206,198 H1300 C1360,198 1385,82 1447,82"/>
+      <path data-out="fraud" d="M1206,226 H1400 C1435,226 1448,215 1455,197"/>
+      <path data-out="phishing" d="M1206,248 H1446"/>
+      <path data-out="a" d="M1206,271 H1386"/>
+      <path data-out="card" d="M1206,294.5 H1468"/>
+      <path data-out="b" d="M1206,334 H1438"/>
+      <path data-out="c" d="M1206,360 H1404"/>
+      <path data-out="domain" d="M1206,385 H1380 C1420,385 1438,395 1442,415"/>
+      <path data-out="ip" d="M1206,401 H1345 C1395,401 1410,445 1422,475 C1432,500 1440,520 1460,520"/>
+          </g>
+          <g class="dots-static"><circle cx="1431" cy="220" r="6"/><circle cx="815" cy="228" r="6"/><circle cx="536" cy="244" r="6"/><circle cx="1304" cy="247" r="6"/><circle cx="266" cy="288" r="6"/><circle cx="1349" cy="295" r="6"/><circle cx="608" cy="331" r="6"/><circle cx="834" cy="346" r="6"/><circle cx="489" cy="362" r="6"/><circle cx="1336" cy="387" r="6"/><circle cx="1423" cy="477" r="6"/><circle cx="1243" cy="196" r="6"/><circle cx="582" cy="372" r="6"/></g>
+          <g class="dots-live"></g>
+        </svg>
+        <img src="/assets/home/2026/one-product-base.webp" width="2298" height="596" alt="">
+        <span class="lb" style="left: 12.1%; top: 29.19%;">Chats</span>
+        <span class="lb" style="left: 21.85%; top: 31.38%;">Ecommerce</span>
+        <span class="lb" style="left: 30.98%; top: 29.7%;">Forms</span>
+        <span class="lb" style="left: 6.09%; top: 61.91%;">Card Testing<br>Attempts</span>
+        <span class="lb" style="left: 16.97%; top: 65.94%;">Reviews</span>
+        <span class="lb" style="left: 30.55%; top: 70.3%;">Subscribers</span>
+        <span class="lb" style="left: 23.24%; top: 87.08%;">Other</span>
+        <span class="lb" style="left: 12.53%; top: 96.81%;">Onboarding</span>
+        <ul class="ck" aria-label="Every input passes through Oopspam, which runs these checks">
+          <li data-check="spam" style="left: 66.58%; top: 12.25%;">Spam Check</li>
+          <li data-check="fraud" style="left: 66.58%; top: 27.01%;">Fraud Check</li>
+          <li data-check="phishing" style="left: 66.58%; top: 40.44%;">Phishing protection</li>
+          <li data-check="card" style="left: 66.58%; top: 56.71%;">Card Testing Protection</li>
+          <li data-check="domain" style="left: 66.58%; top: 74.66%;">Domain Reputation Monitoring</li>
+          <li data-check="ip" style="left: 66.58%; top: 88.76%;">IP Check</li>
+          <li data-check-extra style="left: 84.55%; top: 16.61%;">AI-generated spam<br>detection</li>
+          <li data-check-extra style="left: 84.55%; top: 31.21%;">Monthly Report</li>
+          <li data-check-extra style="left: 84.55%; top: 44.3%;">Country Block/Allow</li>
+          <li data-check-extra style="left: 84.55%; top: 57.89%;">Language Block/Allow</li>
+          <li data-check-extra style="left: 84.55%; top: 72.32%;">Vulnerability Monitoring</li>
+          <li data-check-extra style="left: 84.55%; top: 86.91%;">Domain Reputation</li>
+        </ul>
       </div>
-    <!-- </div> -->
-  </section>
-  
-  <section id="stats" class="section" style="padding-top: 80px;padding-bottom: 80px;">
-    <div class="container">
-      <h3 class="has-text-centered has-text-white">AI is creating more fraud.<br>
-        <span class="has-text-warning">You need to be one step ahead to combat it.</span></h3>
-      <p class="lead-copy has-text-white has-text-centered pt-5" style="max-width: 56rem; margin-left: auto; margin-right: auto;">
-        Since 2017 we’ve used AI technologies along with an abundance of detection methods to craft powerful solutions for our customers, while maintaining their privacy.
-      </p>
-       <div class="columns pt-6">
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/api.svg" alt=""/>
-          <div class=" pt-5 is-flex is-flex-direction-row  is-justify-content-center is-align-items-center">
-            <a href="/spam-detection-api" class="has-text-white"  style="font-size: 24px;border-bottom: solid #fcdd56;" >Explore the spam detection <strong class="has-text-white">API</strong></a> 
-         <img loading="lazy" class="has-text-white pl-2" alt="" src="/assets/home/arrow.webp" />
-        </div>
-        </div>
-        <div class="column is-1"></div>
-        <div class="column has-text-centered">
-          <img loading="lazy" width="430" src="/assets/home/integrations.webp" alt=""/>
-          <div class=" pt-5 is-flex is-flex-direction-row  is-justify-content-center is-align-items-center">
-            <a href="/integrations" class="has-text-white"  style="font-size: 24px; border-bottom: solid #fcdd56;" >See our <strong class="has-text-white">integrations</strong></a> 
-             <img alt="" loading="lazy" class="has-text-white pl-2" src="/assets/home/arrow.webp" />
-            </div>
-        </div>
-       </div>
-      </div>
-  </section>
-
-  <section id="benefit" class="section" style="background-color: #FCDD56;">
-    <h3 class="has-text-centered content has-text-black">Enjoy <span class="px-1" style="background-color: #FBF6ED;">fewer distractions</span> and <span class="px-1"  style="background-color: #FBF6ED;">increased security</span> <br> so you can focus on what you do best.</h3>
-    <div class="container"><div class="columns">
-      <div class="column">
-        <div class="box has-text-black" style="height: 265.5px;">
-        <img loading="lazy" alt="" src="/assets/home/Accuracy.svg" />
-        <h2>99.9%</h2>
-        <p class="is-brico has-text-weight-bold" style="font-size: 24px;">Accuracy</p>
-      </div></div>
-      <div class="column">
-        <div class="box has-text-black" style="height: 265.5px;">
-        <img loading="lazy" alt="" src="/assets/home/accessibility-icon.svg" />
-        <h2>100%</h2>
-        <p class="is-brico has-text-weight-bold"  style="font-size: 24px;">Accessible</p>
-        <span class="is-opensans-regular">No action required by the user.</span>
-      </div></div>
-      <div class="column">
-        <div class="box has-text-black">
-        <img loading="lazy" alt="" src="/assets/home/Puzzle.svg" />
-        <h2>0</h2>
-        <p class="is-brico has-text-weight-bold"  style="font-size: 24px;">Puzzles</p>
-        <span class="is-opensans-regular">Say goodbye to conversion roadblocks.</span>
-      </div></div>
-      <div class="column">
-        <div class="box has-text-black" style="height: 265.5px;">
-        <img loading="lazy" alt="" src="/assets/home/Lightweight.svg" />
-        <h2>100%</h2>
-        <p class="is-brico has-text-weight-bold"  style="font-size: 24px;">Faster websites</p>
-        <span class="is-opensans-regular">Runs silently, with no JavaScript, fonts, or CSS needed.</span>
-      </div></div>
-    </div></div>          
-
+    </div>
+    <div class="w">
+      
+      <ul class="ck-list" aria-hidden="true">
+        <li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Spam Check</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Fraud Check</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Phishing protection</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Card Testing Protection</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Domain Reputation Monitoring</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>IP Check</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>AI-generated spam detection</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Monthly Report</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Country Block/Allow</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Language Block/Allow</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vulnerability Monitoring</span></li><li><svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#FCDD56"/><path d="M6.5 11.5l3 3 6-7" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Domain Reputation</span></li>
+      </ul>
+    </div>
   </section>
 
-  <section id="millions" class="section has-background-white">
-    <div class="container has-text-centered">
-      <h2 class="is-brico has-text-black mb-0" style="font-size: clamp(28px, 4.2vw, 52px); line-height: 1.15;">
-        Join the <span class="px-1" style="background-color: #F3DFD6; background-image: linear-gradient(180deg, #E9D9C8 0%, #FEE5E5 100%);">millions</span> of websites<br>
-        already using Oopspam.
-      </h2>
-      <div class="columns is-mobile is-multiline is-centered pt-6 mb-0">
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">3.5M+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Protected Websites</p>
+  <!-- 3. Integrations -->
+  <section class="setup c" aria-labelledby="setup-h">
+    <div class="w">
+      <h2 class="h-s" id="setup-h">Easily works with every setup.</h2>
+      <p>Ready to integrate with today’s most popular tools. Available as API. Static page ready.</p>
+      <ul>
+        <li><a href="/integrations/make" title="Make"><img class="mono" src="/assets/about/Logo_Make.svg" width="200" height="52" alt="Make"></a></li>
+        <li><a href="/integrations/emailoctopus" title="EmailOctopus"><img class="mono" src="/assets/integration/emailoctopus.svg" width="48" height="52" alt="EmailOctopus"></a></li>
+        <li><a href="/integrations/zapier/" title="Zapier"><img class="mono" src="/assets/about/Logo_Zapier.svg" width="150" height="52" alt="Zapier"></a></li>
+        <li><a href="/wordpress" title="WordPress"><img class="wp mono" src="/assets/about/Logo_Wordpress.svg" width="62" height="62" alt="WordPress"></a></li>
+        <li><a href="/woocommerce" title="WooCommerce"><img src="/assets/home/2026/woo-black.svg" width="194" height="50" style="height: 40px;" alt="WooCommerce"></a></li>
+        <li><a href="/wordpress/elementor-forms-spam-filter" title="Elementor"><img src="/assets/home/2026/elementor-black.svg" width="54" height="54" alt="Elementor"></a></li>
+        <li><a href="/integrations/beehiiv" title="beehiiv"><img class="mono" src="/assets/integration/beehiiv.svg" width="60" height="52" alt="beehiiv"></a></li>
+      </ul>
+      <a class="arrow-link setup-cta" href="/integrations/"><span>See all integrations</span><svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true" focusable="false"><path d="M1 8h34M28 1.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <!-- 4. Benefits -->
+  <section class="benefits c" aria-labelledby="ben-h">
+    <div class="w">
+      <h2 class="h-s" id="ben-h">Enjoy fewer distractions and increased security so you can focus on what you do best.</h2>
+      <div class="cards4">
+        <div class="bcard">
+          <img src="/assets/home/Accuracy.svg" width="64" height="64" alt="">
+          <p class="big">99.9%</p>
+          <p class="name">Accuracy</p>
+          <p class="sub">10 years of product improvement.</p>
         </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">1B+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Caught Spam</p>
+        <div class="bcard">
+          <img src="/assets/home/accessibility-icon.svg" width="64" height="64" alt="">
+          <p class="big">100%</p>
+          <p class="name">Accessible</p>
+          <p class="sub">No action required by the user. <b>GDPR compliant.</b></p>
         </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">350M+</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Emails &amp; IPs in our Blocklist</p>
+        <div class="bcard">
+          <img src="/assets/home/Puzzle.svg" width="64" height="64" alt="">
+          <p class="big">0</p>
+          <p class="name">Puzzles</p>
+          <p class="sub">Say goodbye to conversion roadblocks.</p>
         </div>
-        <div class="column is-6-mobile is-3-tablet">
-          <p class="is-brico has-text-weight-bold mb-1 millions-stat-value" style="color: #166239 !important;">24/7</p>
-          <p class="is-opensans-bold has-text-black millions-stat-label">Human Support</p>
+        <div class="bcard">
+          <img src="/assets/home/Lightweight.svg" width="64" height="64" alt="">
+          <p class="big">100%</p>
+          <p class="name">Faster websites</p>
+          <p class="sub">Runs silently, with no JavaScript, fonts, or CSS needed.</p>
         </div>
       </div>
-      <div class="content pt-5 mb-0">
-        <a class="button has-text-black is-medium is-default is-rounded button-has-shadow copy is-opensans-semibold" style="background-color: #fcdd56; border-color: black;"
-          href="https://app.oopspam.com/Identity/Account/Register">
-          Get started →
-        </a>
+      <a class="pill" href="https://app.oopspam.com/Identity/Account/Register">Create your account →</a>
+    </div>
+  </section>
+
+  <!-- 5. Support -->
+  <section class="support" aria-labelledby="sup-h">
+    <div class="w">
+      <div>
+        <h2 class="h-l" id="sup-h">Peace of mind with our helpful, human-only support team.</h2>
+        <a class="arrow-link" href="/reviews/"><span>See our reviews</span><svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true" focusable="false"><path d="M1 8h34M28 1.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+      <div class="quotes">
+        <blockquote>“…any time I have any sort of issue, the <b>response time from the oops team is immediate</b> and they always fix the problem or answer my questions.” @winter1</blockquote>
+        <blockquote>This is a great plugin with a <b>very responsive and knowledgeable support team</b>. I emailed them yesterday with a kind of obscure WooCommerce feature request and they had a fix deployed within 12 hours. @squarecandy</blockquote>
+        <blockquote>…“<b>the support team was so amazing</b>, the response time was immediate and the issue was solved instantly.” @viv18germany</blockquote>
+        <blockquote>“<b>Customer support great</b> as well, contacted and received email back within 30 minutes on a weekend! @datacram</blockquote>
       </div>
     </div>
   </section>
 
-  <section id="use-case" class="section" style="background-image: linear-gradient(180deg, #E9D9C8 0%, #FEE5E5 100%);">
-    <div class="container">
-      <h3 class="has-text-centered has-text-black mb-6">Protection for the Essentials</h3>
-      <div class="columns is-multiline is-centered">
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_ContactForm.svg" width="80" alt="Contact form icon"/>
+  <!-- 6. Privacy -->
+  <section class="privacy" aria-labelledby="priv-h">
+    <div class="w">
+      <img class="art" src="/assets/home/PrivacyGraphic.webp" width="882" height="538" alt="" loading="lazy">
+      <div>
+        <h2 class="h-l" id="priv-h">Your data is yours</h2>
+        <p>Most spam detection relies on user tracking and/or using your customers’ data without their consent.</p>
+        <p>Oopspam works differently and is able to maintain its high accuracy <b>without storing or using data.</b></p>
+        <figure class="say">
+          <div>
+            <q>It’s extremely effective and fully built for privacy and GDPR compliant.</q>
+            <cite><b>Peter Wise</b><i>Owner of Square Candy Design</i></cite>
           </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Forms</p>
-          <p class="use-case-desc">Capture every legitimate lead without missed opportunities.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_SignUps.svg" width="100" alt="Sign up icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Sign Ups</p>
-          <p class="use-case-desc">Keep your platform free from fake registration and abuse.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_LiveChat.svg" width="100" alt="Live chat icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Live Chat</p>
-          <p class="use-case-desc">Block abusive messages before they reach your team.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_Reviews.svg" width="100" alt="Reviews icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Reviews and Comments</p>
-          <p class="use-case-desc">Stop manually moderating and protect your brand reputation.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_ECommerce.svg" width="104" alt="Shopping bag icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">E-Commerce</p>
-          <p class="use-case-desc">Stop fake orders and fake customer accounts.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_CardTesting.svg" width="110" alt="Credit card icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Card Testing</p>
-          <p class="use-case-desc">Block bots testing stolen cards at checkout, and the chargebacks that follow.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_email.svg" width="80" alt="Email icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Email</p>
-          <p class="use-case-desc">Keep email content spam-free.</p>
-        </div>
-        <div class="column use-case-item has-text-centered">
-          <div class="use-case-icon">
-            <img loading="lazy" src="/assets/home/Icon_Other.svg" width="100" alt="Other use cases icon"/>
-          </div>
-          <p class="is-brico has-text-weight-bold use-case-label">Other</p>
-          <p class="use-case-desc">Protect any other text-based communication.</p>
-        </div>
+          <img src="/assets/home/square.png" alt="Square Candy Design" loading="lazy">
+        </figure>
       </div>
     </div>
   </section>
-   <!-- Request & Response -->
-  
-   <!-- Measurements -->
-   <section id="ai" class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column">
-          <h2 class="has-text-black">
-            Fight spam the smart way
-          </h2>
-          <div class="copy has-text-black pt-5">Up-to-date <span class="is-opensans-bold">Machine Learning model and a cocktail of unique measurements</span> to fight spam before it reaches you. It learns and adapts to your use case automatically with <span class="is-opensans-bold">99.9% accuracy</span>.</div>
-         
-          <blockquote class="quote p-4 has-text-black  mt-5" style="border:solid;border-radius: 1em;border-width: 2px;">
-            “We strongly recommend Oopspam for anyone who values their time and resources.” <br>
-         
-            <article class="media pt-3 is-align-items-center">
-              <div class="media-left">
-                <figure class=" image is-48x48 ">
-                  <img loading="lazy" src="/assets/Vu.png" alt="" />
-                </figure>
-              </div>
-              <div class="media-content">
-                <div class="content">
-                  <p>
-                    <strong class="is-opensans-bold">Vu Nguyen</strong>
-                    <br>
-                    Founder of Nilead
-                  </p>
-                </div>
-              </div>
-              <div class="media-right">
-                <figure class=" image ">
-                  <img loading="lazy" src="/assets/home/nilead.png" alt="" />
-                </figure>
-              </div>
-            </article>
-          </blockquote>
+
+  <!-- 7. Keep your customers -->
+  <section class="keep" aria-labelledby="keep-h">
+    <div class="w">
+      <h2 class="h-l c" id="keep-h">Keep your customers, lose the spammers.</h2>
+      
+      
+      <div class="cards3">
+        <div class="kbox">
+          <h3>Forms</h3>
+          <ul>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Keep communications CAPTCHA-free for seamless onboarding</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Confidently sort legitimate messages from spam</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Ensure reviews and business reputation remain legitimate</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block phishing attempts</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block AI spam</span></li>
+          </ul>
         </div>
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/CocktailOfMeasurements.webp" width="400" alt=""
-            >
+        <div class="kbox">
+          <h3>Ecommerce</h3>
+          <ul>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Let real customers check out with no CAPTCHA in the way</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Maintain trust avoiding security incidents</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Keep the customer’s checkout experience up and running</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block card testing attacks</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block fraud</span></li>
+          </ul>
+        </div>
+        <div class="kbox">
+          <h3>Email</h3>
+          <ul>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Clean up your email lists so your subscribers are real people</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Maintain high open-rate and low bounce rate</span></li>
+            <li><img class="gem" src="/assets/home/2026/gem.webp" width="22" height="39" alt=""><span>Increase domain reputation</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block phishing attempts</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Block bad emails</span></li>
+            <li><img class="x" src="/assets/home/2026/x-mark.svg" width="32" height="28" alt=""><span>Avoid ending up in spam folder</span></li>
+          </ul>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="privacy" class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-       
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/PrivacyGraphic.webp" width="400" alt=""
-            >
-        </div>
-        <div class="column">
-          <h2 class="has-text-black">
-            Your data is yours
-          </h2>
-          <div class=" has-text-black pt-5">
-            <p class="copy block ">Most spam detection relies on user tracking and/or using your customers’ data without their consent.</p>
-            <p class="copy block">Oopspam works differently and is able to maintain its high accuracy <span class="is-opensans-bold">without storing or using data.</span></p>
-          </div>
-          
-          <blockquote class="quote p-4 has-text-black  mt-5" style="border:solid;border-radius: 1em;border-width: 2px;">
-            “It’s extremely effective and fully built for privacy and GDPR compliant.” <br>
-            <article class="media pt-3 is-align-items-center">
-              <div class="media-content">
-                <div class="content">
-                  <p>
-                    <strong class="is-opensans-bold">Peter Wise</strong>
-                    <br>
-                    Owner of Square Candy Design
-                  </p>
-                </div>
-              </div>
-              <div class="media-right">
-                <figure class=" image ">
-                  <img loading="lazy" src="/assets/home/square.png" alt="" />
-                </figure>
-              </div>
-            </article>
-          </blockquote>
-        </div>
-      </div>
+  <!-- 8. AI band -->
+  <section class="band ai c" aria-labelledby="ai-h">
+    <div class="w">
+      <h2 class="h-s" id="ai-h">AI is creating more fraud.<br><span class="hl">Our 10 years of experience keeps you one step ahead of it.</span></h2>
+      <p>Since being created as a Master’s research project at La Sapienza, Rome, we have had 10 years of feedback from our customers about what matters to them. Each conversation resulted in an updated API more powerful and more useful.</p>
     </div>
   </section>
 
-  <section id="benefit2" class="section" style="padding-top: 9em;">
-    <div class="container">
-      <div class="columns">
-        <div class="first-col column pb-5" style="background-size: 100% 100%; background-position: 0px 0px; background-image: linear-gradient(200deg, #FEF9EF 0%, #FFD44A 60%); border-radius: 2em;">
-          <div style="margin-bottom: -6em; transform: translateY(-50%);" class="has-text-centered">
-            <img width="245" src="/assets/home/nopuzzle.webp" loading="lazy" alt="No puzzle illustration" />
-          </div>
-          <div class="block p-4">
-            <h2 class="block has-text-black">Prevent spam attacks without sacrificing accessibility</h2>
-            <p class="copy">Say <span class="is-opensans-bold copy">goodbye to puzzles</span> and UX roadblocks which negatively <span class="is-opensans-bold">affect your conversions</span>. Oopspam is your server-side solution.</p>
-          </div>
-        </div>
-        <div class="second-col column is-1"></div>
-        <div class="third-col column pb-5" style="background-size: 100% 100%; background-position: 0px 0px; background-image: linear-gradient(200deg, #FEF9EF 0%, #FFD44A 60%); border-radius: 2em;">
-          <div style="transform: translateY(-50%);" class="has-text-centered">
-            <img src="/assets/home/Opportunities.webp" loading="lazy" alt="Space illustration" width="340" />
-          </div>
-          <div class="block p-4 pt-0" style="margin-top: -5em;">
-            <h2 class="block has-text-black">Never miss an opportunity</h2>
-            <p class="copy">Weeding out spam attacks from legit communications is timely and prone to human error. <span class="is-opensans-bold copy">Never worry again about missing legitimate inquiries.</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="reviews" class="section my-6">
-    <div class="container">
-      <div class="columns">
-        <div class="column m-2 p-5 is-flex is-flex-direction-column is-justify-content-space-between"
-          style="background-size: 100% 100%; background-position: 0px 0px; background-image: linear-gradient(0deg, #000 0%, #000 50%, #166239 100%); border-radius: 2em;">
-          <img class="" width="156" src="/assets/home/5Stars.webp" alt="5 stars"/>
-          <p style="font-size: 36px;" class="is-brico has-text-weight-bold has-text-white my-5">“Very responsive support and dev team.”</p>
-          <img width="144" class="mt-auto block pb-3" src="/assets/home/logo-judgeme-White.svg" alt="Judge.me logo"/>
-        </div>
-        <div class="column m-2 p-5 is-flex is-flex-direction-column is-justify-content-space-between"
-          style="background-size: 100% 100%; background-position: 0px 0px; background-image: linear-gradient(0deg, #000 0%, #000 50%, #166239 100%); border-radius: 2em;">
-          <img class="" width="156" src="/assets/home/5Stars.webp" alt="5 stars"/>
-          <p style="font-size: 30px;" class="is-brico has-text-weight-bold has-text-white my-5">“We strongly recommend Oopspam for anyone who values their time and resources.”</p>
-          <img loading="lazy" width="146" class="mt-auto block" src="/assets/home/logo_nilead_white.webp" alt="Nilead logo"/>
-        </div>
-        <div class="column m-2 p-5 is-flex is-flex-direction-column is-justify-content-space-between"
-          style="background-size: 100% 100%; background-position: 0px 0px; background-image: linear-gradient(0deg, #000 0%, #000 50%, #166239 100%); border-radius: 2em;">
-          <img loading="lazy" class="" width="156" src="/assets/home/5Stars.webp" alt="5 stars"/>
-          <p style="font-size: 32px;" class="is-brico has-text-weight-bold has-text-white my-5">“All the spam emails getting through reCAPTCHA and CAPTCHA have now stopped.”</p>
-          <img loading="lazy" width="97" class="mt-auto block" src="/assets/home/Nahnu-Fitness-Logo.webp" alt="Nahnu logo"/>
-        </div>
-      </div>
-      <div class="container pt-5">
-        <div class="columns is-vcentered is-centered">
-          <div class="column is-half has-text-centered">
-            <div class="content">
-              <a class="button has-text-black is-medium is-default is-rounded button-has-shadow copy is-opensans-semibold" style="background-color: #fcdd56; border-color: black;" href="#pricing">
-                See our plans →
-              </a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- 9. Pricing (shared: templates/partials/pricing.njk) -->
   
 
-  <section class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-       
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/BlockMaliciousGraphic.webp" width="366" alt=""
-            >
-        </div>
-        <div class="column">
-          <h2 class="has-text-black">
-            Block millions of malicious emails and IPs
-          </h2>
-          <div class=" has-text-black pt-5">
-            <p class="copy block ">Automatically detect and prevent malicious email addresses and IPs using our daily updated extensive database.</p>
-            <!-- <p class="copy block ">Block fake and malicious email addresses</p>
-            <p class="copy block ">Block malicious IPs</p> -->
-            <p class="  copy "><img loading="lazy" class="mr-2" alt="" src="/assets/BlackCheck.svg" width="15" height="14"/> Block fake and malicious email addresses</p> <br>
-            <p class="  copy"><img loading="lazy" class="mr-2" alt="" src="/assets/BlackCheck.svg" width="15" height="14"/> Block malicious IPs</p>
-
-          </div>
-          
-          <blockquote class="quote p-4 has-text-black  mt-5" style="border:solid;border-radius: 1em;border-width: 2px;">
-            “It catches spam like a champ, way better than most others I’ve tried.” <br>
-            <article class="media pt-3 is-align-items-center">
-              <div class="media-left">
-                <figure class=" image is-48x48 ">
-                  <img loading="lazy" src="/assets/home/eric.webp" alt="" />
-                </figure>
-              </div>
-              <div class="media-content">
-                <div class="content">
-                  <p>
-                    <strong class="is-opensans-bold">Eric Husted</strong>
-                    <br>
-                    Director of Creative Services
-                  </p>
-                </div>
-              </div>
-              <div class="media-right">
-                <figure class=" image ">
-                  <img loading="lazy" src="/assets/home/ERI_logo.webp" width="82" alt="" />
-                </figure>
-              </div>
-            </article>
-          </blockquote>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="target" class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column">
-          <h2 class="has-text-black">
-            Receive messages only from your target audience
-          </h2>
-          <div class="copy has-text-black pt-5">Quickly block countries or stop messages in other languages to focus on your relevant market.</div>
-         
-          <blockquote class="quote p-4 has-text-black  mt-5" style="border:solid;border-radius: 1em;border-width: 2px;">
-            “It’s eliminated all spam, and even the need for CAPTCHA.” <br>
-         
-            <article class="media pt-3 is-align-items-center">
-              <div class="media-left">
-                <figure class=" image is-48x48 ">
-                  <img loading="lazy" src="/assets/home/websoplus.png" alt="" />
-                </figure>
-              </div>
-              <div class="media-content">
-                <div class="content">
-                  <p>
-                    by
-                    <a href="https://wordpress.org/support/topic/very-solid-spam-control/"> websolplus</a>
-                  </p>
-                </div>
-              </div>
-            </article>
-          </blockquote>
-        </div>
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/ReceiveMessagesGraphic.webp" width="500" alt="" />
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section my-6">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-       
-        <div class="column has-text-centered">
-          <img loading="lazy" src="/assets/home/OutOfBox.webp" width="366" alt="">
-        </div>
-        <div class="column">
-          <h2 class="has-text-black">
-            Start in minutes
-          </h2>
-          <div class=" has-text-black pt-5">
-            <p class="copy block ">Works out of box with options to customize if you choose.</p>
-
-          </div>
-          
-          <blockquote class="quote p-4 has-text-black  mt-5" style="border:solid;border-radius: 1em;border-width: 2px;">
-            “Setup is a quick minute or so per website and you’re good to go. Consider the time you need to setup something like Cloudflare Turnstile or Google captcha, and with these solutions you don’t even have a decent log file.” <br>
-            <article class="media pt-3 is-align-items-center">
-              <div class="media-left">
-                <figure class=" image is-48x48 ">
-                  <img loading="lazy" src="/assets/home/keith.png" alt="" />
-                </figure>
-              </div>
-              <div class="media-content">
-                <div class="content">
-                  <p>
-                    <strong class="is-opensans-bold">Keith Schorah</strong>
-                  </p>
-                </div>
-              </div>
-              <div class="media-right">
-                <figure class=" image ">
-                  <img loading="lazy" src="/assets/home/logo-webmatic-licht.webp" width="82" alt="" />
-                </figure>
-              </div>
-            </article>
-          </blockquote>
-
-          <div class="container pt-5">
-            <div class="columns ">
-              <div class="column is-half">
-                <div class="content">
-                    <a  class="button has-text-black is-medium is-default is-rounded button-has-shadow copy is-opensans-semibold" style="background-color: #fcdd56; border-color: black;"
-                      href="#pricing">
-                      Start now for free →
-                    </a>
-                  </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-
-   <!-- Pricing (shared: templates/partials/pricing.njk) -->
-  
 
 
 
@@ -701,16 +376,17 @@
     #pricing a:not(.pr-btn):hover { text-decoration-thickness: 2px; }
     #pricing :focus-visible { outline: 3px solid #000; outline-offset: 3px; border-radius: 4px; }
     #pricing .pr-wrap { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
-    #pricing .pr-title { margin: 0 0 1.25rem; color: var(--ink); max-width: 14ch; text-wrap: balance; letter-spacing: -0.01em; }
+    #pricing .pr-title { margin: 0 0 1.25rem; color: var(--ink); max-width: none; text-wrap: balance; letter-spacing: -0.01em; }
     #pricing h1.pr-title { max-width: 20ch; }
+    #pricing h3.pr-title { font-size: 52px !important; line-height: 58px !important; }
     #pricing .pr-sub { margin: 0; max-width: 40rem; }
 
     /* The card: input on paper, answer on yellow */
     #pricing .pr-rate { margin-top: 2rem; border: 1px solid #000; border-radius: 14px; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); overflow: hidden; background: #fff; }
     #pricing .pr-in { padding: 2rem; }
     #pricing .pr-out { padding: 2rem; background: var(--yellow); border-left: 1px solid #000; display: flex; flex-direction: column; gap: .75rem; }
-    #pricing .billing { display: inline-flex; border: 1px solid #000; border-radius: 999px; padding: 3px; gap: 2px; }
-    #pricing .billing button { min-height: 40px; padding: 0 1rem; border: 0; border-radius: 999px; background: transparent; font: 15px 'Open Sans SemiBold', sans-serif; cursor: pointer; color: #000; }
+    #pricing .billing { display: inline-flex; border: 1px solid #000; border-radius: 999px; padding: 2px; gap: 2px; }
+    #pricing .billing button { min-height: 28px; padding: 0 .75rem; border: 0; border-radius: 999px; background: transparent; font: 12px 'Open Sans SemiBold', sans-serif; cursor: pointer; color: #000; }
     #pricing .billing button[aria-pressed="true"] { background: #000; color: #fff; }
     #pricing .vol-label { display: block; margin-top: 2rem; font-family: 'Open Sans SemiBold', sans-serif; color: #000; }
     #pricing .vol-value { font-family: 'Bricolage Grotesque', sans-serif; font-size: 44px; line-height: 50px; margin-top: .25rem; font-variant-numeric: tabular-nums; color: #000; }
@@ -732,6 +408,9 @@
     #pricing .pr-btn:active { transform: translateY(0); }
     #pricing .pr-arr { margin-left: .4rem; flex: none; transition: transform .2s cubic-bezier(.16,1,.3,1); }
     #pricing .pr-btn:hover .pr-arr { transform: translateX(3px); }
+    #pricing #plan-cta { border-radius: 999px; min-height: 54px; padding: 0 1.75rem; font-size: 18px; box-shadow: 4px 5px 0 #fff; }
+    #pricing #plan-cta:hover { box-shadow: 5px 6px 0 #fff; }
+    #pricing #plan-cta .pr-arr { margin-left: .75rem; }
     #pricing .pr-more { font-size: 15px; }
 
     /* Compare plans: a printed table */
@@ -777,7 +456,8 @@
       #pricing .pr-in, #pricing .pr-out { padding: 1.5rem; }
       #pricing .amount { font-size: 44px; line-height: 50px; }
       #pricing .vol-value { font-size: 36px; line-height: 42px; }
-      #pricing .billing button { padding: 0 .8rem; font-size: 14px; }
+      #pricing .billing button { padding: 0 .65rem; font-size: 12px; }
+      #pricing h3.pr-title { font-size: 36px !important; line-height: 42px !important; }
       #pricing .pr-compare { padding-top: 4.5rem; }
       #pricing .pr-compare h2 { font-size: 36px !important; line-height: 42px !important; }
       #pricing .compare-table { min-width: 760px; font-size: 15px; line-height: 22px; }
@@ -812,7 +492,7 @@
             <p class="plan-scope" id="plan-scope" data-short="checks" data-scope="unlimited websites">25,000 checks a month · <b>unlimited websites</b></p>
             <p class="billing-note" id="billing-note">$230 billed once a year. <b>You save $46.</b></p>
           </div>
-          <a class="pr-btn" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start with Starter<svg class="pr-arr" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M2 8h11M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+          <a class="pr-btn" id="plan-cta" href="https://app.oopspam.com/Identity/Account/Register">Start for Free<svg class="pr-arr" width="34" height="16" viewBox="0 0 34 16" aria-hidden="true" focusable="false"><path d="M1 8h30M24.5 1.5L31 8l-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
           <a class="pr-more" href="/pricing">Compare all plans</a>
         </div>
       </div>
@@ -831,7 +511,7 @@
       { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8 },
       { checks: '1,000,000+', name: 'Enterprise', enterprise: true }
     ];
-    var ARROW = "<svg class=\"pr-arr\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
+    var ARROW = "<svg class=\"pr-arr\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", LONG_ARROW = "<svg class=\"pr-arr\" width=\"34\" height=\"16\" viewBox=\"0 0 34 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 8h30M24.5 1.5L31 8l-6.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
     var vol = document.getElementById('vol');
     if (!vol) return;
     var billing = 'yearly';
@@ -854,7 +534,7 @@
         // Above the Scale plan: custom pricing, talk to us
         document.getElementById('plan-price').textContent = 'Custom';
         document.getElementById('billing-note').textContent = 'Volume pricing, custom limits and dedicated support.';
-        cta.innerHTML = 'Reach out' + ARROW;
+        cta.innerHTML = 'Reach out' + LONG_ARROW;
         cta.href = 'mailto:contact@oopspam.com?subject=Enterprise%20plan';
         return;
       }
@@ -864,7 +544,7 @@
       document.getElementById('billing-note').innerHTML = t.monthly === 0 ? 'Free forever. No credit card needed.'
         : billing === 'yearly' ? fmt(t.monthly * 10) + ' billed once a year. <b>You save ' + fmt(t.monthly * 2) + '.</b>'
         : 'Billed monthly. Pay yearly to get 2 months free.';
-      cta.innerHTML = (t.monthly === 0 ? 'Start free' : 'Start with ' + t.name) + ARROW;
+      cta.innerHTML = 'Start for Free' + LONG_ARROW;
     };
     vol.addEventListener('input', render);
     document.querySelectorAll('#pricing .billing button').forEach(function (b) {
@@ -878,149 +558,188 @@
   })();
   </script>
 
-
-  <section id="support" class="section pb-0 has-background-white" >
-    <h3 class="has-text-centered content has-text-black mb-0">We’re here for you 24/7 with world-class customer support.</h3>
-    <div class="block pt-0 mt-0 mb-5"><p class="pt-2 mt-0 quote has-text-centered">We can’t do it without our wonderful customers!</p></div>
-    <div class="is-flex m-0 is-fullhd">
-     
-      <div class="columns  pb-0 mb-0">
-
-      <div class="column ">
-        <div class="columns">
-          <div class="column is-flex is-flex-direction-column">
-            <div class="review copy">“…any time I have any sort of issue, the <strong class="has-text-black">response time from the oops team is immediate</strong> and they always fix the problem or answer my questions.” @winter1</div>
-            <div class="review copy">“<strong class="has-text-black">Customer support great</strong> as well, contacted and received email back within 30 minutes on a weekend! @datacram</div>
-          </div>
-        </div>
-      </div>
-      <div class="column ">
-        <div class="columns">
-          <div class="column is-flex is-flex-direction-column">
-            <div class="review copy">This is a great plugin with a <strong class="has-text-black">very responsive and knowledgeable support team</strong>. I emailed them yesterday with a kind of obscure WooCommerce feature request and they had a fix deployed within 12 hours. @squarecandy</div>
-            <div class="review copy">…“<strong class="has-text-black">the support team was so amazing</strong>, the response time was immediate and the issue was solved instantly.” @viv18germany</div>
-          </div>
-        </div>
-      </div>
+  <div class="after-pricing c">
+    <div class="w">
+      <ul class="trust" style="margin-top: 0;">
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Privacy first product</li>
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>No card needed to start</li>
+        <li><svg width="15" height="14" viewBox="0 0 15 14" aria-hidden="true" focusable="false"><path d="M1.5 7.5l4 4L13.5 2" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Trusted by industry leaders</li>
+      </ul>
+      <img class="logos" src="/assets/home/2026/used-by-logos-clear.webp" width="934" height="84" alt="Used by Webflow, Harvard Medical School and the Better Business Bureau" loading="lazy">
     </div>
-  </div>          
+  </div>
 
+  <!-- 10. Reviews -->
+  <section class="reviews" aria-label="What customers say">
+    <div class="w">
+      <figure class="rv">
+        <img width="156" src="/assets/home/5Stars.webp" alt="5 stars" loading="lazy">
+        <p>“Very responsive support and dev team.”</p>
+        <img class="brand" width="144" src="/assets/home/logo-judgeme-White.svg" alt="Judge.me" loading="lazy">
+      </figure>
+      <figure class="rv">
+        <img width="156" src="/assets/home/5Stars.webp" alt="5 stars" loading="lazy">
+        <p>“We strongly recommend Oopspam for anyone who values their time and resources.”</p>
+        <img class="brand" width="146" src="/assets/home/logo_nilead_white.webp" alt="Nilead" loading="lazy">
+      </figure>
+      <figure class="rv">
+        <img width="156" src="/assets/home/5Stars.webp" alt="5 stars" loading="lazy">
+        <p>“All the spam emails getting through reCAPTCHA and CAPTCHA have now stopped.”</p>
+        <img class="brand" width="97" src="/assets/home/Nahnu-Fitness-Logo.webp" alt="Nahnu Fitness" loading="lazy">
+      </figure>
+    </div>
   </section>
-  <section id="enterprise" class="section py-6  has-background-white" >
-    <div class="container">
-      <div class="columns">
-        <div class="column"><img loading="lazy" src="/assets/home/stars.webp" alt="" style="width: 19%;" class="is-pulled-left" /></div>
+
+  <!-- 11. Millions -->
+  <section class="millions" id="millions" aria-labelledby="mil-h">
+    <div class="w">
+      <div class="c">
+        <h2 class="h-s" id="mil-h">Join the <mark>millions</mark> of websites<br>already using Oopspam.</h2>
+        <div class="stats">
+          <p><b>3.5M+</b><span>Protected Websites</span></p>
+          <p><b>1B+</b><span>Spam Messages Caught</span></p>
+          <p><b>350M+</b><span>Emails &amp; IPs in our Blocklist</span></p>
+        </div>
+        <a class="pill" href="https://app.oopspam.com/Identity/Account/Register">Get started →</a>
       </div>
-      
-       <div class="columns">
-        <div class="column is-1"></div>
-        <div class="column has-text-centered is-6">
+      <div class="globe-slot" aria-hidden="true"><canvas data-globe></canvas></div>
+    </div>
+  </section>
+
+  <!-- 13. Since 2017 -->
+  <section class="since" aria-labelledby="since-h">
+    <img src="/assets/home/2026/since-2017-talk.webp" width="400" height="314" alt="Onar presenting the research behind Oopspam" loading="lazy">
+    <div class="txt">
+      <h2 class="h-m" id="since-h">Adapting, tweaking, growing since 2017.</h2>
+      <p><b>Since being created as a Master’s research project at La Sapienza, Rome, we have had 10 years of feedback from our customers about what matters to them. Each conversation resulted in an updated API more powerful and more useful.</b></p>
+      <p>In our current world of endless AI projects, it is hard to know what products will still exist next year. (Not to mention which products you can trust with processing your data!) Oopspam has been around since 2017 and is trusted by industry leaders. You can trust we will be there for you in the future. Bootstrap-built, we maintain being an independently run business without the pressure of investors pressuring a shift in values. We will continue to adapt our product to keep the world wide web a safer place for all, one API call at a time.</p>
+    </div>
+  </section>
+
+  <!-- 14. Read the latest -->
+  
+  <section class="latest" aria-labelledby="latest-h">
+    <div class="w">
+      <h2 class="h-l" id="latest-h">Read the latest</h2>
+      <div class="posts">
         
-          <div class="is-flex is-flex-direction-column has-text-left is-justify-content-center is-align-items-flex-start">
-            <p class="has-text-white is-brico" style="font-size: 24px;">Cutting edge spam protection for</p>
-            <h2 class="has-text-white is-brico enterprise-title">Enterprise</h2>
-            <p class="has-text-white is-opensans-regular copy pt-5" >Join industry leaders already using Oopspam.</p>
-            <a href="mailto:contact@oopspam.com" style="border-radius: 2em;" class="mt-5 has-text-black button copy has-text-weight-bold">Get in touch</a> 
-        </div>
-        </div>
-    
-        <div class="column has-text-centered">
-          <div class=" is-flex is-flex-direction-row  is-justify-content-center is-align-items-center">
-             <img alt="" loading="lazy" class="has-text-white " src="/assets/home/dimond.webp" />
-            </div>
-        </div>
-       </div>
-      </div>
-  </section>
-  <!-- FAQ -->
-  <section id="faq" class="section">
-    <div class="container">
-      <div class="columns">
-        <div class="column is-10 is-offset-2">
-          <div class="content has-text-left subtitle">
-            <h3 class="has-text-black">Frequently Asked Questions</h3>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                How many API calls do I need? 🤔
-              </summary>
-              <p>1 API call = 1 spam check</p>
-              <p>When someone submits a form on your website, that counts as one API call. For example:</p>
-                <ul>
-                  <li>The Freelance plan (100,000 API calls) typically covers ~100 websites</li>
-                  <li>Average website gets 20-50 form submissions daily</li>
-                  <li>WordPress users: count your monthly form submissions across all sites  </li>
-                </ul> 
-            </details>
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                Are the API calls per month or per year?
-              </summary>
-              <p>
-                The API call limit in each plan is monthly.
-              </p>
-            </details>
-            
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                Is a request to the Oopspam API logged?
-              </summary>
-              <p>
-                Not by default, but you can enable it. For API users, add the "logIt" parameter to a request body. Learn more about this <a href="https://www.oopspam.com/docs/#spam-detection">here</a>.
-              </p>
-            </details>
-
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                Is Oopspam GDPR compliant?
-              </summary>
-              <p>
-                Oopspam itself as an API is GDPR compliant. It does not store any data, so there is no data to identify or track a user. Read more in the <a href="gdpr">GDPR Notice</a> and <a href="dpa">Data Processing Agreement</a>.
-              </p>
-            </details>
-
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                Do you have a WordPress plugin?
-              </summary>
-              <p>
-                Yes! Here you go: <a href="https://wordpress.org/plugins/oopspam-anti-spam/">Oopspam WordPress plugin</a>.
-              </p>
-            </details>
-
-            <details>
-              <summary unselectable="on" onselectstart="return false;" onmousedown="return false;" class="has-text-weight-bold not-selectable">
-                Can I use one key for multiple websites?
-              </summary>
-              <p>
-                Yes. Once you have a key, you can use it in our WordPress plugin as well as on any other platforms.
-              </p>
-            </details>
-          </div>
-        </div>
-      </div>
-    </div>
-</section>
-
-   <!-- Join to oopspam -->
-   <section id="get-started" class="section">
-    <div class="container">
-      <div class="columns is-vcentered is-centered">
-        <div class="column"></div>
-        <div class="column is-10 p-6 " style="background-color: rgb(255, 221, 87); border-radius: 2em;">
-          
-          <div class=" is-flex is-flex-direction-column is-justify-content-left is-align-content-left is-flex-wrap-wrap">
-            <p class="has-text-black is-brico has-text-weight-bold is-size-1" style=" line-height: 1.2em" >Automate your spam and abuse detection with Oopspam.</p>
-            <div class=" mt-4"><a style="border-style: solid; border-color: black;" class=" button has-text-black is-medium is-default is-rounded button-has-shadow is-size-6-mobile "
-              href="https://app.oopspam.com/Identity/Account/Register">
-              Start testing for free →
-            </a></div>
-            </div>
-        </div>
-        <div class="column"></div>
-
+        <a href="/blog/before-you-build-another-wordpress-form-plugin">
+          <div class="thumb"><img src="https://www.oopspam.com/blog/assets/posts/meta_form_plugin_lessons.png" alt="" loading="lazy"></div>
+          <time datetime="2026-12-11">11 Dec 2026</time>
+          <h3>Before You Build Another WordPress Form Plugin: 7 Lessons from 40+ Integrations</h3>
+        </a>
+        
+        <a href="/blog/how-to-add-spam-protection-to-n8n-forms">
+          <div class="thumb"><img src="https://www.oopspam.com/blog/assets/posts/meta_n8n_form_spam.jpg" alt="" loading="lazy"></div>
+          <time datetime="2026-12-01">1 Dec 2026</time>
+          <h3>How to Add Spam Protection to n8n Forms</h3>
+        </a>
+        
+        <a href="/blog/how-to-get-your-woocommerce-store-ready-for-ai-shoppers">
+          <div class="thumb"><img src="https://www.oopspam.com/blog/assets/posts/meta_woocommerce_ai_shoppers.png" alt="" loading="lazy"></div>
+          <time datetime="2026-11-18">18 Nov 2026</time>
+          <h3>How to Get Your WooCommerce Store Ready for AI Shoppers</h3>
+        </a>
+        
       </div>
     </div>
   </section>
+  
+
+  <!-- 12. Protection for the Essentials -->
+  <section id="use-case" class="section" style="background-image: linear-gradient(180deg, #E9D9C8 0%, #FEE5E5 100%);">
+    <div class="container">
+      <h2 class="h-s has-text-centered has-text-black mb-6">Protection for the Essentials</h2>
+      <div class="columns is-multiline is-centered">
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_ContactForm.svg" width="80" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Forms</p>
+          <p class="use-case-desc">Capture every legitimate lead without missed opportunities.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_SignUps.svg" width="100" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Sign Ups</p>
+          <p class="use-case-desc">Keep your platform free from fake registration and abuse.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_LiveChat.svg" width="100" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Live Chat</p>
+          <p class="use-case-desc">Block abusive messages before they reach your team.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_Reviews.svg" width="100" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Reviews and Comments</p>
+          <p class="use-case-desc">Stop manually moderating and protect your brand reputation.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_ECommerce.svg" width="104" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">E-Commerce</p>
+          <p class="use-case-desc">Stop fake orders and fake customer accounts.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_CardTesting.svg" width="110" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Card Testing</p>
+          <p class="use-case-desc">Block bots testing stolen cards at checkout, and the chargebacks that follow.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_email.svg" width="80" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Email</p>
+          <p class="use-case-desc">Keep email content spam-free.</p>
+        </div>
+        <div class="column use-case-item has-text-centered">
+          <div class="use-case-icon"><img loading="lazy" src="/assets/home/Icon_Other.svg" width="100" alt=""></div>
+          <p class="is-brico has-text-weight-bold use-case-label">Other</p>
+          <p class="use-case-desc">Protect any other text-based communication.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15. Get started -->
+  <section class="gems" aria-labelledby="go-h">
+    <div class="bcard">
+      <h2 class="h-s" id="go-h">Get started with 40 free spam checks, no credit card required.</h2>
+      <a class="arrow-link" href="https://app.oopspam.com/Identity/Account/Register"><span>Get your key</span><svg width="38" height="16" viewBox="0 0 38 16" aria-hidden="true" focusable="false"><path d="M1 8h34M28 1.5l7 6.5-7 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+  </section>
+
+  <!-- FAQ (the footer links to /#faq) -->
+  <section class="faqs" id="faq" aria-labelledby="faq-h">
+    <div class="w">
+      <h2 class="h-m" id="faq-h">Frequently asked questions</h2>
+      <div class="faq">
+        <details>
+          <summary>How many spam checks do I need?</summary>
+          <p>One spam check is one form submission, comment, sign-up or order that we check. Add up the submissions across all your websites for a month. An average website gets 20 to 50 form submissions a day, so the Freelance plan's 100,000 checks typically covers around 100 websites.</p>
+        </details>
+        <details>
+          <summary>Are the limits per month or per year?</summary>
+          <p>Per month, on every plan. If you pay yearly, you get two months free and the monthly limit stays the same.</p>
+        </details>
+        <details>
+          <summary>Do my visitors have to solve a CAPTCHA?</summary>
+          <p>No. Oopspam checks each submission on the server after it is sent, so there is no puzzle, checkbox or extra script for your visitors.</p>
+        </details>
+        <details>
+          <summary>Do you store the submissions you check?</summary>
+          <p>Not by default. We check each submission in memory and send back a spam score. If you switch logging on, logs are stored in the EU (Frankfurt) for your plan's retention period, and you can delete them at any time. See our <a href="/security#retention">security page</a> for details.</p>
+        </details>
+        <details>
+          <summary>Is Oopspam GDPR compliant?</summary>
+          <p>Yes. Our <a href="/dpa">Data Processing Agreement</a> applies to every account, including free ones, and includes the EU Standard Contractual Clauses. Requests from the EU are normally served in Frankfurt. Read more on our <a href="/gdpr">GDPR page</a>.</p>
+        </details>
+        <details>
+          <summary>Do you have a WordPress plugin?</summary>
+          <p>Yes. The <a href="https://wordpress.org/plugins/oopspam-anti-spam/">Oopspam Anti-Spam plugin</a> works with WooCommerce and over 40 form and membership plugins. See <a href="/wordpress">all supported plugins</a>.</p>
+        </details>
+        <details>
+          <summary>Can I use one key for multiple websites?</summary>
+          <p>Yes. Every plan covers unlimited websites, so you can use the same key in our WordPress plugin, our integrations and your own code.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
     <!-- Contact form -->
   <section id="contact" class="section" style="padding-top:6em; padding-bottom:5em;">
     <div class="container">
@@ -1035,13 +754,13 @@
                 <div class="column">
                     <div class="name">
                         <label for="name_input">Full Name</label>
-                        <input type="text" placeholder="Fred Armisen" name="name" id="name_input" required>
+                        <input type="text" placeholder="Your name" name="name" id="name_input" required>
                     </div>
                 </div>
                 <div class="column">
                     <div class="email">
                         <label for="email_input">Email Address</label>
-                        <input type="email" placeholder="fred@mail.com" name="email" id="email_input" required>
+                        <input type="email" placeholder="you@example.com" name="email" id="email_input" required>
                     </div>
                 </div>
             </div>
@@ -1062,7 +781,8 @@
         </div>
       </div>
     </div>
-  </section></main>
+  </section>
+</main>
   <footer class="footer has-background-black site-footer">
   <style>
     .site-footer { padding: 3.5rem 1.5rem 2.5rem; }
@@ -1170,6 +890,8 @@
     </div>
   <script async defer src="https://scripts.withcabin.com/hello.js"></script>
 <script async src="/scripts/app.min.js"></script>
+  <script src="/scripts/globe.js" defer></script>
+  <script src="/scripts/flow.js" defer></script>
 </div>
 <script type="application/ld+json">
 {
@@ -1178,26 +900,34 @@
   "mainEntity": [
     {
       "@type": "Question",
-      "name": "How many API calls do I need? 🤔",
+      "name": "How many spam checks do I need?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "1 API call = 1 spam check When someone submits a form on your website, that counts as one API call. For example: The Freelance plan (100,000 API calls) typically covers ~100 websites Average website gets 20-50 form submissions daily WordPress users: count your monthly form submissions across all sites"
+        "text": "One spam check is one form submission, comment, sign-up or order that we check. Add up the submissions across all your websites for a month. An average website gets 20 to 50 form submissions a day, so the Freelance plan's 100,000 checks typically covers around 100 websites."
       }
     },
     {
       "@type": "Question",
-      "name": "Are the API calls per month or per year?",
+      "name": "Are the limits per month or per year?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The API call limit in each plan is monthly."
+        "text": "Per month, on every plan. If you pay yearly, you get two months free and the monthly limit stays the same."
       }
     },
     {
       "@type": "Question",
-      "name": "Is a request to the Oopspam API logged?",
+      "name": "Do my visitors have to solve a CAPTCHA?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Not by default, but you can enable it. For API users, add the \"logIt\" parameter to a request body. Learn more about this here ."
+        "text": "No. Oopspam checks each submission on the server after it is sent, so there is no puzzle, checkbox or extra script for your visitors."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do you store the submissions you check?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not by default. We check each submission in memory and send back a spam score. If you switch logging on, logs are stored in the EU (Frankfurt) for your plan's retention period, and you can delete them at any time. See our security page for details."
       }
     },
     {
@@ -1205,7 +935,7 @@
       "name": "Is Oopspam GDPR compliant?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Oopspam itself as an API is GDPR compliant. It does not store any data, so there is no data to identify or track a user. Read more in the GDPR Notice and Data Processing Agreement ."
+        "text": "Yes. Our Data Processing Agreement applies to every account, including free ones, and includes the EU Standard Contractual Clauses. Requests from the EU are normally served in Frankfurt. Read more on our GDPR page ."
       }
     },
     {
@@ -1213,7 +943,7 @@
       "name": "Do you have a WordPress plugin?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes! Here you go: Oopspam WordPress plugin ."
+        "text": "Yes. The Oopspam Anti-Spam plugin works with WooCommerce and over 40 form and membership plugins. See all supported plugins ."
       }
     },
     {
@@ -1221,13 +951,11 @@
       "name": "Can I use one key for multiple websites?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Yes. Once you have a key, you can use it in our WordPress plugin as well as on any other platforms."
+        "text": "Yes. Every plan covers unlimited websites, so you can use the same key in our WordPress plugin, our integrations and your own code."
       }
     }
   ]
 }
 </script>
 </body>
-
-
 </html>

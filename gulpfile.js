@@ -112,6 +112,7 @@ gulp.task('build', function () {
                 integrationCategories: readJson('integrations-categories.json', {}),
                 integrationGuides: readJson('integrations-guides.json', { articles: {}, hubs: {} }),
                 listCleanup: readJson('list-cleanup.json', {}),
+                latestPosts: readJson('latest-posts.json', []),
                 // Make, n8n and Bubble landing pages (templates/platform-page.njk)
                 platforms: readJson('platforms.json', {}),
                 // Ratings and review quotes for /reviews and the form-plugin pages (built by gen/make_reviews.py)
@@ -132,6 +133,26 @@ gulp.task('build', function () {
 
 
 // Generate Sitemap.xml
+// Homepage "Read the latest": the 3 newest posts from the blog repo next to this one (../oopspam-blog).
+// Run `npx gulp blogLatest` after publishing a post; it writes data/latest-posts.json, which the build reads.
+gulp.task('blogLatest', function (done) {
+    const dir = path.join(__dirname, '..', 'oopspam-blog', '_posts');
+    if (!fs.existsSync(dir)) { console.warn('[blogLatest] ' + dir + ' not found; keeping data/latest-posts.json'); return done(); }
+    const field = (fm, key) => { const m = fm.match(new RegExp('^' + key + ':\\s*(.+)$', 'm')); return m ? m[1].trim().replace(/^["']|["']$/g, '') : ''; };
+    const posts = fs.readdirSync(dir).filter(f => /^\d{4}-\d{2}-\d{2}-.+\.(md|markdown|html)$/.test(f)).map(f => {
+        const src = fs.readFileSync(path.join(dir, f), 'utf8');
+        const fm = (src.match(/^---\n([\s\S]*?)\n---/) || [, ''])[1];
+        if (/^published:\s*false/m.test(fm)) return null;
+        const slug = field(fm, 'permalink').replace(/^\/|\/$/g, '') || f.replace(/^\d{4}-\d{2}-\d{2}-/, '').replace(/\.[a-z]+$/, '');
+        const d = new Date(f.slice(0, 10) + 'T12:00:00Z');
+        const label = d.getUTCDate() + ' ' + ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][d.getUTCMonth()] + ' ' + d.getUTCFullYear();
+        return { date: f.slice(0, 10), label: label, title: field(fm, 'title'), image: field(fm, 'image').replace(/^\//, SITE_URL + '/'), url: '/blog/' + slug };
+    }).filter(p => p && p.title).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3);
+    writeJson('latest-posts.json', posts);
+    console.log('[blogLatest] ' + posts.map(p => p.date + ' ' + p.title).join('\n             '));
+    done();
+});
+
 gulp.task('sitemap', function () {
     var sources = [
         '*.html',
