@@ -7,3 +7,7 @@ node_modules/
 .impeccable/surfaces/templates-integration-page-njk.md
 DESIGN.md
 PRODUCT.md
+data/fetch-wp-logos.sh
+data/latest-posts.json
+data/platforms.json
+data/reviews.json
