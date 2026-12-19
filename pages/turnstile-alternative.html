@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description"
@@ -24,11 +23,11 @@
   {% include "partials/headScript.njk" %}
   {% import "partials/alternative.njk" as alt %}
   {{ alt.styles() }}
+  <link rel="stylesheet" href="/styles/alt-paper.css">
 </head>
 
-<body class="alternative">
+<body class="alternative altp">
  {% include "partials/navigation.njk" %}
- <img alt="" width="100%" src="/assets/alternative/lp-top.svg"/>
   <!-- The Main (Intro) Section -->
   <section id="main" class="hero">
     <div class="hero-body">
@@ -75,8 +74,7 @@
                   <div class="column">
                     <a class="button has-text-black is-medium is-warning is-rounded is-size-6-mobile"
                       href="https://app.oopspam.com/Identity/Account/Register">
-                      Get Started for Free →
-                    </a>
+                      Get Started for Free</a>
                    <p style="padding-top: 1em;">✓ No credit card required ✓ Cancel anytime</p>
                   </div>
                  
@@ -92,17 +90,17 @@
     </div>
   </section>
 
-  {{ alt.lastUpdated("2026-10-05", "5 October 2026") }}
+  {{ alt.lastUpdated("2026-12-19", "19 December 2026") }}
 
   <!-- turnstile errors box -->
   <section id="turnstile-errors" class="section pt-0">
     <div class="container">
-      <div class="box" style="background-color:#FBFBED; border:2px solid black; box-shadow:4px 4px 0 0 #ffdd57;">
-        <h2 class="title is-4 has-text-black has-text-centered">Tired of Turnstile errors? See the alternative</h2>
-        <p class="has-text-centered">Errors like <code>110200</code>, <code>106010</code> and "token missing" come from the widget, not from your forms. Oopspam has no widget to fail: it filters on the server, so there's nothing to break.</p>
-        <p class="has-text-centered mt-4" style="display: flex; flex-direction: row; align-items: center; justify-content: center;">
-          <a class="button has-text-black is-warning is-rounded" href="#get-started">Get started free →</a>
-          <a class="ml-3" href="https://www.oopspam.com/blog/common-cloudflare-turnstile-errors-in-wordpress-forms-and-how-to-fix-them">Read the Turnstile errors guide →</a>
+      <div class="alt-banner">
+        <h2 class="title is-4 has-text-black">Tired of Turnstile errors? See the alternative</h2>
+        <p>Errors like <code>110200</code>, <code>106010</code> and "token missing" come from the widget, not from your forms. Oopspam has no widget to fail: it filters on the server, so there's nothing to break.</p>
+        <p class="alt-banner-cta">
+          <a class="button has-text-black is-warning is-rounded" href="#get-started">Get started free</a>
+          <a href="https://www.oopspam.com/blog/common-cloudflare-turnstile-errors-in-wordpress-forms-and-how-to-fix-them">Read the Turnstile errors guide →</a>
         </p>
       </div>
     </div>
@@ -117,8 +115,8 @@
             <div class="content subtitle">
               <p>Most WordPress Turnstile problems trace back to the same handful of errors:</p>
               <ul>
-                <li><strong>110200 (invalid domain / sitekey mismatch):</strong> the widget is loaded for a domain or key Cloudflare doesn't recognise.</li>
-                <li><strong>106010 (invalid or expired token):</strong> the challenge token didn't arrive in time or was used twice, often because of caching or a slow theme.</li>
+                <li><strong>110200 (domain not authorized):</strong> the widget is loaded on a domain that isn't in its Hostname Management list.</li>
+                <li><strong>106010 (not in Cloudflare's current error list):</strong> usually blocked resources, often because of caching, script optimisation or a content security policy.</li>
                 <li><strong>Missing token:</strong> a form submits without a Turnstile response, so server-side validation fails.</li>
               </ul>
               <p>They're all symptoms of the same thing: a widget that has to load, run and hand a token back before a form can be sent. Cache plugins, JavaScript optimisers, cookie banners and slow connections all get in the way.</p>
@@ -141,7 +139,7 @@
     ["Explains each block", "<span class='alt-yes'>&#10003;</span> Spam score and reasons", "<span class='alt-no'>&#10007;</span> Pass or fail"],
     ["Script added to your pages", "None", "Cloudflare's Turnstile script"]
   ] %}
-  {{ alt.comparison("Turnstile", compareRows, "5 October 2026", [
+  {{ alt.comparison("Turnstile", compareRows, "19 December 2026", [
     ["Oopspam pricing", "https://www.oopspam.com/pricing"],
     ["Cloudflare Turnstile plans", "https://developers.cloudflare.com/turnstile/plans/"]
   ]) }}
@@ -343,7 +341,7 @@
     </section>
 
   {% set faqItems = [
-    ["Is Cloudflare Turnstile free?", "<p>Yes. The free plan includes unlimited challenges, up to 20 widgets and 10 hostnames per widget. Enterprise adds more widgets and hostnames and removes Cloudflare branding, priced through Cloudflare sales (Turnstile plans, checked 5 October 2026).</p>"],
+    ["Is Cloudflare Turnstile free?", "<p>Yes. The free plan includes unlimited challenges, up to 20 widgets and 10 hostnames per widget. Enterprise adds more widgets and hostnames and removes Cloudflare branding, priced through Cloudflare sales (Turnstile plans, checked 19 December 2026).</p>"],
     ["What does Turnstile error 110200 mean?", "<p>It means the domain isn't on the widget's list of allowed hostnames, often after a domain change or on a staging site. Our <a href='https://www.oopspam.com/blog/common-cloudflare-turnstile-errors-in-wordpress-forms-and-how-to-fix-them'>Turnstile errors guide</a> covers 110200, 106010 and the rest. Oopspam has no widget or sitekey, so these errors don't apply.</p>"],
     ["Does Turnstile check what people write?", "<p>No. Turnstile checks whether a visitor looks like a bot; it doesn't read the message. That's why spam written by real people still gets through. Oopspam scores the content, email, IP, country and language of each submission.</p>"],
     ["Do I need a Cloudflare account to use Oopspam?", "<p>No. Oopspam works on any host, with or without Cloudflare.</p>"],

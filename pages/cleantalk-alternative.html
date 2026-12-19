@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Looking for a CleanTalk alternative? Oopspam runs server-side with no logs, scores every submission, and covers unlimited sites from $23/mo.">
@@ -81,6 +80,7 @@
       table.ct-table tbody td::before { content: attr(data-label); font-weight: 600; color: #5c5c5c; }
     }
   </style>
+  <link rel="stylesheet" href="/styles/alt-paper.css">
 </head>
 <style>
   #pricing table th,
@@ -92,14 +92,13 @@
 {% macro no(text="", sr="No") %}<span class="ct-no"><svg aria-hidden="true" focusable="false" height="21" viewBox="0 0 21 21" width="21" xmlns="http://www.w3.org/2000/svg"><g fill="none" fill-rule="evenodd" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" transform="translate(2 2)"><circle cx="8.5" cy="8.5" r="8"/><g transform="matrix(0 1 -1 0 17 0)"><path d="m5.5 11.5 6-6"/><path d="m5.5 5.5 6 6"/></g></g></svg>{% if text %}{{ text | safe }}{% else %}<span class="is-sr-only">{{ sr }}</span>{% endif %}</span>{% endmacro %}
 {% macro ctaRow(note=true) %}
 <div class="ct-cta-row">
-  <a class="button has-text-black is-medium is-warning is-rounded is-size-6-mobile" href="https://wordpress.org/plugins/oopspam-anti-spam/">Install the free WordPress plugin&nbsp;→</a>
-  <a class="button has-text-black is-medium is-rounded is-size-6-mobile ct-secondary" href="https://app.oopspam.com/Identity/Account/Register">Get an API key for free&nbsp;→</a>
+  <a class="button has-text-black is-medium is-warning is-rounded is-size-6-mobile" href="https://wordpress.org/plugins/oopspam-anti-spam/">Install the free WordPress plugin</a>
+  <a class="button has-text-black is-medium is-rounded is-size-6-mobile ct-secondary" href="https://app.oopspam.com/Identity/Account/Register">Get an API key for free</a>
 </div>
 {% if note %}<p class="ct-cta-note has-text-centered">Free plan: 40 checks a month, no credit card required.</p>{% endif %}
 {% endmacro %}
-<body class="alternative">
+<body class="alternative altp">
  {% include "partials/navigation.njk" %}
- <img alt="" width="100%" src="/assets/alternative/lp-top.svg"/>
 
   <!-- Hero -->
   <section id="main" class="hero">
@@ -123,7 +122,7 @@
     </div>
   </section>
 
-  {{ alt.lastUpdated("2026-10-05", "5 October 2026") }}
+  {{ alt.lastUpdated("2026-12-19", "19 December 2026") }}
 
   <!-- Comparison -->
   <section id="quick-comparison" class="section">
@@ -148,12 +147,12 @@
             <tr><th scope="row">Spam Score you can tune</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ no() }}</td></tr>
             <tr><th scope="row">Detailed spam report</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ yes() }}</td></tr>
             <tr><th scope="row">Spam filtering by country</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ yes() }}</td></tr>
-            <tr><th scope="row">Spam filtering by language</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ no() }}</td></tr>
+            <tr><th scope="row">Spam filtering by language</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ yes() }}</td></tr>
             <tr><th scope="row">Domain Reputation Check</th><td data-label="Oopspam">{{ yes() }}</td><td data-label="CleanTalk">{{ no() }}</td></tr>
           </tbody>
         </table>
       </div>
-      <p class="alt-note has-text-centered">Prices checked on 5 October 2026. Source: <a href="https://cleantalk.org/price-anti-spam" target="_blank" rel="nofollow noopener">CleanTalk pricing</a>.</p>
+      <p class="alt-note has-text-centered">Prices checked on 19 December 2026. Source: <a href="https://cleantalk.org/price-anti-spam" target="_blank" rel="nofollow noopener">CleanTalk pricing</a>.</p>
     </div>
   </section>
 
@@ -308,7 +307,7 @@
           <tr><th scope="row">Spam logs on the vendor's servers</th><td data-label="Oopspam">None by default</td><td data-label="CleanTalk">Yes, in CleanTalk's dashboard</td></tr>
         </tbody>
       </table>
-      <p class="alt-note">Prices checked on 5 October 2026. Source: <a href="https://cleantalk.org/price-anti-spam" target="_blank" rel="nofollow noopener">CleanTalk pricing</a>, <a href="/pricing">Oopspam pricing</a>.</p>
+      <p class="alt-note">Prices checked on 19 December 2026. Source: <a href="https://cleantalk.org/price-anti-spam" target="_blank" rel="nofollow noopener">CleanTalk pricing</a>, <a href="/pricing">Oopspam pricing</a>.</p>
       <div class="ct-cta-inline">
         {{ ctaRow() }}
       </div>
@@ -340,7 +339,7 @@
   {{ alt.howToSwitch("CleanTalk", "<strong>Deactivate the CleanTalk plugin</strong> once you're happy with the results.") }}
 
   {% set faqItems = [
-    ["How much does CleanTalk cost?", "<p>CleanTalk sells yearly licenses by number of websites: $12/year for one site, up to $200/year for 40 sites, plus an unlimited-sites plan at $27/month (<a href='https://cleantalk.org/price-anti-spam' rel='nofollow noopener' target='_blank'>CleanTalk pricing</a>, checked 5 October 2026). Oopspam has a free plan with 40 checks a month, and paid plans start at <strong>$23/month for 25,000 checks on unlimited websites</strong>. On one site or a few, CleanTalk is cheaper; on its unlimited plan, Oopspam is.</p>"],
+    ["How much does CleanTalk cost?", "<p>CleanTalk sells yearly licenses by number of websites: $12/year for one site, up to $200/year for 40 sites, plus an unlimited-sites plan at $27/month (<a href='https://cleantalk.org/price-anti-spam' rel='nofollow noopener' target='_blank'>CleanTalk pricing</a>, checked 19 December 2026). Oopspam has a free plan with 40 checks a month, and paid plans start at <strong>$23/month for 25,000 checks on unlimited websites</strong>. On one site or a few, CleanTalk is cheaper; on its unlimited plan, Oopspam is.</p>"],
     ["How many checks do I need?", "<p>One form submission or comment is one check. The Starter plan's 25,000 checks a month is about 830 submissions a day across all your sites, and an average site gets 20–50 a day. Add up the submissions on all your sites to pick a plan.</p>"],
     ["What happens if I use up my checks?", "<p>New checks are blocked: the API returns a 429 Too Many Requests error instead of a score. We notify you when this happens, so you can upgrade or wait. Your limit counts the checks from the last 30 days, so capacity comes back day by day. See <a href='/pricing'>pricing</a>.</p>"],
     ["Is the free plan enough to try Oopspam?", "<p>The free plan has 40 checks a month, which is enough to confirm your setup works. A busy form can use that up in a day, so to run Oopspam on live traffic, start with the Starter plan ($23/month for 25,000 checks).</p>"],

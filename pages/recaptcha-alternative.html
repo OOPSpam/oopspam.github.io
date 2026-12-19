@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Replace reCAPTCHA with invisible, server-side spam filtering. No puzzles, no Google tracking, WCAG-friendly forms. Try 40 checks free.">
@@ -24,11 +23,11 @@
   {% include "partials/headScript.njk" %}
   {% import "partials/alternative.njk" as alt %}
   {{ alt.styles() }}
+  <link rel="stylesheet" href="/styles/alt-paper.css">
 </head>
 
-<body class="alternative">
+<body class="alternative altp">
  {% include "partials/navigation.njk" %}
- <img alt="" width="100%" src="/assets/alternative/lp-top.svg"/>
   <!-- The Main (Intro) Section -->
   <section id="main" class="hero">
     <div class="hero-body">
@@ -75,8 +74,7 @@
                   <div class="column">
                     <a class="button has-text-black is-medium is-warning is-rounded is-size-6-mobile"
                       href="https://app.oopspam.com/">
-                      Get Started for Free →
-                    </a>
+                      Get Started for Free</a>
                    <p style="padding-top: 1em;">✓ No credit card required ✓ Cancel anytime</p>
                   </div>
                  
@@ -92,7 +90,7 @@
     </div>
   </section>
 
-  {{ alt.lastUpdated("2026-10-05", "5 October 2026") }}
+  {{ alt.lastUpdated("2026-12-19", "19 December 2026") }}
 
   {% set compareRows = [
     ["What visitors see", "Nothing. Checks run on your server", "v2: a checkbox and, when unsure, image puzzles. v3: no puzzle, but a badge on every page"],
@@ -103,7 +101,7 @@
     ["Explains each block", "<span class='alt-yes'>&#10003;</span> Spam score and reasons", "v3 returns a score; you decide what to do with it"],
     ["Script added to your pages", "None", "Google's reCAPTCHA script"]
   ] %}
-  {{ alt.comparison("reCAPTCHA", compareRows, "5 October 2026", [
+  {{ alt.comparison("reCAPTCHA", compareRows, "19 December 2026", [
     ["Oopspam pricing", "https://www.oopspam.com/pricing"],
     ["Google reCAPTCHA pricing", "https://cloud.google.com/security/products/recaptcha"]
   ]) }}
@@ -329,8 +327,7 @@ Works perfectly with different forms like Elementor, Formidable etc.
             <div class="content">
                 <a class="button has-text-black is-medium is-warning is-rounded is-size-7-mobile"
                   href="https://app.oopspam.com/Identity/Account/Register">
-                  Try 40 checks free →
-                </a>
+                  Try 40 checks free</a>
                 <p class="pt-3">✓ No credit card required ✓ Cancel anytime</p>
               </div>
           </div>
@@ -339,7 +336,7 @@ Works perfectly with different forms like Elementor, Formidable etc.
     </section>
 
   {% set faqItems = [
-    ["Is reCAPTCHA free?", "<p>Up to a point. reCAPTCHA is free for 10,000 assessments a month, and that limit is per Google Cloud organization, shared across all your sites. From 10,001 to 100,000 assessments it's an $8 flat monthly fee, then $1 per 1,000 (Google Cloud pricing, checked 5 October 2026).</p>"],
+    ["Is reCAPTCHA free?", "<p>Up to a point. reCAPTCHA is free for 10,000 assessments a month, and that limit is per Google Cloud organization, shared across all your sites. From 10,001 to 100,000 assessments it's an $8 flat monthly fee, then $1 per 1,000 (Google Cloud pricing, checked 19 December 2026).</p>"],
     ["What's the difference between reCAPTCHA v2 and v3?", "<p>v2 shows a checkbox and, when it's unsure, an image puzzle. v3 runs in the background and returns a score from 0.0 to 1.0 that you have to act on yourself. Both load Google's script on your pages. Our <a href='https://www.oopspam.com/blog/recaptcha-v2-vs-v3-which-is-right-for-your-website'>reCAPTCHA v2 vs v3 guide</a> goes deeper.</p>"],
     ["Will my forms need a badge or a puzzle with Oopspam?", "<p>No. Oopspam checks submissions on your server, so there is no widget, badge or challenge on your forms.</p>"],
     ["Can I keep reCAPTCHA while I test Oopspam?", "<p>Yes. Oopspam works on the server, separately from the reCAPTCHA widget, so you can run both and remove reCAPTCHA once you've seen the results.</p>"],

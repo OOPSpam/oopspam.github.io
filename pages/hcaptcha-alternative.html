@@ -4,7 +4,6 @@
   <meta charset="utf-8">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Drop hCaptcha challenges without letting spam through. Oopspam filters server-side, keeps forms accessible, and explains every block.">
@@ -23,11 +22,11 @@
   {% include "partials/headScript.njk" %}
   {% import "partials/alternative.njk" as alt %}
   {{ alt.styles() }}
+  <link rel="stylesheet" href="/styles/alt-paper.css">
 </head>
 
-<body class="alternative">
+<body class="alternative altp">
  {% include "partials/navigation.njk" %}
- <img alt="" width="100%" src="/assets/alternative/lp-top.svg"/>
   <!-- The Main (Intro) Section -->
   <section id="main" class="hero">
     <div class="hero-body">
@@ -74,8 +73,7 @@
                   <div class="column">
                     <a class="button has-text-black is-medium is-warning is-rounded is-size-6-mobile"
                       href="https://app.oopspam.com/Identity/Account/Register">
-                      Get Started for Free →
-                    </a>
+                      Get Started for Free</a>
                    <p style="padding-top: 1em;">✓ No credit card required ✓ Cancel anytime</p>
                   </div>
                  
@@ -91,7 +89,7 @@
     </div>
   </section>
 
-  {{ alt.lastUpdated("2026-10-05", "5 October 2026") }}
+  {{ alt.lastUpdated("2026-12-19", "19 December 2026") }}
 
   {% set compareRows = [
     ["What visitors see", "Nothing. Checks run on your server", "A checkbox and, when unsure, a challenge. Passive mode on Pro; fully passive (no-CAPTCHA) mode on Enterprise only"],
@@ -102,7 +100,7 @@
     ["Explains each block", "<span class='alt-yes'>&#10003;</span> Spam score and reasons", "Risk scores on Enterprise only"],
     ["Script added to your pages", "None", "hCaptcha's widget script"]
   ] %}
-  {{ alt.comparison("hCaptcha", compareRows, "5 October 2026", [
+  {{ alt.comparison("hCaptcha", compareRows, "19 December 2026", [
     ["Oopspam pricing", "https://www.oopspam.com/pricing"],
     ["hCaptcha pricing", "https://www.hcaptcha.com/pricing"]
   ]) }}
@@ -307,8 +305,7 @@
             <div class="content">
                 <a class="button has-text-black is-medium is-warning is-rounded is-size-7-mobile"
                   href="https://app.oopspam.com/Identity/Account/Register">
-                  Try 40 checks free →
-                </a>
+                  Try 40 checks free</a>
                 <p class="pt-3">✓ No credit card required ✓ Cancel anytime</p>
               </div>
           </div>
@@ -317,7 +314,7 @@
     </section>
 
   {% set faqItems = [
-    ["Is hCaptcha free?", "<p>hCaptcha's Basic plan is free. Pro costs $99/month billed yearly ($139 month to month) and includes 100,000 evaluations, then $0.99 per 1,000. Its fully passive &ldquo;no-CAPTCHA&rdquo; mode is only on Enterprise (hCaptcha pricing, checked 5 October 2026).</p>"],
+    ["Is hCaptcha free?", "<p>hCaptcha's Basic plan is free. Pro costs $99/month billed yearly ($139 month to month) and includes 100,000 evaluations, then $0.99 per 1,000. Its fully passive &ldquo;no-CAPTCHA&rdquo; mode is only on Enterprise (hCaptcha pricing, checked 19 December 2026).</p>"],
     ["Will my visitors ever see a challenge with Oopspam?", "<p>No. Oopspam scores submissions on your server, so there is nothing to solve, click or wait for.</p>"],
     ["Is Oopspam accessible?", "<p>Yes. There is no visible check, so there is nothing a screen reader or keyboard user has to get past. Your forms stay exactly as they are.</p>"],
     ["Can I keep hCaptcha while I test Oopspam?", "<p>Yes. Oopspam works on the server, separately from the hCaptcha widget, so you can run both and remove hCaptcha once you've seen the results.</p>"],

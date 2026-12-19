@@ -1,0 +1,209 @@
+/*
+  The five "alternative" pages (akismet-, cleantalk-, recaptcha-, hcaptcha-, turnstile-alternative)
+  in the paper world of /wordpress, /woocommerce, /reviews, /integrations and /compare (see styles/paper.css).
+  The pages keep their Bulma markup and copy; this sheet re-skins it. Scope: <body class="alternative altp">.
+  Loaded after the pages' own <style> blocks, so it wins at equal specificity.
+*/
+.altp {
+  --ink: #000; --yellow: #FCDD56; --yellow-pressed: #F5D03A;
+  --blush: #FEE5E5; --blush-top: #FFF4F4; --rule: #E9E4E4; --muted: #4D4D4D;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 15 12'%3E%3Cpath d='M1.5 6.5 L5.5 10 L13.5 1.8' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M8 2.5 V 13.5 M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  --minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M2.5 8 H 13.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E");
+  background: #fff;
+}
+.altp ::selection { background: var(--yellow); color: #000; }
+
+/* ---------- Layout: left-aligned, one 1200px column, generous section gaps ---------- */
+.altp main, .altp > section, .altp .section, .altp .hero, .altp #quick-comparison { background: #fff !important; }
+.altp .container { max-width: 1200px !important; padding: 0 2rem; }
+.altp .section { padding: 6rem 0 0 !important; }
+.altp .hero-body { padding: 3.5rem 0 0 !important; }
+.altp .has-text-centered { text-align: left !important; }
+.altp .is-justify-content-center, .altp .columns.is-centered { justify-content: flex-start !important; }
+.altp .column:empty { display: none; }
+.altp .column.is-2:not(:has(*)), .altp .column.is-1:not(:has(*)) { display: none; }
+.altp .my-6 { margin-top: 0 !important; margin-bottom: 0 !important; }
+.altp .content, .altp .columns { color: #000; }
+
+/* ---------- Type ---------- */
+.altp h1, .altp h1.title, .altp #main h1 {
+  font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; color: #000 !important;
+  font-size: 70px !important; line-height: 75px !important; letter-spacing: -0.01em; max-width: 15ch; margin: 0 0 1.25rem !important; text-wrap: balance;
+}
+.altp h2, .altp h2.title, .altp .title {
+  font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; color: #000 !important;
+  font-size: 44px !important; line-height: 50px !important; letter-spacing: -0.01em; text-wrap: balance; text-align: left !important;
+}
+.altp #unlimited-websites h2.more-for-less { font-size: 44px !important; line-height: 50px !important; }
+.altp h3 { font-family: 'Bricolage Grotesque', sans-serif !important; color: #000 !important; }
+.altp #main h3, .altp #main .subtitle, .altp .ct-lede, .altp #main .lead-copy {
+  font-family: 'Open Sans Regular', sans-serif !important; font-weight: 400 !important; font-size: 20px !important; line-height: 30px !important;
+  max-width: 38rem; padding-top: 0 !important; margin: 0 !important; text-align: left !important;
+}
+.altp .subtitle { font-size: 18px !important; line-height: 28px !important; color: #000 !important; }
+.altp .is-size-5 { font-size: 18px !important; line-height: 28px !important; }
+.altp .content p, .altp .content li { font-size: 17px; line-height: 27px; }
+.altp a:not(.button) { color: #000; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.altp a:not(.button):hover { text-decoration-thickness: 2px; }
+.altp .is-orange-underline { background: none !important; text-decoration: none !important; border: 0 !important; }
+.altp code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .88em; background: var(--blush); color: #000; padding: .05em .35em; border-radius: 4px; }
+
+/* ---------- Hero highlights: plain ticks instead of shadowed pills ---------- */
+.altp #main span[style*="border"], .altp .ct-chip {
+  border: 0 !important; box-shadow: none !important; background: none !important; padding: 0 !important;
+  margin: 0 1.5rem .5rem 0 !important; display: inline-flex !important; align-items: center; gap: .45rem; font-size: 16px !important; font-weight: 400 !important; color: #000 !important;
+}
+.altp #main p:has(> span[style*="border"]), .altp .ct-chips {
+  display: flex !important; flex-wrap: wrap; margin: 1.75rem 0 0 !important; padding: 1rem 0 0 !important; border-top: 1px solid #000; max-width: 46rem; list-style: none;
+}
+.altp .checkmark, .altp .ct-chip > span:first-child {
+  display: inline-block !important; width: 15px !important; height: 12px !important; margin: 0 !important; border: 0 !important; transform: none !important;
+  background: #166239 !important; -webkit-mask: var(--check) center / contain no-repeat; mask: var(--check) center / contain no-repeat;
+}
+.altp .checkmark::before, .altp .checkmark::after { display: none !important; }
+
+/* ---------- Buttons: one yellow primary, everything else a plain text link ---------- */
+.altp .button {
+  min-height: 52px; height: auto; padding: 0 1.5rem !important; border-radius: 10px !important; border: 1px solid #000 !important; box-shadow: none !important;
+  background: var(--yellow) !important; color: #000 !important; font-family: 'Open Sans Bold', sans-serif !important; font-size: 17px !important; font-weight: 400 !important;
+  transition: background-color .2s var(--ease), transform .2s var(--ease); white-space: normal; text-align: center;
+}
+.altp .button:hover { background: var(--yellow-pressed) !important; transform: translateY(-1px); }
+.altp .button:focus-visible, .altp a:focus-visible, .altp summary:focus-visible, .altp input:focus-visible { outline: 3px solid #000 !important; outline-offset: 3px; }
+.altp .button.ct-secondary, .altp .button.has-background-white, .altp .button:not(.is-warning):not(.is-default):not(.is-primary) {
+  background: transparent !important; border: 0 !important; min-height: 0; padding: 0 !important; text-decoration: underline; text-underline-offset: .25em; text-decoration-thickness: 1px;
+  font-family: 'Open Sans SemiBold', sans-serif !important;
+}
+.altp .button.ct-secondary:hover, .altp .button.has-background-white:hover, .altp .button:not(.is-warning):not(.is-default):not(.is-primary):hover { background: transparent !important; transform: none; text-decoration-thickness: 2px; }
+.altp .ct-cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; justify-content: flex-start !important; }
+.altp .ct-cta-note, .altp .button + p, .altp p.pt-3 { font-size: 15px !important; line-height: 22px; color: var(--muted) !important; text-align: left !important; }
+
+/* ---------- "Last updated" and source notes ---------- */
+.altp .alt-updated, .altp .alt-banner { text-align: left !important; font-size: 15px !important; color: var(--muted) !important; }
+.altp .alt-updated { max-width: 1200px; margin: 1.5rem auto 0 !important; padding: 0 2rem; }
+.altp .alt-banner a, .altp .alt-updated a { color: var(--muted) !important; }
+
+/* ---------- Tables: a printed spec sheet ---------- */
+.altp .alt-table-wrap, .altp .ct-table-wrap, .altp .table-container { border: 0 !important; border-radius: 0 !important; max-width: 62rem; margin: 2rem 0 0 !important; overflow: visible; }
+.altp table, .altp .table { width: 100%; max-width: 62rem; border-collapse: collapse !important; background: #fff !important; margin: 2rem 0 0; }
+.altp .alt-table-wrap table, .altp .ct-table-wrap table { margin-top: 0; }
+.altp table thead th, .altp .table thead th {
+  background: #fff !important; color: #000 !important; border: 0 !important; border-bottom: 2px solid #000 !important; padding: 1rem 1rem 1rem 0 !important;
+  font-family: 'Bricolage Grotesque', sans-serif !important; font-weight: 700 !important; font-size: 22px !important; line-height: 28px !important; text-align: left !important; vertical-align: bottom;
+}
+.altp table thead th:first-child { font-family: 'Open Sans SemiBold', sans-serif !important; font-size: 15px !important; font-weight: 400 !important; color: var(--muted) !important; }
+.altp table tbody th, .altp table td, .altp .table td, .altp .table th {
+  background: #fff !important; color: #000 !important; border: 0 !important; border-bottom: 1px solid var(--rule) !important;
+  padding: 1rem 1rem 1rem 0 !important; text-align: left !important; vertical-align: top !important; white-space: normal !important; font-size: 17px !important; line-height: 26px !important;
+}
+.altp table tbody th { font-family: 'Open Sans SemiBold', sans-serif !important; font-weight: 400 !important; }
+.altp .table.is-striped tbody tr:nth-child(even) { background: #fff !important; }
+.altp table tbody tr:hover > * { background: linear-gradient(90deg, var(--blush-top), rgba(255,244,244,.6)) !important; }
+.altp abbr { text-decoration: none; border: 0; cursor: help; }
+.altp .ct-yes, .altp .alt-yes, .altp svg[color="green"] { color: #000 !important; }
+.altp .ct-no, .altp .alt-no, .altp svg[color="red"] { color: #8a8a8a !important; }
+.altp .ct-yes, .altp .ct-no { display: inline-flex; gap: .45rem; align-items: flex-start; }
+@media (max-width: 768px) {
+  .altp table thead th { font-size: 17px !important; line-height: 22px !important; padding: .75rem .6rem .75rem 0 !important; }
+  .altp table tbody th, .altp table td, .altp .table td, .altp .table th { font-size: 15px !important; line-height: 22px !important; padding: .8rem .6rem .8rem 0 !important; }
+}
+
+/* ---------- Quotes: blush cards, no shadow ---------- */
+.altp .box { box-shadow: none !important; border: 0 !important; border-radius: 14px !important; padding: 1.5rem !important; background: linear-gradient(var(--blush-top), var(--blush)) !important; height: 100%; }
+.altp .box .media { align-items: flex-start; }
+.altp .box .media-left .image { width: 40px !important; height: 40px !important; }
+.altp .box small { font-family: 'Open Sans SemiBold', sans-serif; font-size: 15px !important; color: #000 !important; }
+.altp .box p.is-size-5 { font-size: 17px !important; line-height: 27px !important; padding-top: .5rem !important; }
+
+/* ---------- Boxed sections (pricing explainer, verdicts) become a ruled sheet ---------- */
+.altp .mgb-large { border: 0 !important; box-shadow: none !important; background: #fff !important; margin: 0 !important; border-radius: 0 !important; }
+.altp .ct-point, .altp .ct-points > * { border-top: 1px solid #000; padding-top: 1rem; }
+.altp .ct-point-title, .altp h3.ct-point-title { font-size: 22px !important; line-height: 28px !important; }
+
+/* ---------- How to switch: hairline numerals ---------- */
+.altp .alt-steps { max-width: 46rem; margin-top: 1.5rem !important; border-top: 1px solid #000; padding-top: 1.5rem !important; }
+.altp .alt-steps li { font-size: 17px; line-height: 27px; padding-bottom: 1.25rem; }
+.altp .alt-steps li::before { background: #fff !important; border: 1px solid #000 !important; color: #000 !important; font-family: 'Bricolage Grotesque', sans-serif; }
+.altp #how-to-switch .column.is-8, .altp #faq .column.is-8 { flex: none; width: 100%; max-width: 52rem; }
+
+/* ---------- FAQ: drawn plus / minus ---------- */
+.altp .alt-faq { border-top: 1px solid #000; margin-top: 1.5rem; }
+.altp .alt-faq details { border-bottom: 1px solid var(--rule) !important; padding: 0 !important; }
+.altp .alt-faq summary { padding: 1.25rem 0; font-family: 'Open Sans Bold', sans-serif !important; font-weight: 400 !important; font-size: 18px !important; color: #000 !important; }
+.altp .alt-faq summary::after { content: "" !important; flex: none; width: 16px; height: 16px; margin-top: 5px; background: #000; -webkit-mask: var(--plus) center / contain no-repeat; mask: var(--plus) center / contain no-repeat; }
+.altp .alt-faq details[open] summary::after { -webkit-mask: var(--minus) center / contain no-repeat; mask: var(--minus) center / contain no-repeat; }
+.altp .alt-faq .content { margin: 0 0 1.25rem !important; max-width: 70ch; }
+
+/* ---------- Final call to action: the ink panel ---------- */
+.altp #get-started { background: #000 !important; padding: 5.5rem 0 !important; margin-top: 6rem; }
+.altp #get-started h2, .altp #get-started .title, .altp #get-started p, .altp #get-started span, .altp #get-started small { color: #fff !important; }
+.altp #get-started h2, .altp #get-started .title { max-width: 18ch; }
+.altp #get-started .ct-cta-note, .altp #get-started p.pt-3, .altp #get-started .button + p { color: #d8d8d8 !important; }
+.altp #get-started .button.ct-secondary, .altp #get-started .button:not(.is-warning):not(.is-default):not(.is-primary) { color: #fff !important; }
+.altp #get-started a:not(.button) { color: #fff; }
+
+/* ---------- Related reading and other comparisons: ruled link lists ---------- */
+.altp #other-comparison, .altp #related { padding-bottom: 5rem !important; }
+.altp #other-comparison ul, .altp #related ul { list-style: none; margin: .75rem 0 0 !important; padding: 0; border-top: 1px solid #000; }
+.altp #other-comparison li, .altp #related li { border-bottom: 1px solid var(--rule); padding: .65rem 0; margin: 0 !important; font-size: 16px; }
+.altp #other-comparison h3, .altp #related h3, .altp .ct-more-title { font-size: 20px !important; line-height: 26px !important; margin: 0 !important; }
+
+/* ---------- Akismet slider ---------- */
+.altp .slider { accent-color: #000; }
+.altp .slidecontainer { max-width: 40rem; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 768px) {
+  .altp .container { padding: 0 1.25rem; }
+  .altp .section { padding-top: 4rem !important; }
+  .altp .hero-body { padding-top: 2rem !important; }
+  .altp h1, .altp h1.title, .altp #main h1 { font-size: 40px !important; line-height: 46px !important; }
+  .altp h2, .altp h2.title, .altp .title, .altp #unlimited-websites h2.more-for-less { font-size: 32px !important; line-height: 38px !important; }
+  .altp #main h3, .altp #main .subtitle, .altp .ct-lede, .altp #main .lead-copy { font-size: 18px !important; line-height: 28px !important; }
+  .altp .alt-updated { padding: 0 1.25rem; }
+  .altp #get-started { padding: 4rem 0 !important; margin-top: 4rem; }
+}
+@media (prefers-reduced-motion: reduce) { .altp .button { transition: none; } .altp .button:hover { transform: none; } }
+
+/* ---------- Fixes for the pages' own markup ---------- */
+.altp table, .altp .ct-table, .altp .table.is-bordered { border: 0 !important; }
+.altp .ct-yes svg, .altp .alt-yes svg { color: #000 !important; }
+.altp .ct-no svg, .altp .alt-no svg { color: #8a8a8a !important; }
+.altp .ct-chips { justify-content: flex-start !important; padding-left: 0 !important; }
+.altp .hero-body:not(:has(> .container)) { max-width: 1200px; margin: 0 auto; padding-left: 2rem !important; padding-right: 2rem !important; }
+/* CTA rows built from Bulma columns: sit side by side on the left */
+.altp #main .columns .columns, .altp #get-started .columns .columns, .altp #get-started > .container > .columns { display: flex; flex-wrap: wrap; align-items: flex-start; gap: .75rem 1.75rem; margin: 0 !important; }
+.altp #main .columns .columns > .column, .altp #get-started .columns .columns > .column { flex: none !important; width: auto !important; padding: 0 !important; }
+.altp #main .columns.pt-5 { padding-top: 0 !important; margin-top: 2rem !important; }
+/* Pricing explainer: no outer box; the verdict lines become a blush note */
+.altp #pricing, .altp #pricing .container { border: 0 !important; background: #fff !important; box-shadow: none !important; border-radius: 0 !important; }
+.altp #pricing .container { padding: 0 2rem !important; }
+.altp .ct-verdict { background: linear-gradient(var(--blush-top), var(--blush)) !important; border: 0 !important; border-radius: 14px !important; padding: 1.25rem 1.5rem !important; max-width: 62rem; }
+@media (max-width: 768px) { .altp #pricing .container, .altp .hero-body:not(:has(> .container)) { padding-left: 1.25rem !important; padding-right: 1.25rem !important; } }
+
+/* Akismet price calculator */
+.altp .calc { max-width: 46rem; border: 1px solid #000; border-radius: 14px; padding: 2rem 2.25rem !important; margin-top: 1rem; }
+.altp .calc-count { font-family: 'Bricolage Grotesque', sans-serif; font-weight: 700; font-size: 2rem !important; line-height: 1.2; margin: 0 0 1rem; }
+.altp .calc-count span { font: inherit !important; }
+.altp .slidecontainer { width: 100% !important; margin-bottom: 1.5rem; }
+.altp .calc-row { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding: .85rem 0; border-top: 1px solid #000; font-size: 1.25rem; }
+.altp .calc-row:last-of-type { border-bottom: 1px solid #000; }
+.altp .calc-name { font-weight: 700; }
+.altp #akismet { color: #555 !important; text-align: right; }
+.altp .calc-note { font-size: .9375rem !important; margin-top: 1rem; color: #333 !important; }
+@media (max-width: 768px) { .altp .calc { padding: 1.25rem !important; } .altp .calc-count { font-size: 1.5rem !important; } .altp .calc-row { font-size: 1.0625rem; } }
+.altp #unlimited-websites .columns { margin: 0 !important; }
+.altp .alt-banner { border: 1px solid #000; border-radius: 14px; padding: 2rem 2.25rem; background: #fff; }
+.altp .alt-banner .title { font-size: 1.75rem !important; line-height: 1.2 !important; margin-bottom: .75rem !important; }
+.altp .alt-banner p { max-width: 46rem; }
+.altp .alt-banner-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem 1.75rem; margin-top: 1.5rem; }
+@media (max-width: 768px) { .altp .alt-banner { padding: 1.25rem; } .altp .alt-banner .title { font-size: 1.375rem !important; } }
+.altp table tbody tr, .altp table tbody tr:nth-child(even), .altp table tbody tr th, .altp table tbody tr td { background: #fff !important; }
+@media (max-width: 768px) { .altp table.ct-table tbody tr { padding-left: 0 !important; padding-right: 0 !important; } .altp table.ct-table tbody th, .altp table.ct-table tbody td { padding-left: 0 !important; padding-right: 0 !important; } }
+.altp .alt-banner p, .altp .alt-banner a:not(.button) { font-size: 1rem !important; }
+
+/* Section illustrations: centred in their column, both axes */
+.altp .column:has(> img[src*="assets/alternative/"]) { display: flex !important; justify-content: center !important; align-items: center !important; text-align: center !important; }
+.altp .column > img[src*="assets/alternative/"] { display: block; margin: 0 auto !important; max-width: min(100%, 400px); height: auto; }
