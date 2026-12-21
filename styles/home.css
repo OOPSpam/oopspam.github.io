@@ -41,7 +41,7 @@
 
 /* 2. One product: dark band with the provided flow graphic */
 .hp .band { position: relative; color: #fff; margin-top: -2.4vw;
-  background: url('/assets/home/ProductBackground_Green.webp') top center / 100% auto no-repeat, linear-gradient(transparent 2.4vw, #000 2.4vw); }
+  background: url('/assets/home/ProductBackground_Green.webp') top center / 101% auto no-repeat, linear-gradient(transparent 2.4vw, #000 2.4vw); }
 .hp .band h2, .hp .band p { color: #fff !important; }
 .hp .band .hl { color: var(--yellow) !important; }
 .hp .one { padding: 5.5rem 0 4.5rem; }
