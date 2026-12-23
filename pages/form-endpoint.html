@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A form endpoint for static websites and HTML forms. Point your form's action at Oopspam: spam is filtered out and real submissions reach you by email or webhook. No server, no CAPTCHA.">
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:site" content="@oopspamapi" />
+  <meta property="og:url" content="https://www.oopspam.com/form-endpoint" />
+  <meta property="og:title" content="Form Endpoint with Spam Protection for Static Websites | Oopspam" />
+  <meta property="og:description" content="Point your HTML form's action at Oopspam. Spam is filtered out and real submissions reach you by email or webhook. No server, no CAPTCHA." />
+  <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+
+  <title>Form Endpoint with Spam Protection for Static Websites | Oopspam</title>
+  <link rel="canonical" href="https://www.oopspam.com/form-endpoint" />
+
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/paper.css?v=20261219">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+
+  {% include "partials/headScript.njk" %}
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type": "Question", "name": "Are there any services that can handle form submissions and provide spam protection?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Oopspam Form endpoints handle form submissions for static websites and plain HTML forms, with spam protection built in. You create an endpoint in the Oopspam dashboard and set its URL as your form's action. Each submission is checked for spam on our servers. Spam is dropped, and real submissions are sent to you by email or webhook. You don't need a server, a backend or a CAPTCHA."}},
+    {"@type": "Question", "name": "Can visitors land on my own thank-you page?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Add its URL under After submitting, send visitors to. Leave it empty to show our built-in thank-you page."}},
+    {"@type": "Question", "name": "Can someone else use my endpoint on their website?", "acceptedAnswer": {"@type": "Answer", "text": "Not if you list your domains under Only accept submissions from. Subdomains are included. Submissions from any other website are refused. You can also rotate the endpoint URL from the editor at any time."}},
+    {"@type": "Question", "name": "Are submissions stored?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default. Turn on Log submissions in your dashboard to keep them in Logs for your plan's retention period. You can delete stored data at any time."}},
+    {"@type": "Question", "name": "Does it support file uploads, JSON or AJAX?", "acceptedAnswer": {"@type": "Answer", "text": "It's built for plain HTML form posts. Text fields are supported, up to 25 fields per submission. File uploads and raw JSON bodies aren't supported, and the endpoint isn't designed as an AJAX API."}}
+  ]
+}
+  </script>
+  <style>
+    .pp .fe-code { width: 100%; max-width: 560px; }
+    .pp .fe-code .hl { background: var(--yellow); }
+    .pp .fe-hosts { margin-top: 1rem; max-width: 40rem; font-size: 16px; line-height: 24px; color: var(--muted); }
+    .pp .fe-steps { list-style: none; margin: 2.5rem 0 0; padding: 0; counter-reset: fe; display: grid; gap: 4rem; }
+    .pp .fe-step { counter-increment: fe; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.5rem 3.5rem; align-items: start; }
+    .pp .fe-step h3 { font-size: 28px; line-height: 34px; display: flex; gap: .75rem; align-items: baseline; }
+    .pp .fe-step h3::before { content: counter(fe); flex: none; width: 2.1rem; height: 2.1rem; border: 1px solid #000; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; background: var(--yellow); transform: translateY(-.15rem); }
+    .pp .fe-step p { margin-top: .9rem; }
+    .pp .fe-shot { margin: 0; border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #fff; }
+    .pp .fe-shot a { display: block; }
+    .pp .fe-shot img { display: block; width: 100%; height: auto; }
+    .pp .fe-shot figcaption { padding: .6rem 1rem; border-top: 1px solid #000; font-size: 15px; line-height: 22px; color: var(--muted); }
+    .pp .fe-thanks { margin-top: 2.5rem; max-width: 36rem; }
+    .pp .fe-rules-shot { margin-top: 2.5rem; max-width: 62rem; }
+    .pp .fe-split { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; max-width: 62rem; }
+    .pp .fe-split h3 { font-size: 24px; line-height: 30px; padding-bottom: .75rem; border-bottom: 2px solid #000; }
+    .pp .fe-list { list-style: none; margin: 0; padding: 0; }
+    .pp .fe-list li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+    .pp .fe-rules { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; max-width: 62rem; }
+    .pp .fe-rules li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
+    .pp .fe-plans { margin-top: 2rem; width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 17px; }
+    .pp .fe-plans th, .pp .fe-plans td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--rule); color: #000; }
+    .pp .fe-plans thead th { border-bottom: 2px solid #000; font-family: 'Open Sans SemiBold', sans-serif; }
+    .pp .fe-note { margin-top: 1.25rem; max-width: 46rem; }
+    @media (max-width: 1023px) {
+      .pp .fe-step, .pp .fe-split, .pp .fe-rules { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .pp .fe-step h3 { font-size: 23px; line-height: 29px; }
+    }
+  </style>
+</head>
+
+<body>
+<div class="app-container">
+  {% include "partials/navigation.njk" %}
+
+  <main class="app-content pp">
+  <section class="wrap hero fe-hero" id="main" aria-labelledby="pp-title">
+    <div class="hero-grid">
+      <div>
+        <h1 id="pp-title">Spam-free form submissions for static websites</h1>
+        <p class="lead-in">Form endpoints for HTML forms</p>
+        <p class="lede">Have a static website or a plain HTML form, and nowhere to send its submissions? Point the form's <code>action</code> at an Oopspam form endpoint. We filter out spam and send you the real submissions by email or webhook. No server, no code, no CAPTCHA.</p>
+        <p class="fe-hosts">Works wherever HTML runs: GitHub Pages, Netlify, Cloudflare Pages, Vercel, Hugo, Jekyll, Eleventy, Astro or a hand-written page.</p>
+        <div class="cta">
+          <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Create a form endpoint</a>
+          <a class="link-arrow" href="#how">See how it works</a>
+        </div>
+      </div>
+      <div class="hero-art">
+        <figure class="ix-code fe-code">
+          <figcaption>contact.html</figcaption>
+          <pre><code>&lt;form
+  action="<span class="hl">https://api.oopspam.com/v1/forms/YOUR_TOKEN</span>"
+  method="POST"&gt;
+  &lt;input type="text" name="name"&gt;
+  &lt;input type="email" name="email"&gt;
+  &lt;textarea name="message"&gt;&lt;/textarea&gt;
+  &lt;button type="submit"&gt;Send&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap block-gap" id="how" aria-labelledby="pp-how">
+    <div class="sec-head">
+      <h2 id="pp-how">Set it up in three steps</h2>
+    </div>
+    <ol class="fe-steps">
+      <li class="fe-step">
+        <div>
+          <h3>Create an endpoint</h3>
+          <p>In your Oopspam dashboard, open <strong>Form endpoints</strong> and click <strong>New endpoint</strong>. Give it a name, add the email addresses that should get submissions, and choose your spam rules. Everything can be changed later.</p>
+        </div>
+        <figure class="fe-shot">
+          <a href="/assets/form-endpoints/fe-new-top.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-new-top.webp" width="2106" height="1941" alt="The New endpoint screen in the Oopspam dashboard: endpoint name, email field name, honeypot, logging, email notifications and webhook"></a>
+        </figure>
+      </li>
+      <li class="fe-step">
+        <div>
+          <h3>Point your form at it</h3>
+          <p>Copy the endpoint's URL and set it as your form's <code>action</code>, with <code>method="POST"</code>, as in the form at the top of this page. Keep your own field names. Oopspam finds the sender's email in the <code>email</code> field, or any field with "email" in its name.</p>
+          <p>If you turned on the honeypot, also add the hidden field from the snippet in the endpoint editor.</p>
+        </div>
+        <figure class="fe-shot">
+          <a href="/assets/form-endpoints/fe-list-crop.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-list-crop.webp" width="2798" height="461" alt="The Form endpoints list in the Oopspam dashboard: endpoint name, action URL with a copy button, where real submissions go, spam rules and status"></a>
+          <figcaption>Copy the action URL from your list of endpoints</figcaption>
+        </figure>
+      </li>
+      <li class="fe-step">
+        <div>
+          <h3>Get the real submissions</h3>
+          <p>Each real submission arrives by email, with the sender's address as <strong>Reply-To</strong> so you can answer straight away. You can also send it to a webhook for Zapier, Make, n8n or your own code.</p>
+        </div>
+        <figure class="fe-shot">
+          <a href="/assets/form-endpoints/form-endpoints-email.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/form-endpoints-email.webp" width="1726" height="408" alt="A submission email from Oopspam: name, email and message, with the time, source and spam score"></a>
+        </figure>
+      </li>
+    </ol>
+  </section>
+
+  <section class="wrap block-gap" id="what-happens" aria-labelledby="pp-what">
+    <div class="sec-head">
+      <h2 id="pp-what">What happens to each submission</h2>
+      <p>Every submission is checked by the same spam detection that protects 3.5M+ websites. Then it goes one of two ways.</p>
+    </div>
+    <div class="fe-split">
+      <div>
+        <h3>Real submissions</h3>
+        <ul class="fe-list">
+          <li>Emailed to up to 5 verified recipients</li>
+          <li>Sent to your webhook as JSON, if you added one</li>
+          <li>Saved to your dashboard's Logs only if you turn logging on</li>
+          <li>The visitor lands on your thank-you page, or ours</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Spam</h3>
+        <ul class="fe-list">
+          <li>Dropped: no email, no webhook</li>
+          <li>The sender sees the same thank-you page, so spammers learn nothing</li>
+          <li>Honeypot hits and floods from one IP are dropped before the spam check, so they don't use your quota</li>
+        </ul>
+      </div>
+    </div>
+    <figure class="fe-shot fe-thanks">
+      <a href="/assets/form-endpoints/form-endpoints-thanks.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/form-endpoints-thanks.webp" width="1188" height="482" alt="The built-in thank-you page: Thanks! Your message has been sent."></a>
+      <figcaption>Our built-in thank-you page, shown when you don't set your own. Real visitors and spammers both see it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block-gap" id="rules" aria-labelledby="pp-rules">
+    <div class="sec-head">
+      <h2 id="pp-rules">Spam rules you control</h2>
+      <p>Use your account's default rules for every endpoint, or set custom rules for one form.</p>
+    </div>
+    <ul class="fe-rules">
+      <li>Block VPN, proxy and Tor</li>
+      <li>Only allow certain languages</li>
+      <li>Block data-center IPs</li>
+      <li>Only allow or block certain countries</li>
+      <li>Block disposable email addresses</li>
+      <li>Only accept submissions from your own domains</li>
+      <li>Block very short messages</li>
+      <li>Honeypot field for simple bots</li>
+    </ul>
+    <figure class="fe-shot fe-rules-shot">
+      <a href="/assets/form-endpoints/fe-new-rules.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-new-rules.webp" width="2080" height="1061" alt="Spam rules and website settings for an endpoint: account defaults or custom rules, allowed domains and the redirect after submitting"></a>
+      <figcaption>Spam rules, allowed domains and the redirect, set per endpoint</figcaption>
+    </figure>
+  </section>
+
+  <section class="wrap block-gap" id="plans" aria-labelledby="pp-plans">
+    <div class="sec-head">
+      <h2 id="pp-plans">Included in every paid plan</h2>
+      <p>Form endpoints come with Starter and higher. Each submission that reaches the spam check uses one spam check from your plan.</p>
+    </div>
+    <table class="fe-plans">
+      <thead><tr><th scope="col">Plan</th><th scope="col">Form endpoints</th></tr></thead>
+      <tbody>
+        <tr><td>Starter</td><td>10</td></tr>
+        <tr><td>Freelance</td><td>50</td></tr>
+        <tr><td>Agency</td><td>120</td></tr>
+        <tr><td>Scale</td><td>Unlimited</td></tr>
+      </tbody>
+    </table>
+    <p class="fe-note">See <a href="/pricing">pricing</a> for the number of spam checks in each plan.</p>
+  </section>
+
+  <section class="wrap block-gap" id="faq" aria-labelledby="pp-faq">
+    <h2 id="pp-faq">Frequently Asked <span class="hl">Questions</span> (FAQ)</h2>
+    <div class="faq">
+      <details open>
+        <summary>Are there any services that can handle form submissions and provide spam protection?</summary>
+        <p>Yes. Oopspam Form endpoints handle form submissions for static websites and plain HTML forms, with spam protection built in. You create an endpoint in the Oopspam dashboard and set its URL as your form's action. Each submission is checked for spam on our servers. Spam is dropped, and real submissions are sent to you by email or webhook. You don't need a server, a backend or a CAPTCHA.</p>
+      </details>
+      <details>
+        <summary>Can visitors land on my own thank-you page?</summary>
+        <p>Yes. Add its URL under <strong>After submitting, send visitors to</strong>. Leave it empty to show our built-in thank-you page.</p>
+      </details>
+      <details>
+        <summary>Can someone else use my endpoint on their website?</summary>
+        <p>Not if you list your domains under <strong>Only accept submissions from</strong>. Subdomains are included. Submissions from any other website are refused. You can also rotate the endpoint URL from the editor at any time.</p>
+      </details>
+      <details>
+        <summary>Are submissions stored?</summary>
+        <p>Not by default. Turn on <strong>Log submissions in your dashboard</strong> to keep them in Logs for your plan's retention period. You can delete stored data at any time. See our <a href="/gdpr">GDPR notice</a>.</p>
+      </details>
+      <details>
+        <summary>Does it support file uploads, JSON or AJAX?</summary>
+        <p>It's built for plain HTML form posts. Text fields are supported, up to 25 fields per submission. File uploads and raw JSON bodies aren't supported, and the endpoint isn't designed as an AJAX API.</p>
+      </details>
+      <details>
+        <summary>I use WordPress or a form builder. Is this for me?</summary>
+        <p>Probably not. If your site runs WordPress, the <a href="/wordpress">Oopspam WordPress plugin</a> protects the forms you already have. For other platforms, see our <a href="/integrations/">integrations</a> or the <a href="/spam-detection-api">spam detection API</a>.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="close" id="get-started" aria-labelledby="pp-close">
+    <div class="wrap">
+      <h2 id="pp-close">Give your HTML form somewhere to send, minus the spam.</h2>
+      <div class="cta">
+        <a class="btn" href="https://app.oopspam.com/Identity/Account/Register">Create a form endpoint</a>
+      </div>
+    </div>
+  </section>
+
+  {% include "partials/contact.njk" %}
+  </main>
+
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
+</div>
+</body>
+</html>
