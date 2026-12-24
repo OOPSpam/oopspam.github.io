@@ -811,11 +811,11 @@
   (function () {
     // Pricing: volume slider + billing toggle
     var tiers = [
-      { checks: '40', name: 'Free', monthly: 0, yearly: 0 },
-      { checks: '25,000', name: 'Starter', monthly: 23, yearly: 19.17 },
-      { checks: '100,000', name: 'Freelance', monthly: 49, yearly: 40.83 },
-      { checks: '300,000', name: 'Agency', monthly: 69, yearly: 57.5 },
-      { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8 },
+      { checks: '40', name: 'Free', monthly: 0, yearly: 0, endpoints: 'Form endpoints start with Starter' },
+      { checks: '25,000', name: 'Starter', monthly: 23, yearly: 19.17, endpoints: '15 form endpoints' },
+      { checks: '100,000', name: 'Freelance', monthly: 49, yearly: 40.83, endpoints: '50 form endpoints' },
+      { checks: '300,000', name: 'Agency', monthly: 69, yearly: 57.5, endpoints: '120 form endpoints' },
+      { checks: '1,000,000', name: 'Scale', monthly: 259, yearly: 215.8, endpoints: 'Unlimited form endpoints' },
       { checks: '1,000,000+', name: 'Enterprise', enterprise: true }
     ];
     var ARROW = "<svg class=\"pr-arr\" width=\"16\" height=\"16\" viewBox=\"0 0 16 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M2 8h11M9 4l4 4-4 4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>", LONG_ARROW = "<svg class=\"pr-arr\" width=\"34\" height=\"16\" viewBox=\"0 0 34 16\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M1 8h30M24.5 1.5L31 8l-6.5 6.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/></svg>";
@@ -830,7 +830,8 @@
       document.getElementById('vol-value').textContent = t.checks;
       document.getElementById('plan-name').textContent = t.name;
       var scope = document.getElementById('plan-scope');
-      scope.innerHTML = t.checks + ' ' + scope.dataset.short + ' a month' + (scope.dataset.scope ? ' · <b>' + scope.dataset.scope + '</b>' : '');
+      var extra = scope.dataset.endpoints ? (t.endpoints || '') : scope.dataset.scope;
+      scope.innerHTML = t.checks + ' ' + scope.dataset.short + ' a month' + (extra ? ' · <b>' + extra + '</b>' : '');
       document.querySelectorAll('#compare-plans .price-row td').forEach(function (td) {
         var m = +td.dataset.m, y = +td.dataset.y;
         td.innerHTML = '<b>' + fmt(billing === 'yearly' ? y : m) + '</b> /mo<small>' + (billing === 'yearly' ? fmt(m * 10) + ' billed yearly' : 'billed monthly') + '</small>';

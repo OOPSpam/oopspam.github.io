@@ -41,32 +41,80 @@
     .pp .fe-code { width: 100%; max-width: 560px; }
     .pp .fe-code .hl { background: var(--yellow); }
     .pp .fe-hosts { margin-top: 1rem; max-width: 40rem; font-size: 16px; line-height: 24px; color: var(--muted); }
-    .pp .fe-steps { list-style: none; margin: 2.5rem 0 0; padding: 0; counter-reset: fe; display: grid; gap: 4rem; }
-    .pp .fe-step { counter-increment: fe; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: 1.5rem 3.5rem; align-items: start; }
-    .pp .fe-step h3 { font-size: 28px; line-height: 34px; display: flex; gap: .75rem; align-items: baseline; }
-    .pp .fe-step h3::before { content: counter(fe); flex: none; width: 2.1rem; height: 2.1rem; border: 1px solid #000; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 18px; line-height: 1; background: var(--yellow); transform: translateY(-.15rem); }
-    .pp .fe-step p { margin-top: .9rem; }
+    .pp .fe-sb { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.5rem 1.5rem; }
+    .pp .fe-sb-frame { position: relative; height: 250px; box-sizing: border-box; border: 2px solid var(--rule); border-radius: 14px; padding: 1.25rem; background: #fff; overflow: hidden; }
+    .pp .fe-sb-frame.f1 { display: flex; flex-direction: column; gap: 1.25rem; animation: feF1 9s infinite; }
+    .pp .fe-sb-frame.f2 { display: flex; align-items: center; animation: feF2 9s infinite; }
+    .pp .fe-sb-frame.f3 { display: flex; flex-direction: column; gap: .75rem; animation: feF3 9s infinite; }
+    .pp .fe-sb-btn { align-self: flex-start; font: 14px/20px 'Open Sans SemiBold', sans-serif; background: var(--yellow); border: 1px solid #000; border-radius: 10px; padding: .45rem 1rem; animation: feBtn 9s infinite; }
+    .pp .fe-sb-card { border: 1px solid #000; border-radius: 10px; padding: .75rem .9rem; display: flex; flex-direction: column; gap: .5rem; font-size: 14px; line-height: 20px; animation: feNew 9s infinite; }
+    .pp .fe-sb-mono, .pp .fe-sb-code pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .pp .fe-sb-url { align-self: flex-start; background: var(--yellow); padding: 1px 6px; border-radius: 4px; line-height: 20px; }
+    .pp .fe-sb-code { position: relative; }
+    .pp .fe-sb-code pre { margin: 0; padding: 0; background: none; color: #000; line-height: 24px; white-space: pre; overflow: visible; }
+    .pp .fe-sb-slot { display: inline-block; min-width: 9.5em; border-bottom: 1px dashed #000; background: var(--yellow); animation: feSlot 9s infinite; }
+    .pp .fe-sb-chip { position: absolute; left: calc(5.4em - 5px); top: -50px; background: var(--yellow); border: 1px solid #000; border-radius: 4px; padding: 0 4px; line-height: 22px; opacity: 0; animation: feChip 9s infinite; }
+    .pp .fe-sb-cur { position: absolute; left: 13.5em; top: -42px; opacity: 0; animation: feChip 9s infinite; }
+    .pp .fe-sb-inbox { font: 14px/20px 'Open Sans SemiBold', sans-serif; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+    .pp .fe-sb-row { position: relative; display: flex; align-items: center; gap: .6rem; border-radius: 10px; padding: .6rem .75rem; font-size: 14px; line-height: 20px; }
+    .pp .fe-sb-row svg { flex: none; }
+    .pp .fe-sb-row.ok { border: 1px solid #000; background: var(--blush, #FEE5E5); font-family: 'Open Sans SemiBold', sans-serif; animation: feR1 9s infinite; }
+    .pp .fe-sb-row.no { border: 1px dashed var(--muted); color: var(--muted); animation: feR2 9s infinite; }
+    .pp .fe-sb-strike { position: absolute; left: 2.6rem; right: 1rem; top: 50%; height: 1.5px; background: var(--muted); transform-origin: left; animation: feStrike 9s infinite; }
+    .pp .fe-sb h3 { margin-top: 1.25rem; font-size: 24px; line-height: 30px; display: flex; gap: .6rem; align-items: baseline; }
+    .pp .fe-sb h3 span { font-size: 30px; }
+    .pp .fe-sb p { margin-top: .5rem; font-size: 17px; line-height: 26px; }
+    @keyframes feF1 { 0%, 32% { border-color: #000; } 34%, 100% { border-color: var(--rule); } }
+    @keyframes feF2 { 0%, 32% { border-color: var(--rule); } 34%, 64% { border-color: #000; } 66%, 100% { border-color: var(--rule); } }
+    @keyframes feF3 { 0%, 64% { border-color: var(--rule); } 66%, 99% { border-color: #000; } 100% { border-color: var(--rule); } }
+    @keyframes feBtn { 0%, 8% { transform: scale(1); background: var(--yellow); } 10% { transform: scale(.94); background: #F5D03A; } 13%, 100% { transform: scale(1); background: var(--yellow); } }
+    @keyframes feNew { 0%, 13% { opacity: 0; transform: translateY(-6px); } 20%, 100% { opacity: 1; transform: none; } }
+    @keyframes feChip { 0%, 38% { opacity: 0; transform: none; } 41% { opacity: 1; transform: none; } 54% { opacity: 1; transform: translateY(75px); } 58%, 100% { opacity: 0; transform: translateY(75px); } }
+    @keyframes feSlot { 0%, 55% { background: transparent; color: transparent; } 58%, 100% { background: var(--yellow); color: #000; } }
+    @keyframes feR1 { 0%, 68% { opacity: 0; transform: translateY(-10px); } 74%, 100% { opacity: 1; transform: none; } }
+    @keyframes feR2 { 0%, 74% { opacity: 0; transform: translateY(-10px); } 80%, 100% { opacity: 1; transform: none; } }
+    @keyframes feStrike { 0%, 82% { transform: scaleX(0); } 88%, 100% { transform: scaleX(1); } }
+    @media (prefers-reduced-motion: reduce) {
+      .pp .fe-sb * , .pp .fe-sb-frame { animation: none !important; }
+      .pp .fe-sb-frame { border-color: #000; }
+      .pp .fe-sb-chip, .pp .fe-sb-cur { display: none; }
+    }
     .pp .fe-shot { margin: 0; border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #fff; }
     .pp .fe-shot a { display: block; }
     .pp .fe-shot img { display: block; width: 100%; height: auto; }
     .pp .fe-shot figcaption { padding: .6rem 1rem; border-top: 1px solid #000; font-size: 15px; line-height: 22px; color: var(--muted); }
-    .pp .fe-thanks { margin-top: 2.5rem; max-width: 36rem; }
-    .pp .fe-rules-shot { margin-top: 2.5rem; max-width: 62rem; }
-    .pp .fe-split { margin-top: 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 4rem; max-width: 62rem; }
-    .pp .fe-split h3 { font-size: 24px; line-height: 30px; padding-bottom: .75rem; border-bottom: 2px solid #000; }
-    .pp .fe-list { list-style: none; margin: 0; padding: 0; }
-    .pp .fe-list li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
-    .pp .fe-rules { list-style: none; margin: 2rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; max-width: 62rem; }
-    .pp .fe-rules li { padding: .75rem 0; border-bottom: 1px solid var(--rule); }
-    .pp .fe-plans { margin-top: 2rem; width: 100%; max-width: 40rem; border-collapse: collapse; font-size: 17px; }
-    .pp .fe-plans th, .pp .fe-plans td { text-align: left; padding: .8rem 1rem .8rem 0; border-bottom: 1px solid var(--rule); color: #000; }
-    .pp .fe-plans thead th { border-bottom: 2px solid #000; font-family: 'Open Sans SemiBold', sans-serif; }
-    .pp .fe-note { margin-top: 1.25rem; max-width: 46rem; }
+    .pp .fe-fork { margin-top: 2.5rem; display: grid; grid-template-columns: 200px 110px minmax(0, 1fr); align-items: center; }
+    .pp .fe-fork-src { border: 1px solid #000; border-radius: 14px; padding: 1rem; display: flex; flex-direction: column; gap: .5rem; }
+    .pp .fe-fork-src b { font: 14px/20px 'Open Sans SemiBold', sans-serif; }
+    .pp .fe-fork-src i { display: block; height: 10px; border: 1px solid var(--rule); border-radius: 4px; }
+    .pp .fe-fork-src i:last-child { height: 28px; }
+    .pp .fe-fork-ways { display: flex; flex-direction: column; gap: 1.5rem; }
+    .pp .fe-way { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 1.5rem; align-items: center; border-radius: 14px; padding: 1.35rem 1.6rem; }
+    .pp .fe-way.ok { border: 1px solid #000; background: var(--blush); }
+    .pp .fe-way.no { border: 1px dashed var(--muted); }
+    .pp .fe-way h3 { display: flex; align-items: center; gap: .6rem; font-size: 26px; line-height: 32px; }
+    .pp .fe-way.no h3 { color: var(--muted); text-decoration: line-through; }
+    .pp .fe-way p { margin: 0; font-size: 18px; line-height: 28px; }
+    .pp .fe-rules-wrap { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 2rem 4rem; align-items: start; }
+    .pp .fe-rules-wrap .sec-head { margin: 0; }
+    .pp .fe-switches { list-style: none; margin: 0; padding: 0; border-top: 2px solid #000; }
+    .pp .fe-switches li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 0; border-bottom: 1px solid var(--rule); font-size: 17px; line-height: 24px; }
+    .pp .fe-sw { flex: none; position: relative; width: 40px; height: 22px; border-radius: 999px; background: var(--green, #166239); }
+    .pp .fe-sw::after { content: ""; position: absolute; right: 3px; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; }
+    .pp .fe-sw.off { background: #fff; border: 1px solid var(--muted); box-sizing: border-box; }
+    .pp .fe-sw.off::after { left: 2px; right: auto; top: 2px; background: var(--muted); }
+    .pp .fe-val { flex: none; font-family: var(--mono); font-size: 14px; background: var(--yellow); padding: 2px 8px; border-radius: 4px; }
     @media (max-width: 1023px) {
-      .pp .fe-step, .pp .fe-split, .pp .fe-rules { grid-template-columns: minmax(0, 1fr); }
+      .pp .fe-sb { grid-template-columns: minmax(0, 1fr); max-width: 30rem; }
+      .pp .fe-rules-wrap, .pp .fe-split, .pp .fe-rules { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 860px) {
+      .pp .fe-fork { grid-template-columns: minmax(0, 1fr); }
+      .pp .fe-fork-src, .pp .fe-fork > svg { display: none; }
+      .pp .fe-way { grid-template-columns: minmax(0, 1fr); gap: .5rem; }
     }
     @media (max-width: 768px) {
-      .pp .fe-step h3 { font-size: 23px; line-height: 29px; }
+      .pp .fe-sb h3 { font-size: 22px; line-height: 28px; }
     }
   </style>
 </head>
@@ -108,35 +156,38 @@
     <div class="sec-head">
       <h2 id="pp-how">Set it up in three steps</h2>
     </div>
-    <ol class="fe-steps">
-      <li class="fe-step">
-        <div>
-          <h3>Create an endpoint</h3>
-          <p>In your Oopspam dashboard, open <strong>Form endpoints</strong> and click <strong>New endpoint</strong>. Give it a name, add the email addresses that should get submissions, and choose your spam rules. Everything can be changed later.</p>
+    <ol class="fe-sb">
+      <li>
+        <div class="fe-sb-frame f1" aria-hidden="true">
+          <span class="fe-sb-btn">New endpoint</span>
+          <span class="fe-sb-card"><span>Contact form</span><span class="fe-sb-mono fe-sb-url">…/forms/a3f9c2e1</span></span>
         </div>
-        <figure class="fe-shot">
-          <a href="/assets/form-endpoints/fe-new-top.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-new-top.webp" width="2106" height="1941" alt="The New endpoint screen in the Oopspam dashboard: endpoint name, email field name, honeypot, logging, email notifications and webhook"></a>
-        </figure>
+        <h3><span>1</span>Create an endpoint</h3>
+        <p>In your dashboard, click <strong>New endpoint</strong> and add the emails that should get submissions.</p>
       </li>
-      <li class="fe-step">
-        <div>
-          <h3>Point your form at it</h3>
-          <p>Copy the endpoint's URL and set it as your form's <code>action</code>, with <code>method="POST"</code>, as in the form at the top of this page. Keep your own field names. Oopspam finds the sender's email in the <code>email</code> field, or any field with "email" in its name.</p>
-          <p>If you turned on the honeypot, also add the hidden field from the snippet in the endpoint editor.</p>
+      <li>
+        <div class="fe-sb-frame f2" aria-hidden="true">
+          <div class="fe-sb-code">
+<pre>&lt;form
+ action="<span class="fe-sb-slot">…/forms/a3f9c2e1</span>"
+ method="POST"&gt;
+ …
+&lt;/form&gt;</pre>
+            <span class="fe-sb-mono fe-sb-chip">…/forms/a3f9c2e1</span>
+            <svg class="fe-sb-cur" width="18" height="22" viewBox="0 0 18 22"><path d="M2 2l13 9.5-6 1.2 3.4 6.6-2.6 1.3-3.4-6.6L2 18z" fill="#fff" stroke="#000" stroke-width="1.5" stroke-linejoin="round"/></svg>
+          </div>
         </div>
-        <figure class="fe-shot">
-          <a href="/assets/form-endpoints/fe-list-crop.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-list-crop.webp" width="2798" height="461" alt="The Form endpoints list in the Oopspam dashboard: endpoint name, action URL with a copy button, where real submissions go, spam rules and status"></a>
-          <figcaption>Copy the action URL from your list of endpoints</figcaption>
-        </figure>
+        <h3><span>2</span>Paste the URL</h3>
+        <p>Set it as your form's <code>action</code> with <code>method="POST"</code>. Keep your own field names.</p>
       </li>
-      <li class="fe-step">
-        <div>
-          <h3>Get the real submissions</h3>
-          <p>Each real submission arrives by email, with the sender's address as <strong>Reply-To</strong> so you can answer straight away. You can also send it to a webhook for Zapier, Make, n8n or your own code.</p>
+      <li>
+        <div class="fe-sb-frame f3" aria-hidden="true">
+          <span class="fe-sb-inbox">Inbox</span>
+          <span class="fe-sb-row ok"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#166239"/><path d="M6 10.5l2.7 2.7L14 7.8" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>Maria wants a quote</span>
+          <span class="fe-sb-row no"><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="none" stroke="#4D4D4D" stroke-width="1.5"/><path d="M7 7l6 6M13 7l-6 6" stroke="#4D4D4D" stroke-width="1.5" stroke-linecap="round"/></svg>Cheap SEO backlinks!!<span class="fe-sb-strike"></span></span>
         </div>
-        <figure class="fe-shot">
-          <a href="/assets/form-endpoints/form-endpoints-email.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/form-endpoints-email.webp" width="1726" height="408" alt="A submission email from Oopspam: name, email and message, with the time, source and spam score"></a>
-        </figure>
+        <h3><span>3</span>Get real submissions</h3>
+        <p>Real ones arrive by email or webhook. Spam is dropped.</p>
       </li>
     </ol>
   </section>
@@ -144,70 +195,40 @@
   <section class="wrap block-gap" id="what-happens" aria-labelledby="pp-what">
     <div class="sec-head">
       <h2 id="pp-what">What happens to each submission</h2>
-      <p>Every submission is checked by the same spam detection that protects 3.5M+ websites. Then it goes one of two ways.</p>
+      <p>Every submission is checked for spam. Then it goes one of two ways.</p>
     </div>
-    <div class="fe-split">
-      <div>
-        <h3>Real submissions</h3>
-        <ul class="fe-list">
-          <li>Emailed to up to 5 verified recipients</li>
-          <li>Sent to your webhook as JSON, if you added one</li>
-          <li>Saved to your dashboard's Logs only if you turn logging on</li>
-          <li>The visitor lands on your thank-you page, or ours</li>
-        </ul>
-      </div>
-      <div>
-        <h3>Spam</h3>
-        <ul class="fe-list">
-          <li>Dropped: no email, no webhook</li>
-          <li>The sender sees the same thank-you page, so spammers learn nothing</li>
-          <li>Honeypot hits and floods from one IP are dropped before the spam check, so they don't use your quota</li>
-        </ul>
+    <div class="fe-fork">
+      <div class="fe-fork-src" aria-hidden="true"><b>Submission</b><i></i><i></i><i></i></div>
+      <svg aria-hidden="true" width="110" height="220" viewBox="0 0 110 220"><path d="M0 110 H36 C64 110 56 30 110 30" fill="none" stroke="#166239" stroke-width="2"/><path d="M36 110 C64 110 56 190 110 190" fill="none" stroke="#4D4D4D" stroke-width="2" stroke-dasharray="5 6"/></svg>
+      <div class="fe-fork-ways">
+        <div class="fe-way ok"><h3><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#166239"/><path d="M7 12.5l3.3 3.3L17 9.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Real</h3><p>Emailed to you, or sent to your webhook. Your visitor sees your thank-you page.</p></div>
+        <div class="fe-way no"><h3><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="none" stroke="#4D4D4D" stroke-width="1.6"/><path d="M8 8l8 8M16 8l-8 8" stroke="#4D4D4D" stroke-width="1.6" stroke-linecap="round"/></svg>Spam</h3><p>Dropped. The sender sees the same thank-you page, so spammers learn nothing.</p></div>
       </div>
     </div>
-    <figure class="fe-shot fe-thanks">
-      <a href="/assets/form-endpoints/form-endpoints-thanks.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/form-endpoints-thanks.webp" width="1188" height="482" alt="The built-in thank-you page: Thanks! Your message has been sent."></a>
-      <figcaption>Our built-in thank-you page, shown when you don't set your own. Real visitors and spammers both see it.</figcaption>
-    </figure>
   </section>
 
   <section class="wrap block-gap" id="rules" aria-labelledby="pp-rules">
-    <div class="sec-head">
-      <h2 id="pp-rules">Spam rules you control</h2>
-      <p>Use your account's default rules for every endpoint, or set custom rules for one form.</p>
+    <div class="fe-rules-wrap">
+      <div class="sec-head">
+        <h2 id="pp-rules">Spam rules you control</h2>
+        <p>Use your account defaults, or set custom rules for one form.</p>
+      </div>
+      <ul class="fe-switches">
+        <li>Block VPN, proxy and Tor<span class="fe-sw" aria-hidden="true"></span></li>
+        <li>Block data-center IPs<span class="fe-sw" aria-hidden="true"></span></li>
+        <li>Block disposable email addresses<span class="fe-sw" aria-hidden="true"></span></li>
+        <li>Block very short messages<span class="fe-sw off" aria-hidden="true"></span></li>
+        <li>Allow or block countries<span class="fe-val" aria-hidden="true">US, CA, GB</span></li>
+        <li>Only allow certain languages<span class="fe-val" aria-hidden="true">en</span></li>
+        <li>Only accept your own domains<span class="fe-val" aria-hidden="true">example.com</span></li>
+        <li>Honeypot field for simple bots<span class="fe-sw" aria-hidden="true"></span></li>
+      </ul>
     </div>
-    <ul class="fe-rules">
-      <li>Block VPN, proxy and Tor</li>
-      <li>Only allow certain languages</li>
-      <li>Block data-center IPs</li>
-      <li>Only allow or block certain countries</li>
-      <li>Block disposable email addresses</li>
-      <li>Only accept submissions from your own domains</li>
-      <li>Block very short messages</li>
-      <li>Honeypot field for simple bots</li>
-    </ul>
-    <figure class="fe-shot fe-rules-shot">
-      <a href="/assets/form-endpoints/fe-new-rules.webp" target="_blank" rel="noopener"><img loading="lazy" src="/assets/form-endpoints/fe-new-rules.webp" width="2080" height="1061" alt="Spam rules and website settings for an endpoint: account defaults or custom rules, allowed domains and the redirect after submitting"></a>
-      <figcaption>Spam rules, allowed domains and the redirect, set per endpoint</figcaption>
-    </figure>
   </section>
 
-  <section class="wrap block-gap" id="plans" aria-labelledby="pp-plans">
-    <div class="sec-head">
-      <h2 id="pp-plans">Included in every paid plan</h2>
-      <p>Form endpoints come with Starter and higher. Each submission that reaches the spam check uses one spam check from your plan.</p>
-    </div>
-    <table class="fe-plans">
-      <thead><tr><th scope="col">Plan</th><th scope="col">Form endpoints</th></tr></thead>
-      <tbody>
-        <tr><td>Starter</td><td>10</td></tr>
-        <tr><td>Freelance</td><td>50</td></tr>
-        <tr><td>Agency</td><td>120</td></tr>
-        <tr><td>Scale</td><td>Unlimited</td></tr>
-      </tbody>
-    </table>
-    <p class="fe-note">See <a href="/pricing">pricing</a> for the number of spam checks in each plan.</p>
-  </section>
+  {% set pricingEndpoints = true %}
+  {% set pricingSub = "Form endpoints come with every paid plan. Each submission that reaches the spam check uses one spam check." %}
+  {% include "partials/pricing.njk" %}
 
   <section class="wrap block-gap" id="faq" aria-labelledby="pp-faq">
     <h2 id="pp-faq">Frequently Asked <span class="hl">Questions</span> (FAQ)</h2>
