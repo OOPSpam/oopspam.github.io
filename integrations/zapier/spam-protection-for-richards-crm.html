@@ -20,7 +20,9 @@
   <link rel="stylesheet" href="/styles/integrations.css">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
+  <link rel="stylesheet" href="/styles/nav.css?v=20261224c">
+<script defer src="/scripts/nav.js?v=20261224"></script>
+<script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -83,51 +85,79 @@
   </script>
 </head>
 <body>
- <header >
-    <div class="navbar has-background-white	">
-      <div class="container">
-        <div class="navbar-brand">
-          <a class="navbar-item" href="/">
-            <img src="/assets/oopspamLogo.svg" alt="Oopspam logo" width="120" height="30">
-          </a>
-          <a id="navbarBurger" role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
-            data-target="navigation-bar">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-          </a>
-        </div>
-        <div id="navigation-bar" class="navbar-menu">
-          <div class="navbar-start">
-          </div>
-          <div class="navbar-end">
-            <a href="https://www.oopspam.com/pricing" class="navbar-item  has-text-black">
-              Pricing
-            </a>
-            <a href="https://www.oopspam.com/help" class="navbar-item  has-text-black">
-              Documentation
-           </a>
-            <a href="https://www.oopspam.com/integrations" class="navbar-item  has-text-black">
-              Integrations
-           </a>
-            <a href="https://www.oopspam.com/#contact" class="navbar-item has-text-black">
-              Contact
-            </a>
-            <div class="navbar-item">
-                 <a href="https://app.oopspam.com/Identity/Account/Login" class="has-text-black button  is-light">
-              Log in
-            </a>
+<header class="nx">
+  <nav class="nx-bar" aria-label="Main">
+    <a class="nx-logo" href="/"><img src="/assets/oopspamLogo.svg" alt="Oopspam home" width="124" height="22"></a>
+    <button type="button" class="nx-burger" aria-label="Menu" aria-expanded="false" aria-controls="nx-menu"><i></i><i></i><i></i></button>
+    <div class="nx-menu" id="nx-menu">
+      <ul class="nx-list">
+        <li class="nx-dd">
+          <button type="button" class="nx-top" aria-expanded="false" aria-controls="nx-product"><span>Product</span><svg class="nx-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="nx-panel nx-panel-product" id="nx-product">
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-detect">Spam, abuse and fraud detection</div>
+              <ul aria-labelledby="nx-cap-detect">
+                <li><a class="nx-item" href="/spam-detection-api"><b>Spam Detection API</b><small>One call checks the message, IP and email behind a form, sign-up, review or comment.</small></a></li>
+                <li><a class="nx-item" href="/docs#domain-reputation"><b>Domain Reputation API</b><small>See if a domain is blocklisted, to catch phishing, fraud and email delivery problems.</small></a></li>
+                <li><a class="nx-item" href="/form-endpoint"><b>Form endpoints</b><small>A spam-filtered form backend for static sites.</small></a></li>
+              </ul>
             </div>
-            <div class="navbar-item">
-             <a href="https://app.oopspam.com/Identity/Account/Register" class="has-text-black button is-warning is-bg-orange">
-              Get started
-            </a>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-wp">For WordPress</div>
+              <ul aria-labelledby="nx-cap-wp">
+                <li><a class="nx-item" href="/wordpress"><b>WordPress plugin</b><small>Contact Form 7, Elementor, WPForms and 40+ form plugins.</small></a></li>
+                <li><a class="nx-item" href="/woocommerce"><b>WooCommerce</b><small>Fake orders and card testing at checkout.</small></a></li>
+                <li><a class="nx-item" href="/wordpress/oopvulns"><b>Oopvulns</b><small>Scan your WordPress site for known vulnerabilities.</small></a></li>
+              </ul>
             </div>
+            <a class="nx-foot nx-foot-blush" href="/integrations/"><small>Also works with Zapier, Make, n8n, Bubble and email lists.</small><b>All integrations →</b></a>
           </div>
-        </div>
+        </li>
+        <li><a class="nx-top" href="/integrations/"><span>Integrations</span></a></li>
+        <li><a class="nx-top" href="/pricing"><span>Pricing</span></a></li>
+        <li><a class="nx-top" href="/help"><span>Docs</span></a></li>
+        <li class="nx-dd">
+          <button type="button" class="nx-top" aria-expanded="false" aria-controls="nx-resources"><span>Resources</span><svg class="nx-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="nx-panel nx-panel-resources" id="nx-resources">
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-learn">Learn</div>
+              <ul aria-labelledby="nx-cap-learn">
+                <li><a class="nx-link" href="/blog">Blog</a></li>
+                <li><a class="nx-link" href="/compare/">Compare alternatives</a></li>
+                <li><a class="nx-link" href="/reviews/">Customer reviews</a></li>
+                <li><a class="nx-link" href="/tools/">Free tools</a></li>
+              </ul>
+            </div>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-company">Company</div>
+              <ul aria-labelledby="nx-cap-company">
+                <li><a class="nx-link" href="/about">About</a></li>
+                <li><a class="nx-link" href="https://status.oopspam.com/">Status</a></li>
+                <li><a class="nx-link" href="/#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-privacy">Your privacy</div>
+              <ul aria-labelledby="nx-cap-privacy">
+                <li><a class="nx-link" href="/privacy-protection">How we handle data</a></li>
+                <li><a class="nx-link" href="/security">Security</a></li>
+                <li><a class="nx-link" href="/gdpr">GDPR</a></li>
+                <li><a class="nx-link" href="/dpa">Data processing (DPA)</a></li>
+                <li><a class="nx-link" href="/privacypolicy">Privacy policy</a></li>
+              </ul>
+            </div>
+            <a class="nx-foot nx-foot-yellow" href="/2025-spam-report"><strong>2025 Annual Spam Report</strong><b>Read the report →</b></a>
+          </div>
+        </li>
+      </ul>
+      <div class="nx-cta">
+        <a class="nx-login" href="https://app.oopspam.com/Identity/Account/Login"><span>Log in</span></a>
+        <a class="nx-start" href="https://app.oopspam.com/Identity/Account/Register">Get started</a>
       </div>
     </div>
-  </header>
+  </nav>
+</header>
+
 <main class="zp">
   <header class="wrap hero">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/integrations/">Integrations</a><span aria-hidden="true">/</span><a href="/integrations/zapier/">Zapier</a><span aria-hidden="true">/</span><a href="/integrations/zapier/crm">CRM</a><span aria-hidden="true">/</span><span aria-current="page">Richards Building Supply CRM</span></nav>
@@ -145,6 +175,7 @@
   </header>
 
   
+
 
 
 
@@ -384,13 +415,13 @@
                 <div class="column">
                     <div class="name">
                         <label for="name_input">Full Name</label>
-                        <input type="text" placeholder="Fred Armisen" name="name" id="name_input" required>
+                        <input type="text" placeholder="Your name" name="name" id="name_input" required>
                     </div>
                 </div>
                 <div class="column">
                     <div class="email">
                         <label for="email_input">Email Address</label>
-                        <input type="email" placeholder="fred@mail.com" name="email" id="email_input" required>
+                        <input type="email" placeholder="you@example.com" name="email" id="email_input" required>
                     </div>
                 </div>
             </div>
@@ -431,6 +462,7 @@
         <ul>
           <li><a href="https://www.oopspam.com/spam-detection-api">Spam Detection API</a></li>
           <li><a href="https://www.oopspam.com/wordpress">WordPress plugin</a></li>
+          <li><a href="https://www.oopspam.com/form-endpoint">Form endpoints</a></li>
           <li><a href="https://www.oopspam.com/pricing">Pricing</a></li>
           <li><a href="https://www.oopspam.com/reviews/">Customer Reviews</a></li>
         </ul>

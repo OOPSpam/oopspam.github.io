@@ -4,16 +4,16 @@
   <meta charset="UTF-8">
   <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="OOPVulns monitors WordPress core, plugins, and themes for known vulnerabilities with explicit opt-in scanning.">
+  <meta name="description" content="Oopvulns monitors WordPress core, plugins, and themes for known vulnerabilities with explicit opt-in scanning.">
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/wordpress/oopvulns" />
-  <meta property="og:title" content="OOPVulns for WordPress: Vulnerability Scanner" />
+  <meta property="og:title" content="Oopvulns for WordPress: Vulnerability Scanner" />
   <meta property="og:description" content="Continuously monitor WordPress core, plugins, and themes for known vulnerabilities." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
   <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
 
-  <title>OOPVulns for WordPress: Vulnerability Scanner</title>
+  <title>Oopvulns for WordPress: Vulnerability Scanner</title>
   <link rel="canonical" href="https://www.oopspam.com/wordpress/oopvulns" />
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
@@ -23,7 +23,9 @@
   <link rel="shortcut icon" href="../../favicon.ico" type="image/x-icon" />
 
   <!-- Placeholder for head scripts (assuming Nunjucks include) -->
-  <script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
+  <link rel="stylesheet" href="/styles/nav.css?v=20261224c">
+<script defer src="/scripts/nav.js?v=20261224"></script>
+<script async src="https://cdn.tolt.io/tolt.js" data-tolt="eb76ab36-57d2-4c20-ba2f-92eec10234a9"></script><script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
@@ -57,51 +59,79 @@
 <body>
 <div class="app-container">
   <!-- Navigation (Nunjucks include) -->
-   <header >
-    <div class="navbar has-background-white	">
-      <div class="container">
-        <div class="navbar-brand">
-          <a class="navbar-item" href="/">
-            <img src="/assets/oopspamLogo.svg" alt="Oopspam logo" width="120" height="30">
-          </a>
-          <a id="navbarBurger" role="button" class="navbar-burger burger" aria-label="menu" aria-expanded="false"
-            data-target="navigation-bar">
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-            <span aria-hidden="true"></span>
-          </a>
-        </div>
-        <div id="navigation-bar" class="navbar-menu">
-          <div class="navbar-start">
-          </div>
-          <div class="navbar-end">
-            <a href="https://www.oopspam.com/pricing" class="navbar-item  has-text-black">
-              Pricing
-            </a>
-            <a href="https://www.oopspam.com/help" class="navbar-item  has-text-black">
-              Documentation
-           </a>
-            <a href="https://www.oopspam.com/integrations" class="navbar-item  has-text-black">
-              Integrations
-           </a>
-            <a href="https://www.oopspam.com/#contact" class="navbar-item has-text-black">
-              Contact
-            </a>
-            <div class="navbar-item">
-                 <a href="https://app.oopspam.com/Identity/Account/Login" class="has-text-black button  is-light">
-              Log in
-            </a>
+  <header class="nx">
+  <nav class="nx-bar" aria-label="Main">
+    <a class="nx-logo" href="/"><img src="/assets/oopspamLogo.svg" alt="Oopspam home" width="124" height="22"></a>
+    <button type="button" class="nx-burger" aria-label="Menu" aria-expanded="false" aria-controls="nx-menu"><i></i><i></i><i></i></button>
+    <div class="nx-menu" id="nx-menu">
+      <ul class="nx-list">
+        <li class="nx-dd">
+          <button type="button" class="nx-top" aria-expanded="false" aria-controls="nx-product"><span>Product</span><svg class="nx-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="nx-panel nx-panel-product" id="nx-product">
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-detect">Spam, abuse and fraud detection</div>
+              <ul aria-labelledby="nx-cap-detect">
+                <li><a class="nx-item" href="/spam-detection-api"><b>Spam Detection API</b><small>One call checks the message, IP and email behind a form, sign-up, review or comment.</small></a></li>
+                <li><a class="nx-item" href="/docs#domain-reputation"><b>Domain Reputation API</b><small>See if a domain is blocklisted, to catch phishing, fraud and email delivery problems.</small></a></li>
+                <li><a class="nx-item" href="/form-endpoint"><b>Form endpoints</b><small>A spam-filtered form backend for static sites.</small></a></li>
+              </ul>
             </div>
-            <div class="navbar-item">
-             <a href="https://app.oopspam.com/Identity/Account/Register" class="has-text-black button is-warning is-bg-orange">
-              Get started
-            </a>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-wp">For WordPress</div>
+              <ul aria-labelledby="nx-cap-wp">
+                <li><a class="nx-item" href="/wordpress"><b>WordPress plugin</b><small>Contact Form 7, Elementor, WPForms and 40+ form plugins.</small></a></li>
+                <li><a class="nx-item" href="/woocommerce"><b>WooCommerce</b><small>Fake orders and card testing at checkout.</small></a></li>
+                <li><a class="nx-item" href="/wordpress/oopvulns"><b>Oopvulns</b><small>Scan your WordPress site for known vulnerabilities.</small></a></li>
+              </ul>
             </div>
+            <a class="nx-foot nx-foot-blush" href="/integrations/"><small>Also works with Zapier, Make, n8n, Bubble and email lists.</small><b>All integrations →</b></a>
           </div>
-        </div>
+        </li>
+        <li><a class="nx-top" href="/integrations/"><span>Integrations</span></a></li>
+        <li><a class="nx-top" href="/pricing"><span>Pricing</span></a></li>
+        <li><a class="nx-top" href="/help"><span>Docs</span></a></li>
+        <li class="nx-dd">
+          <button type="button" class="nx-top" aria-expanded="false" aria-controls="nx-resources"><span>Resources</span><svg class="nx-chev" width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5"/></svg></button>
+          <div class="nx-panel nx-panel-resources" id="nx-resources">
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-learn">Learn</div>
+              <ul aria-labelledby="nx-cap-learn">
+                <li><a class="nx-link" href="/blog">Blog</a></li>
+                <li><a class="nx-link" href="/compare/">Compare alternatives</a></li>
+                <li><a class="nx-link" href="/reviews/">Customer reviews</a></li>
+                <li><a class="nx-link" href="/tools/">Free tools</a></li>
+              </ul>
+            </div>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-company">Company</div>
+              <ul aria-labelledby="nx-cap-company">
+                <li><a class="nx-link" href="/about">About</a></li>
+                <li><a class="nx-link" href="https://status.oopspam.com/">Status</a></li>
+                <li><a class="nx-link" href="/#contact">Contact</a></li>
+              </ul>
+            </div>
+            <div class="nx-col">
+              <div class="nx-cap" id="nx-cap-privacy">Your privacy</div>
+              <ul aria-labelledby="nx-cap-privacy">
+                <li><a class="nx-link" href="/privacy-protection">How we handle data</a></li>
+                <li><a class="nx-link" href="/security">Security</a></li>
+                <li><a class="nx-link" href="/gdpr">GDPR</a></li>
+                <li><a class="nx-link" href="/dpa">Data processing (DPA)</a></li>
+                <li><a class="nx-link" href="/privacypolicy">Privacy policy</a></li>
+              </ul>
+            </div>
+            <a class="nx-foot nx-foot-yellow" href="/2025-spam-report"><strong>2025 Annual Spam Report</strong><b>Read the report →</b></a>
+          </div>
+        </li>
+      </ul>
+      <div class="nx-cta">
+        <a class="nx-login" href="https://app.oopspam.com/Identity/Account/Login"><span>Log in</span></a>
+        <a class="nx-start" href="https://app.oopspam.com/Identity/Account/Register">Get started</a>
       </div>
     </div>
-  </header>
+  </nav>
+</header>
+
 
   <main class="app-content">
     <!-- Notification Section -->
@@ -122,7 +152,7 @@
                 <span class="is-size-4">Security monitoring for WordPress</span>
               </h2>
               <h1 class="has-text-black has-text-weight-bold mt-0">
-                OOPVulns Vulnerability Scanner
+                Oopvulns Vulnerability Scanner
               </h1>
             </div>
             <p class="copy has-text-black pb-5">
@@ -159,7 +189,7 @@
           
           <!-- Right Column Illustration -->
           <div class="column is-flex is-justify-content-center">
-            <img width="70%" class="" loading="lazy" src="/assets/IntegrationsHeader.svg" alt="OOPVulns dashboard illustration">
+            <img width="70%" class="" loading="lazy" src="/assets/IntegrationsHeader.svg" alt="Oopvulns dashboard illustration">
           </div>
         </div>
       </div>
@@ -177,7 +207,7 @@
           <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
             <div class="column is-full is-inline-flex flex-alignitems-center my-3">
               <div><div style="line-height: 33px;" class="content subtitle">
-                OOPVulns scans all major parts of your WordPress installation to catch known security issues before they become incidents.
+                Oopvulns scans all major parts of your WordPress installation to catch known security issues before they become incidents.
               </div>
               <ul class="has-text-black content">
                 <li><img alt="" src="/assets/checkbox.svg" width="12px"/> WordPress core version checks</li>
@@ -202,7 +232,7 @@
           <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
             <div class="column is-full is-inline-flex flex-alignitems-center my-3">
               <div><div style="line-height: 33px;" class="content subtitle">
-                OOPVulns is designed for practical, low-overhead security monitoring inside WordPress admin.
+                Oopvulns is designed for practical, low-overhead security monitoring inside WordPress admin.
               </div>
               <ul class="has-text-black content">
                 <li> <img alt="" src="/assets/checkbox.svg" width="12px"/> Explicit opt-in vulnerability scanning</li>
@@ -263,7 +293,7 @@
             <div class="column is-full is-inline-flex flex-alignitems-center my-3">
               <div><div style="line-height: 33px;" class="content subtitle">
                 <ol>
-                  <li>Install and activate the OOPVulns plugin in WordPress.</li>
+                  <li>Install and activate the Oopvulns plugin in WordPress.</li>
                   <li>Go to Tools → Vulnerability Scanner.</li>
                   <li>Enter your Oopspam API key.</li>
                   <li>Enable vulnerability scanning (disabled by default).</li>
@@ -297,11 +327,11 @@
           <div class="columns is-multiline is-1 is-variable is-mobile" style="text-align: left;">
             <div class="column is-full is-inline-flex flex-alignitems-center my-3">
               <div><div style="line-height: 33px;" class="content subtitle">
-                If you're already using the <a href="/wordpress">Oopspam Anti-Spam plugin</a>, OOPVulns shares your existing API key automatically — no new account, no extra cost, no separate subscription.
+                If you're already using the <a href="/wordpress">Oopspam Anti-Spam plugin</a>, Oopvulns shares your existing API key automatically — no new account, no extra cost, no separate subscription.
               </div>
               <ul class="has-text-black content">
                 <li><img alt="" src="/assets/checkbox.svg" width="12px"/> One API key covers both spam protection and vulnerability scanning</li>
-                <li><img alt="" src="/assets/checkbox.svg" width="12px"/> OOPVulns is free for existing Oopspam customers</li>
+                <li><img alt="" src="/assets/checkbox.svg" width="12px"/> Oopvulns is free for existing Oopspam customers</li>
                 <li><img alt="" src="/assets/checkbox.svg" width="12px"/> No need to install or pay for a separate security scanner</li>
                 <li><img alt="" src="/assets/checkbox.svg" width="12px"/> Streamline your WordPress stack with fewer plugins</li>
               </ul>
@@ -395,7 +425,7 @@
               <a style="border-style: solid; border-color: black;" 
                  class="button has-text-black is-medium is-default is-rounded button-has-shadow is-size-6-mobile"
                  href="https://wordpress.org/plugins/oop-vulns/">
-                Install OOPVulns →
+                Install Oopvulns →
               </a>
             </div>
           </div>

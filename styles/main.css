@@ -279,10 +279,6 @@ line-height: 33px;
   border-bottom-color: #fcdc56;
 }
 
-.alternative .navbar, .tools .navbar {
-  background-color: #ffdd57;
-}
-
 a {
   background-repeat: no-repeat;
   background-size: 100% .5em;
@@ -294,7 +290,7 @@ a {
   color: #0340c4;
 }
 
-footer a, .bottom a, .navbar a {
+footer a, .bottom a {
   background-repeat:unset;
   background-size: unset;
   background-position: unset;
@@ -413,9 +409,6 @@ iframe {
 #support .carousel-slide {
   aspect-ratio: unset;
 }
-.navbar a:hover {
-background-color: #fbf6ed;
-}
 .review {
   padding: 1em;
   border-style: solid;
@@ -428,10 +421,6 @@ background-color: #fbf6ed;
   color: #FCDD56 !important;
 }
 
-.navbar-item .icon:only-child {
-    margin-left: 0.20rem;
-    margin-right: 0.20rem;
-}
   
   svg {
     fill: currentColor;
@@ -512,11 +501,6 @@ background-color: #fbf6ed;
     position: relative;
     margin-top: -200px;
     margin-bottom: 124px;
-  }
-
-  #navbarBurger {
-    color: black;
-    background-color: #ffdd57;
   }
 
   .not-selectable {
