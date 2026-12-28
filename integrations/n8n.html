@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
   <link rel="stylesheet" href="/styles/contact.css">
-  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="stylesheet" href="/styles/integrations.css?v=20261228">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="stylesheet" href="/styles/nav.css?v=20261224c">
@@ -161,7 +161,6 @@
 
 
 
-
 <section class="band wrap" aria-labelledby="zap-label">
   <div class="zap is-spam no-js" data-zap data-examples='{&quot;spam&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Get 1000 backlinks cheap, best SEO services, visit our site now!&quot;,&quot;email&quot;:&quot;rankfast@mailtemp.example&quot;,&quot;score&quot;:6,&quot;why&quot;:&quot;SEO offer packed with spam words&quot;},&quot;real&quot;:{&quot;src&quot;:&quot;Contact form&quot;,&quot;msg&quot;:&quot;Hi, I&#39;d like a quote for 20 custom t-shirts.&quot;,&quot;email&quot;:&quot;dana@harbourcafe.example&quot;,&quot;score&quot;:0,&quot;why&quot;:&quot;Clean message and a trusted email&quot;}}' data-stop="Logged as spam" data-pass="Not spam" data-gate="the If node">
     <div class="zap-head" data-tag="Workflow">
@@ -187,7 +186,6 @@
             <p class="meta" data-k="email">rankfast@mailtemp.example</p>
           </div>
         </div>
-        
       </li>
       <li class="wire wire-1" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-2">
@@ -195,10 +193,8 @@
           <div class="card-head"><img src="/favicon.svg" alt="" width="32" height="32"><p><span class="app">Oopspam</span><span class="step">Check for Spam</span></p></div>
           <div class="card-body">
             <p class="scorebox">Score <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span><span class="of">of 6</span></p>
-            <p class="why" data-k="why">SEO offer packed with spam words</p>
           </div>
         </div>
-        
       </li>
       <li class="wire wire-2" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-3">
@@ -209,7 +205,6 @@
             <p class="stamp stop" data-k="gate"><span>Logged as spam</span></p>
           </div>
         </div>
-        
       </li>
       <li class="wire wire-3" aria-hidden="true"><span class="pkt"></span></li>
       <li class="station station-4">
@@ -220,7 +215,6 @@
             <p class="stamp idle" data-k="out" data-done="Sent"><span>Nothing sent</span></p>
           </div>
         </div>
-        
       </li>
     </ol>
     <p class="sr-only" role="status" data-k="status"></p>
@@ -238,14 +232,14 @@
         <div class="step-main">
           <b>Add the Oopspam node</b>
           <p>Click <b>+</b> to open the nodes panel and search for <span class="lbl">Oopspam</span>. The verified badge shows it's the official node. If it isn't installed on your instance yet, click <span class="lbl">Install</span>.</p>
+<p>Only the instance owner or an admin can install it. After that, everyone on the instance can use it.</p>
           
           
           
           
           
-          <figure class="shot" style="max-width: 420px"><div class="frame"><a href="/assets/n8n/add-node.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/add-node.webp" alt="The verified Oopspam node in the n8n nodes panel" width="758" height="409"></a></div><figcaption>The verified Oopspam node in the nodes panel.</figcaption></figure>
+          <figure class="shot" style="max-width: 420px"><div class="frame"><a href="/assets/n8n/add-node.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/add-node.webp" alt="The verified Oopspam node in the n8n nodes panel" width="758" height="409"></a></div></figure>
         </div>
-        <p class="note"><span>Only the instance owner or an admin can install it. After that, everyone on the instance can use it.</span></p>
       </li>
       
       <li>
@@ -257,15 +251,15 @@
           
           
           
-          <figure class="shot" style="max-width: 450px"><div class="frame"><a href="/assets/n8n/credential.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/credential.webp" alt="The Oopspam API credential in n8n with Connection tested successfully" width="907" height="345"></a></div><figcaption>The credential after a successful connection test.</figcaption></figure>
+          <figure class="shot" style="max-width: 450px"><div class="frame"><a href="/assets/n8n/credential.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/credential.webp" alt="The Oopspam API credential in n8n with Connection tested successfully" width="907" height="345"></a></div></figure>
         </div>
-        
       </li>
       
       <li>
         <div class="step-main">
           <b>Check for Spam</b>
           <p>Set <span class="lbl">Operation</span> to <span class="lbl">Check for Spam</span> and map the fields from your trigger.</p>
+<p>In the node's Settings, set On Error to Continue. If the check can't run, the message still reaches you.</p>
           
           <dl class="fields">
             <div><dt><span class="lbl">Content</span></dt><dd>The message field, such as <code>{{ $json.Message }}</code>.<small>The text the check reads.</small></dd></div>
@@ -276,15 +270,15 @@
           <p class="opts-lead">Click <b>Add Field</b> under <b>Additional Fields</b> for more checks:</p>
           
           <ul class="chips"><li class="lbl">Allowed Languages</li><li class="lbl">Allowed Countries</li><li class="lbl">Blocked Countries</li><li class="lbl">Block Temporary Emails</li><li class="lbl">Block VPN, Proxy and Tor</li><li class="lbl">Block Data Center IPs</li><li class="lbl">Check for Length</li><li class="lbl">Content Context</li><li class="lbl">Log to Dashboard</li></ul>
-          <figure class="shot" style="max-width: 326px"><div class="frame"><a href="/assets/n8n/check-for-spam.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/check-for-spam.webp" alt="The Oopspam node in n8n: Credential, Operation Check for Spam, Content and Email mapped, Sender IP" width="326" height="559"></a></div><figcaption>Content and Email mapped from the form.</figcaption></figure>
+          <figure class="shot" style="max-width: 326px"><div class="frame"><a href="/assets/n8n/check-for-spam.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/check-for-spam.webp" alt="The Oopspam node in n8n: Credential, Operation Check for Spam, Content and Email mapped, Sender IP" width="326" height="559"></a></div></figure>
         </div>
-        <p class="note"><span>In the node&#39;s Settings, set On Error to Continue. If the check can&#39;t run, the message still reaches you.</span></p>
       </li>
       
       <li>
         <div class="step-main">
           <b>Is it spam? (If node)</b>
           <p>Add an <span class="lbl">If</span> node with one condition: the score <b>is greater than or equal to</b> 3.</p>
+<p>The <code>?? -1</code> makes a failed check count as not spam, so the message goes to the false branch and reaches your inbox.</p>
           <pre class="cond"><code>{{ Number($json.Score ?? -1) }}  is greater than or equal to  3</code></pre>
           
           
@@ -292,7 +286,6 @@
           
           
         </div>
-        <p class="note"><span>The ?? -1 makes a failed check count as not spam, so the message goes to the false branch and reaches your inbox.</span></p>
       </li>
       
       <li>
@@ -304,9 +297,8 @@
           
           
           
-          <figure class="shot" style="max-width: 620px"><div class="frame"><a href="/assets/n8n/workflow.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/workflow.webp" alt="The finished n8n workflow: Contact form, Configuration, Check message for spam, Is it spam?, then Log spam submission or Email message to your team" width="1083" height="410"></a></div><figcaption>The finished workflow from our guide.</figcaption></figure>
+          <figure class="shot" style="max-width: 620px"><div class="frame"><a href="/assets/n8n/workflow.webp" title="Open full size"><img loading="lazy" decoding="async" src="/assets/n8n/workflow.webp" alt="The finished n8n workflow: Contact form, Configuration, Check message for spam, Is it spam?, then Log spam submission or Email message to your team" width="1083" height="410"></a></div></figure>
         </div>
-        <p class="note"><span>Click Execute workflow and send a normal message and an obvious spam message to test both branches.</span></p>
       </li>
       
     </ol>

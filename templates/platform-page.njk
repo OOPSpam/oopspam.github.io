@@ -23,7 +23,7 @@
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
   <link rel="stylesheet" href="/styles/main.min.css" />
   <link rel="stylesheet" href="/styles/contact.css">
-  <link rel="stylesheet" href="/styles/integrations.css">
+  <link rel="stylesheet" href="/styles/integrations.css?v=20261228">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="icon" href="/favicon.ico" sizes="any">
   {% include "partials/headScript.njk" %}
@@ -79,9 +79,8 @@
             {% endfor %}
           </ul>{% endif %}
           {% if s.chips %}<ul class="chips">{% for c in s.chips %}<li class="lbl">{{ c }}</li>{% endfor %}</ul>{% endif %}
-          {% if s.shot %}<figure class="shot" style="max-width: {{ s.shot.max }}px"><div class="frame"><a href="{{ s.shot.src }}" title="Open full size"><img loading="lazy" decoding="async" src="{{ s.shot.src }}" alt="{{ s.shot.alt }}" width="{{ s.shot.w }}" height="{{ s.shot.h }}"></a></div><figcaption>{{ s.shot.caption }}</figcaption></figure>{% endif %}
+          {% if s.shot %}<figure class="shot" style="max-width: {{ s.shot.max }}px"><div class="frame"><a href="{{ s.shot.src }}" title="Open full size"><img loading="lazy" decoding="async" src="{{ s.shot.src }}" alt="{{ s.shot.alt }}" width="{{ s.shot.w }}" height="{{ s.shot.h }}"></a></div></figure>{% endif %}
         </div>
-        {% if s.note %}<p class="note"><span>{{ s.note }}</span></p>{% endif %}
       </li>
       {% endfor %}
     </ol>

@@ -35,8 +35,6 @@
     .shot { margin: 0; }
     .shot .frame { border: 1px solid #000; border-radius: 14px; overflow: hidden; background: #f9fafb; }
     .shot img { display: block; width: 100%; height: auto; }
-    .shot figcaption { margin-top: .6rem; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 15px; line-height: 22px; color: #166239 !important; text-align: left; }
-    .shot figcaption a { color: #166239; text-decoration: underline; text-underline-offset: .2em; }
     .ac-note { background-color: #FBFBED; border: 1px solid #000; border-radius: 14px; box-shadow: none; }
     .ac-steps { list-style: none; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2rem; counter-reset: st; }
     .ac-steps li { counter-increment: st; display: flex; flex-direction: column; gap: .85rem; }
@@ -149,7 +147,6 @@
           <div class="column is-5 has-text-centered">
             <figure class="shot">
               <div class="frame"><img loading="lazy" src="{{ lc.shots.jobs.src }}" width="{{ lc.shots.jobs.w }}" height="{{ lc.shots.jobs.h }}" alt="{{ lc.shots.jobs.alt }}"></div>
-              <figcaption>Scans run in the background, so you can leave the page while a big list is checked.</figcaption>
             </figure>
           </div>
           <div class="column is-1"></div>
@@ -198,7 +195,6 @@
           <div class="column has-text-centered">
             <figure class="shot" style="max-width: 520px; margin: 0 auto;">
               <div class="frame"><img loading="lazy" src="{{ lc.shots.risk.src }}" width="{{ lc.shots.risk.w }}" height="{{ lc.shots.risk.h }}" alt="{{ lc.shots.risk.alt }}"></div>
-              <figcaption>{{ lc.shots.risk.caption or "Optional checks before a scan, such as soft bounces and contacts who never open." }}</figcaption>
             </figure>
           </div>
         </div>

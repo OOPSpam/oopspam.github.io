@@ -107,13 +107,6 @@
     .rq .btn:hover .arr { transform: translateX(3px); }
     .rq .fine { font-size: 15px; line-height: 22px; color: var(--muted) !important; margin-top: .9rem; }
 
-    /* Margin notes: green ink, italic, with a drawn leader */
-    .rq .note { font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 16px; line-height: 22px; color: var(--green) !important;
-      display: flex; gap: .55rem; align-items: flex-start; }
-    .rq .note::before { content: ""; flex: none; width: 26px; height: 14px; margin-top: 5px; background: var(--green);
-      -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 9 C 18 11, 10 10, 3 6 M3 6 L 8 2 M3 6 L 9 9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
-              mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 14'%3E%3Cpath d='M25 9 C 18 11, 10 10, 3 6 M3 6 L 8 2 M3 6 L 9 9' fill='none' stroke='black' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat; }
-    .rq .note span { color: var(--green) !important; }
 
     /* Highlighter: drawn in once, from the left */
     .rq .hl { background-image: linear-gradient(100deg, rgba(252,221,86,0) 0, var(--yellow) .25em calc(100% - .05em), rgba(252,221,86,0) 100%);
@@ -132,10 +125,9 @@
     .rq .switch button[aria-pressed="true"] { background: #000; color: #fff; }
     .rq .switch button:not([aria-pressed="true"]):hover { background: var(--blush); }
     .rq .lines { list-style: none; margin: 0; padding: 1rem 0; counter-reset: ln var(--start, 0); }
-    .rq .lines li { counter-increment: ln; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr) minmax(0, 19rem); column-gap: 1.25rem; align-items: start; padding: 0 1.25rem 0 0; }
+    .rq .lines li { counter-increment: ln; display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); column-gap: 1.25rem; align-items: start; padding: 0 1.25rem 0 0; }
     .rq .lines li::before { content: counter(ln); font-family: var(--mono); font-size: 13px; line-height: 32px; color: #8a8585; text-align: right; user-select: none; }
     .rq .lines .code { font-family: var(--mono); font-size: 19px; line-height: 32px; white-space: pre-wrap; overflow-wrap: break-word; padding-left: 6ch; text-indent: -6ch; }
-    .rq .lines .note { padding: 4px 0 6px; }
     .rq .k { color: #000; font-weight: 700; }
     .rq .s { color: #0f4a2a !important; }
     .rq .lines li[hidden] { display: none; }
@@ -193,7 +185,6 @@
     .rq pre.code { counter-reset: cl; padding-left: 0; }
     .rq pre.code .l { display: block; counter-increment: cl; padding-left: 3.6rem; position: relative; }
     .rq pre.code .l::before { content: counter(cl); position: absolute; left: 0; width: 2.4rem; text-align: right; color: #8a8585; font-size: 12px; user-select: none; }
-    .rq .code-note { margin: 0; padding: .85rem 1.4rem 1.1rem 1.4rem; border-top: 1px dashed #000; }
 
     /* Endpoints */
     .rq .routes { margin-top: 2rem; border-top: 1px solid #000; }
@@ -316,8 +307,6 @@
     .rq .flow-score { display: inline-flex; align-items: center; gap: .1rem; padding: .2rem .75rem; border-radius: 999px; background: var(--blush); font-size: 15px; }
     .rq .flow-score .ring { font-size: 18px; margin: 0 .3em 0 .5em; }
     .rq .flow-score .of { font-size: 13px; color: var(--muted) !important; }
-    .rq .flow-why { margin: .55rem 0 0; min-height: 22px; text-align: center; font-family: 'Open Sans Italic', 'Open Sans', sans-serif; font-style: italic; font-size: 15px; line-height: 22px; }
-    .rq .flow-why span { color: var(--green) !important; }
     .rq .flow-out { margin: 0; }
     .rq .verdict { display: inline-flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 1.1rem; border-radius: 10px; border: 1px solid #000; font-family: 'Open Sans Bold', sans-serif; font-size: 16px; }
     .rq .verdict span { color: inherit !important; }
@@ -332,7 +321,6 @@
     .rq .flow.run .flow-api { animation: fl-pulse .5s .85s cubic-bezier(.16,1,.3,1) both; }
     .rq .flow.run .score-val { animation: fl-fade .25s .95s both; }
     .rq .flow.run .ring path { animation: rq-ring .7s cubic-bezier(.16,1,.3,1) 1s both; }
-    .rq .flow.run .flow-why span { animation: fl-fade .35s 1.25s both; }
     .rq .flow.run .wire-2 .pkt { animation: fl-pkt .45s 1.45s cubic-bezier(.5,0,.75,0) both; }
     .rq .flow.run .verdict { animation: fl-stamp .4s 1.85s cubic-bezier(.16,1,.3,1) both; }
     @keyframes fl-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
@@ -355,7 +343,6 @@
       .rq .lines li { grid-template-columns: 2.5rem minmax(0, 1fr); }
       .rq .hero-head { grid-template-columns: minmax(0, 1fr); }
       .rq .hero-head h1 { max-width: none; }
-      .rq .lines .note { grid-column: 2; padding-top: 0; padding-bottom: .5rem; }
       .rq .response-head { padding-left: 3.75rem; }
       .rq .signal { grid-template-columns: minmax(0, 1fr); gap: .25rem; }
       .rq .ship, .rq .support { grid-template-columns: minmax(0, 1fr); }
@@ -378,8 +365,6 @@
       .rq section.wrap:first-child { padding-top: 1.25rem !important; }
       .rq .listing { margin-top: 1.25rem; }
       .rq .hero-head { gap: .75rem; }
-      .rq .lines .note { font-size: 14px; line-height: 19px; padding: 0 0 .35rem; }
-      .rq .lines .note::before { width: 18px; margin-top: 3px; }
       .rq .lines { padding: .6rem 0; }
       .rq .lines li::before { line-height: 24px; font-size: 12px; }
       .rq .lines li { grid-template-columns: 2rem minmax(0, 1fr); column-gap: .75rem; padding-right: .85rem; }
@@ -509,15 +494,15 @@
 
       <ol class="lines" aria-label="Request">
         <li><span class="code">curl --request POST \</span></li>
-        <li><span class="code">  --url <span class="hl" style="--d:0">https://<wbr>api.oopspam.com/<wbr>v1/<wbr>spamdetection</span> \</span><span class="note"><span>One endpoint, from your backend.</span></span></li>
-        <li><span class="code">  --header 'X-Api-Key: <span class="hl" style="--d:1">YOUR_API_KEY</span>' \</span><span class="note"><span>One header. The key is free.</span></span></li>
+        <li><span class="code">  --url <span class="hl" style="--d:0">https://<wbr>api.oopspam.com/<wbr>v1/<wbr>spamdetection</span> \</span></li>
+        <li><span class="code">  --header 'X-Api-Key: <span class="hl" style="--d:1">YOUR_API_KEY</span>' \</span></li>
         <li><span class="code">  --data '{</span></li>
-        <li data-set="spam"><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Dear Agent, we are unable to follow up payments..."</span>,</span><span class="note"><span>Machine learning trained on real spam reads the message.</span></span></li>
-        <li data-set="real" hidden><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Hi, could you send a quote for 40 units?"</span>,</span><span class="note"><span>Machine learning trained on real spam reads the message.</span></span></li>
-        <li data-set="spam"><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"185.234.219.246"</span>,</span><span class="note"><span>Checked against multiple IP denylists.</span></span></li>
-        <li data-set="real" hidden><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"203.0.113.24"</span>,</span><span class="note"><span>Checked against multiple IP denylists.</span></span></li>
-        <li data-set="spam"><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"testing@example.com"</span></span><span class="note"><span>Checked against multiple email denylists.</span></span></li>
-        <li data-set="real" hidden><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"maria@example.com"</span></span><span class="note"><span>Checked against multiple email denylists.</span></span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Dear Agent, we are unable to follow up payments..."</span>,</span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"content"</span>: <span class="hl" style="--d:2">"Hi, could you send a quote for 40 units?"</span>,</span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"185.234.219.246"</span>,</span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"senderIP"</span>: <span class="hl" style="--d:3">"203.0.113.24"</span>,</span></li>
+        <li data-set="spam"><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"testing@example.com"</span></span></li>
+        <li data-set="real" hidden><span class="code">    <span class="k">"email"</span>: <span class="hl" style="--d:4">"maria@example.com"</span></span></li>
         <li><span class="code">  }'</span></li>
       </ol>
 
@@ -526,8 +511,8 @@
         <p class="response-head"><span class="ok">200 OK</span><span>· response</span></p>
         <ol class="lines" aria-label="Response" style="--start: 8; padding-bottom: 1.5rem;">
           <li><span class="code">{</span></li>
-          <li><span class="code">  <span class="k">"Score"</span>: <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span>,</span><span class="note"><span class="score-note">0–6. We recommend treating 3 and above as spam. This one is spam.</span></span></li>
-          <li><span class="code">  <span class="k">"Details"</span>: {</span><span class="note"><span>The reason for each check comes back with the score.</span></span></li>
+          <li><span class="code">  <span class="k">"Score"</span>: <span class="ring"><span class="score-val">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span>,</span></li>
+          <li><span class="code">  <span class="k">"Details"</span>: {</span></li>
           <li><span class="code">    "isIPBlocked": <span data-v="ip">false</span>,</span></li>
           <li><span class="code">    "isEmailBlocked": <span data-v="email">true</span>,</span></li>
           <li><span class="code">    "isContentSpam": <span data-v="content">"spam"</span>,</span></li>
@@ -582,7 +567,6 @@
             <span class="api-name">Oopspam API</span>
             <span class="flow-score">Score <span class="ring"><span class="score-val" data-k="score">6</span><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M30 5 C 56 0, 90 6, 95 19 C 99 31, 76 39, 50 39 C 24 39, 3 32, 4 20 C 5 10, 20 5, 38 3"/></svg></span><span class="of">of 6</span></span>
           </div>
-          <p class="flow-why"><span data-k="why">Spam content · sender IP on our blocklist</span></p>
           <div class="wire wire-2" aria-hidden="true"><i class="pkt"></i></div>
           <p class="flow-out"><span class="verdict"><span data-k="verdict">Blocked before your inbox</span></span></p>
         </div>
@@ -630,10 +614,10 @@
           </div>
           <button class="copy-btn" type="button" id="copy-code">Copy</button>
         </div>
-<div class="tab-panel" role="tabpanel" id="tab-curl" aria-labelledby="t-curl" tabindex="0"><pre class="code"><span class="l">curl --request POST \</span><span class="l">  --url <span class="hl">https://api.oopspam.com/v1/spamdetection</span> \</span><span class="l">  --header 'Content-Type: application/json' \</span><span class="l">  --header 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>' \</span><span class="l">  --data '{</span><span class="l">    "content": "Dear Agent, we are unable to follow up payments...",</span><span class="l">    "senderIP": "185.234.219.246",</span><span class="l">    "email": "testing@example.com"</span><span class="l">  }'</span></pre><p class="note code-note"><span>Swap in your key and run it from a terminal. The response comes back as JSON.</span></p></div>
-<div class="tab-panel" role="tabpanel" id="tab-php" aria-labelledby="t-php" tabindex="0" hidden><pre class="code"><span class="l">$ch = curl_init('<span class="hl">https://api.oopspam.com/v1/spamdetection</span>');</span><span class="l">curl_setopt_array($ch, [</span><span class="l">    CURLOPT_POST           => true,</span><span class="l">    CURLOPT_RETURNTRANSFER => true,</span><span class="l">    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>'],</span><span class="l">    CURLOPT_POSTFIELDS     => json_encode([</span><span class="l">        'content'  => $_POST['message'],</span><span class="l">        'senderIP' => $_SERVER['REMOTE_ADDR'],</span><span class="l">        'email'    => $_POST['email'],</span><span class="l">    ]),</span><span class="l">]);</span><span class="l">$result = json_decode(curl_exec($ch), true);</span><span class="l">if ($result['Score'] >= 3) { <span class="c">/* treat as spam */</span> }</span></pre><p class="note code-note"><span>Reads the submission from &#36;_POST and the IP from the server, then treats 3 and above as spam.</span></p></div>
-<div class="tab-panel" role="tabpanel" id="tab-python" aria-labelledby="t-python" tabindex="0" hidden><pre class="code"><span class="l">import requests</span><span class="l"> </span><span class="l">result = requests.post(</span><span class="l">    "<span class="hl">https://api.oopspam.com/v1/spamdetection</span>",</span><span class="l">    headers={"X-Api-Key": "<span class="hl">YOUR_API_KEY</span>"},</span><span class="l">    json={</span><span class="l">        "content": message,</span><span class="l">        "senderIP": ip,</span><span class="l">        "email": email,</span><span class="l">    },</span><span class="l">).json()</span><span class="l">is_spam = result["Score"] >= 3</span></pre><p class="note code-note"><span>Send what you have: content, IP and email. Treat 3 and above as spam.</span></p></div>
-<div class="tab-panel" role="tabpanel" id="tab-js" aria-labelledby="t-js" tabindex="0" hidden><pre class="code"><span class="l">const res = await fetch("<span class="hl">https://api.oopspam.com/v1/spamdetection</span>", {</span><span class="l">  method: "POST",</span><span class="l">  headers: { "Content-Type": "application/json", "X-Api-Key": <span class="hl">process.env.OOPSPAM_KEY</span> },</span><span class="l">  body: JSON.stringify({ content: message, senderIP: ip, email }),</span><span class="l">});</span><span class="l">const { Score } = await res.json();</span><span class="l">const isSpam = Score >= 3; <span class="c">// run on your server, never in the browser</span></span></pre><p class="note code-note"><span>Run on your server, never in the browser, so your key stays private.</span></p></div>
+<div class="tab-panel" role="tabpanel" id="tab-curl" aria-labelledby="t-curl" tabindex="0"><pre class="code"><span class="l">curl --request POST \</span><span class="l">  --url <span class="hl">https://api.oopspam.com/v1/spamdetection</span> \</span><span class="l">  --header 'Content-Type: application/json' \</span><span class="l">  --header 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>' \</span><span class="l">  --data '{</span><span class="l">    "content": "Dear Agent, we are unable to follow up payments...",</span><span class="l">    "senderIP": "185.234.219.246",</span><span class="l">    "email": "testing@example.com"</span><span class="l">  }'</span></pre></div>
+<div class="tab-panel" role="tabpanel" id="tab-php" aria-labelledby="t-php" tabindex="0" hidden><pre class="code"><span class="l">$ch = curl_init('<span class="hl">https://api.oopspam.com/v1/spamdetection</span>');</span><span class="l">curl_setopt_array($ch, [</span><span class="l">    CURLOPT_POST           => true,</span><span class="l">    CURLOPT_RETURNTRANSFER => true,</span><span class="l">    CURLOPT_HTTPHEADER     => ['Content-Type: application/json', 'X-Api-Key: <span class="hl">YOUR_API_KEY</span>'],</span><span class="l">    CURLOPT_POSTFIELDS     => json_encode([</span><span class="l">        'content'  => $_POST['message'],</span><span class="l">        'senderIP' => $_SERVER['REMOTE_ADDR'],</span><span class="l">        'email'    => $_POST['email'],</span><span class="l">    ]),</span><span class="l">]);</span><span class="l">$result = json_decode(curl_exec($ch), true);</span><span class="l">if ($result['Score'] >= 3) { <span class="c">/* treat as spam */</span> }</span></pre></div>
+<div class="tab-panel" role="tabpanel" id="tab-python" aria-labelledby="t-python" tabindex="0" hidden><pre class="code"><span class="l">import requests</span><span class="l"> </span><span class="l">result = requests.post(</span><span class="l">    "<span class="hl">https://api.oopspam.com/v1/spamdetection</span>",</span><span class="l">    headers={"X-Api-Key": "<span class="hl">YOUR_API_KEY</span>"},</span><span class="l">    json={</span><span class="l">        "content": message,</span><span class="l">        "senderIP": ip,</span><span class="l">        "email": email,</span><span class="l">    },</span><span class="l">).json()</span><span class="l">is_spam = result["Score"] >= 3</span></pre></div>
+<div class="tab-panel" role="tabpanel" id="tab-js" aria-labelledby="t-js" tabindex="0" hidden><pre class="code"><span class="l">const res = await fetch("<span class="hl">https://api.oopspam.com/v1/spamdetection</span>", {</span><span class="l">  method: "POST",</span><span class="l">  headers: { "Content-Type": "application/json", "X-Api-Key": <span class="hl">process.env.OOPSPAM_KEY</span> },</span><span class="l">  body: JSON.stringify({ content: message, senderIP: ip, email }),</span><span class="l">});</span><span class="l">const { Score } = await res.json();</span><span class="l">const isSpam = Score >= 3; <span class="c">// run on your server, never in the browser</span></span></pre></div>
       </div>
     </div>
   </section>
@@ -1061,8 +1045,8 @@
     demo.classList.remove('is-drawing'); void demo.offsetWidth; demo.classList.add('is-drawing');
   };
   var sets = {
-    spam: { score: '6', note: '0–6. We recommend treating 3 and above as spam. This one is spam.', ip: 'false', email: 'true', content: '"spam"', words: '["dear"]' },
-    real: { score: '0', note: '0–6. We recommend treating 3 and above as spam. This one gets through.', ip: 'false', email: 'false', content: '"nospam"', words: '[]' }
+    spam: { score: '6', ip: 'false', email: 'true', content: '"spam"', words: '["dear"]' },
+    real: { score: '0', ip: 'false', email: 'false', content: '"nospam"', words: '[]' }
   };
   if (demo) {
     demo.querySelectorAll('.switch button').forEach(function (b) {
@@ -1071,7 +1055,6 @@
         demo.querySelectorAll('.switch button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
         demo.querySelectorAll('li[data-set]').forEach(function (li) { li.hidden = li.dataset.set !== key; });
         demo.querySelector('.score-val').textContent = s.score;
-        demo.querySelector('.score-note').textContent = s.note;
         ['ip', 'email', 'content', 'words'].forEach(function (k) { demo.querySelector('[data-v="' + k + '"]').textContent = s[k]; });
         draw();
       });
@@ -1084,12 +1067,12 @@
   var useBtns = Array.prototype.slice.call(document.querySelectorAll('.rq .use'));
   if (flow && useBtns.length) {
     var FLOWS = [
-      { src: 'Contact form', msg: 'Dear Agent, we are unable to follow up payments for your website. Click here to claim your free SEO audit.', email: 'growth@seo-boost.example', ip: '185.234.219.246', score: 6, why: 'Spam content · sender IP on our blocklist', spam: true, dest: 'your inbox' },
-      { src: 'Sign-up', msg: 'New account request for username "k8d3x"', email: 'k8d3x@tempmail.example', ip: '203.0.113.42', score: 5, why: 'Disposable email address (blockTempEmail)', spam: true, dest: 'your user database' },
-      { src: 'Live chat', msg: 'Hi, does the Pro plan include phone support?', email: 'maria@northwind.example', ip: '198.51.100.23', score: 0, why: 'Clean message, trusted IP and email', spam: false, dest: 'your support team' },
-      { src: 'Product review', msg: 'Great product!! Visit cheap-pills.example for 80% off, today only', email: 'promo4u@mail.example', ip: '192.0.2.77', score: 6, why: 'Spam link in the message', spam: true, dest: 'your site' },
-      { src: 'Checkout', msg: 'Order #10482 · $1.00 · card ending 4417', email: 'x7q2@mail.example', ip: '203.0.113.9', score: 5, why: 'Data center IP (blockDC) · throwaway email', spam: true, dest: 'your payment processor' },
-      { src: 'Support email', msg: 'My invoice shows the wrong VAT number. Could you send a corrected one?', email: 'li.wei@acme.example', ip: '198.51.100.140', score: 1, why: 'Clean message', spam: false, dest: 'your inbox' }
+      { src: 'Contact form', msg: 'Dear Agent, we are unable to follow up payments for your website. Click here to claim your free SEO audit.', email: 'growth@seo-boost.example', ip: '185.234.219.246', score: 6, spam: true, dest: 'your inbox' },
+      { src: 'Sign-up', msg: 'New account request for username "k8d3x"', email: 'k8d3x@tempmail.example', ip: '203.0.113.42', score: 5, spam: true, dest: 'your user database' },
+      { src: 'Live chat', msg: 'Hi, does the Pro plan include phone support?', email: 'maria@northwind.example', ip: '198.51.100.23', score: 0, spam: false, dest: 'your support team' },
+      { src: 'Product review', msg: 'Great product!! Visit cheap-pills.example for 80% off, today only', email: 'promo4u@mail.example', ip: '192.0.2.77', score: 6, spam: true, dest: 'your site' },
+      { src: 'Checkout', msg: 'Order #10482 · $1.00 · card ending 4417', email: 'x7q2@mail.example', ip: '203.0.113.9', score: 5, spam: true, dest: 'your payment processor' },
+      { src: 'Support email', msg: 'My invoice shows the wrong VAT number. Could you send a corrected one?', email: 'li.wei@acme.example', ip: '198.51.100.140', score: 1, spam: false, dest: 'your inbox' }
     ];
     var DWELL = 4200, cur = 0, auto = !reduce, inView = false, hovering = false, flowTimer = null;
     usesGrid.style.setProperty('--dwell', DWELL + 'ms');
@@ -1098,7 +1081,7 @@
       cur = i;
       var d = FLOWS[i];
       useBtns.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i); b.classList.remove('timing'); });
-      ['src', 'msg', 'email', 'ip', 'score', 'why'].forEach(function (k) { slot(k).textContent = d[k]; });
+      ['src', 'msg', 'email', 'ip', 'score'].forEach(function (k) { slot(k).textContent = d[k]; });
       slot('verdict').textContent = (d.spam ? 'Blocked before ' : 'Delivered to ') + d.dest;
       flow.classList.toggle('is-spam', d.spam);
       flow.classList.toggle('is-real', !d.spam);

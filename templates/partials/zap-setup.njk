@@ -5,7 +5,7 @@
 #}
 {% from "partials/zap-macros.njk" import arr, ring %}
 {% from "partials/zap-macros.njk" import glyph %}
-{% macro shot(x) %}<figure class="shot"><div class="frame"><img loading="lazy" decoding="async" src="{{ x.src }}" alt="{{ x.alt }}"{% if x.w %} width="{{ x.w }}" height="{{ x.h }}"{% endif %}></div><figcaption>{{ x.caption }}{% if x.guide %} <a href="{{ x.guide }}">From our guide</a>.{% endif %}</figcaption></figure>{% endmacro %}
+{% macro shot(x) %}<figure class="shot"><div class="frame"><img loading="lazy" decoding="async" src="{{ x.src }}" alt="{{ x.alt }}"{% if x.w %} width="{{ x.w }}" height="{{ x.h }}"{% endif %}></div></figure>{% endmacro %}
 {% macro head(icon, title, sub) %}<div class="mock-head">{{ icon | safe }}<p><span class="t">{{ title }}</span>{% if sub %}<span class="s">{{ sub }}</span>{% endif %}</p></div>{% endmacro %}
 {% macro row(label, value, kind) %}<div class="mock-row"><span class="mock-l">{{ label }}</span><span class="mock-f{% if kind == 'empty' %} is-empty{% endif %}">{% if kind == 'chip' %}<span class="chip">{{ value }}</span>{% elif kind == 'radio' %}<span class="radio on">True</span><span class="radio">False</span>{% else %}{{ value }}{% endif %}</span></div>{% endmacro %}
 <section class="wrap block-gap" aria-labelledby="setup-h">
@@ -24,7 +24,6 @@
           {{ row('Account', 'Connected') }}
         </div>{% endif %}
       </div>
-      <p class="note"><span>Any trigger that brings in a message works.</span></p>
     </li>
     <li>
       <div class="step-main">
@@ -53,7 +52,6 @@
           {{ row('Block temporary/disposable emails', '', 'radio') }}
         </div>{% endif %}
       </div>
-      <p class="note"><span>Nothing is stored unless you turn on <b>Log submissions to Oopspam</b>.</span></p>
     </li>
     <li>
       <div class="step-main">
@@ -68,7 +66,6 @@
           <div class="mock-f">3</div>
         </div>{% endif %}
       </div>
-      <p class="note"><span>Scores run from 0 to 6. We recommend treating 3 and above as spam.</span></p>
     </li>
     <li>
       <div class="step-main">
@@ -80,7 +77,6 @@
           <p class="mock-foot"><span class="stamp pass"><span>{{ setup.dest.done }}</span></span></p>
         </div>{% endif %}
       </div>
-      <p class="note"><span>Want a record of spam too? Add a Path instead of a Filter.</span></p>
     </li>
   </ol>
   <div class="cta template-link">

@@ -109,8 +109,7 @@
     "src": "/assets/mailchimp/ip-filters.webp",
     "w": 1178,
     "h": 856,
-    "alt": "Optional scan settings: soft bounces, non-openers, VPN, proxy and Tor IPs, data center IPs, and allowed or blocked countries",
-    "caption": "Optional checks before a scan, including IP filters when Mailchimp has the sign-up IP."
+    "alt": "Optional scan settings: soft bounces, non-openers, VPN, proxy and Tor IPs, data center IPs, and allowed or blocked countries"
    }
   }
  },
