@@ -37,7 +37,7 @@
   .nx-panel::before { content: ''; position: absolute; left: 0; right: 0; top: -16px; height: 16px; }
   .nx-dd.is-open > .nx-panel, .nx:not(.nx-js) .nx-dd:hover > .nx-panel, .nx:not(.nx-js) .nx-dd:focus-within > .nx-panel { display: grid; }
   .nx-panel-product { width: 720px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .nx-panel-resources { width: 620px; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .nx-panel-resources { width: 440px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .nx-col { padding: 18px 9px 14px; }
   .nx-col + .nx-col { border-left: 1px solid var(--nx-rule); }
   .nx-item { padding: 10px 12px; }
