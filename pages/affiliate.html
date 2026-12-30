@@ -2,119 +2,108 @@
 <html lang="en" data-theme="light">
 <head>
   <meta charset="utf-8">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-  <link rel="stylesheet" href="/styles/main.min.css" />
-  <link rel="stylesheet" href="/styles/alternative.min.css" />
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Earn a recurring 30% commission for every customer you send to Oopspam">
+  <title>Affiliate Program: Earn a Recurring 30% | Oopspam</title>
+  <meta name="description" content="Refer customers to Oopspam and earn a recurring 30% commission. See what you earn per plan, how payouts work and the program rules.">
+  <link rel="canonical" href="https://www.oopspam.com/affiliate" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:site" content="@oopspamapi" />
   <meta property="og:url" content="https://www.oopspam.com/affiliate" />
-  <meta property="og:title" content="Affiliate Program - Oopspam" />
-  <meta property="og:description" content="Earn a recurring 30% commission for every customer you send to Oopspam" />
+  <meta property="og:title" content="Oopspam Affiliate Program: Earn a Recurring 30%" />
+  <meta property="og:description" content="Refer customers to Oopspam and earn a recurring 30% commission." />
   <meta property="og:image" content="https://www.oopspam.com/assets/meta_oopspam.png" />
-
-  <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="icon" href="favicon.ico" sizes="any">
-  <title>Affiliate Program</title>
-  <link rel="canonical" href="https://www.oopspam.com/affiliate" />
+  <meta name="twitter:image" content="https://www.oopspam.com/assets/meta_oopspam_tw.png" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
+  <link rel="stylesheet" href="/styles/main.min.css" />
+  <link rel="stylesheet" href="/styles/contact.css">
+  <link rel="stylesheet" href="/styles/integrations.css?v=20261228">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   {% include "partials/headScript.njk" %}
+  <style>
+    /* Affiliate page: the offer, what it pays, the rules. See DESIGN.md. */
+    .af .hero { padding-top: 4rem; }
+    .af .hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 27rem); gap: 3rem 5rem; align-items: end; }
+    .af .hero h1 { max-width: 13ch; }
+    .af .hero p { max-width: 34rem; }
+    .af .hero h1 + p { margin-top: 1.5rem; }
+    .af .note { font-size: 15px; line-height: 22px; color: var(--muted) !important; }
+    .af .hero p + .note { margin-top: .5rem; }
+    .af table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+    .af caption { margin-bottom: .75rem; text-align: left; font-family: 'Open Sans Bold', sans-serif; color: #000; }
+    .af th, .af td { padding: .75rem 0; border-bottom: 1px solid var(--rule); text-align: right !important; vertical-align: baseline; font-weight: normal; color: #000; }
+    .af th:first-child { text-align: left !important; }
+    .af thead th { padding: .5rem 0; border-top: 1px solid #000; font-size: 15px; color: var(--muted); }
+    .af table + .note { margin-top: .75rem; }
+    .af .rules { padding-bottom: 6rem; }
+    .af .rules-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem 5rem; }
+    .af .rules ul { margin: 0; padding-left: 1.2rem; list-style: disc; }
+    .af .rules li + li { margin-top: .5rem; }
+    .af .rules .end { margin-top: 2.5rem; }
+    @media (max-width: 1023px) {
+      .af .hero-grid, .af .rules-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 768px) {
+      .af .hero { padding-top: 2rem; }
+      .af .rules { padding-bottom: 4rem; }
+    }
+  </style>
 </head>
-
-<body class="alternative">
- {% include "partials/navigation.njk" %}
- <img width="100%" alt="" src="/assets/alternative/lp-top.svg"/>
-  <!-- The Main (Intro) Section -->
-  <section id="main" class="hero">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns">
-          <!-- full column -->
-          <div class="column is-full has-text-centered">
-            <div class="content" style="color:black; font-size:16px;">
-                <h1 class="title">Earn Recurring Revenue
-                  by Helping Businesses
-                  to Fight Spam</h1>
-            <p class="has-text-weight-light is-size-5 content">Share Oopspam with your audience and earn a recurring 30% commission for every customer you refer</p>
-            </div>
-            <div class="columns is-centered is-vcentered">
-              <div class="column">
-                <div class="columns">
-                  <div class="column"></div>
-                  <div class="column">
-                    <a class="button is-medium is-warning is-rounded is-size-6-mobile" target="_blank"
-                      href="https://affiliates.oopspam.com">
-                      Join the Affiliate Program →
-                    </a>
-                  </div>
-                 
-                 <div class="column"></div>
-                </div>
-               
-              </div>
-              
-            </div>
-          </div>
+<body>
+{% include "partials/navigation.njk" %}
+<main class="zp af">
+  <header class="wrap hero">
+    <div class="hero-grid">
+      <div>
+        <h1>Earn 30% for every customer you refer.</h1>
+        <p>Recommend Oopspam to your clients or readers. When they become paying customers, you earn a recurring 30% commission.</p>
+        <p>On average, our affiliates currently make <b class="hl">$420 a month</b>.</p>
+        <p class="note">Your own earnings depend on how many customers you refer and the plans they choose.</p>
+        <div class="cta">
+          <a class="btn" href="https://affiliates.oopspam.com" target="_blank" rel="noopener" data-cabin-event="Affiliate page: Join">Join the affiliate program</a>
         </div>
       </div>
-    </div>
-  </section>
-  <section id="main" class="hero">
-    <div class="hero-body">
-      <div class="container">
-        <div class="columns">
-          <!-- full column -->
-          <div class="column is-full has-text-centered">
-            <div class="content" style="color:black; font-size:16px;">
-                <h2 class="title">Affiliate Terms and Rules</h2>
-            </div>
-            <div class="columns is-centered is-vcentered">
-              <div class="column">
-                <div class="columns">
-                  
-                  <div class="column has-text-left content" >
-                   <p> We want to partner with high quality affiliates who play by the rules, so here's what you shouldn't be doing.</p>
-
-                   <p>The following activity is forbidden and will be considered a violation of the affiliate program terms:</p>
-                    <ul style="list-style: disc;" class="has-text-left">
-                      <li> Running Google Ads for any search terms, whether branded
-    
-                        or non-branded.</li>
-
-                        <li>Doing any type of cookie stuffing or other malicious activities.</li>
-                      
-                          <li> Sending SPAM emails that contain the referral link.
-
-                          </li>
-                          <li>Self referral is forbidden and will result in your account getting banned.</li>
-                    </ul>
-                    <p>Violations will result in suspension of the affiliate without warning. Referrals sent through Google ads will not be tracked.</p>
-
-                    <p>Things to know before you join :</p>
-
-                    <ul style="list-style: disc;" class="has-text-left">
-                      <li> Minimum payout $50</li>
-
-                        <li>Payment are made through Paypal, so you need an account in order to receive your commission.</li>
-                      
-                          <li>To prevent abuse, you must refer at least 2 customers before receiving payouts.</li>
-                    </ul>
-
-                  </div>
-                 
-                 
-                </div>
-               
-              </div>
-              
-            </div>
-          </div>
-        </div>
+      <div>
+        <table>
+          <caption>What you earn per customer, per month</caption>
+          <thead><tr><th scope="col">Plan</th><th scope="col">They pay</th><th scope="col">You earn</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Starter</th><td>$23</td><td>$6.90</td></tr>
+            <tr><th scope="row">Freelance</th><td>$49</td><td>$14.70</td></tr>
+            <tr><th scope="row">Agency</th><td>$69</td><td>$20.70</td></tr>
+            <tr><th scope="row">Scale</th><td>$259</td><td>$77.70</td></tr>
+          </tbody>
+        </table>
+        <p class="note">With monthly billing. <a href="/pricing">See the plans</a></p>
       </div>
     </div>
+  </header>
+
+  <section class="wrap block-gap rules" id="rules" aria-labelledby="rules-h">
+    <h2 id="rules-h">Rules</h2>
+    <div class="rules-grid">
+      <div>
+        <h3>Getting paid</h3>
+        <ul>
+          <li>The minimum payout is $50.</li>
+          <li>We pay through PayPal, so you need a PayPal account to receive your commission.</li>
+          <li>To prevent abuse, you must refer at least 2 customers before you receive payouts.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What isn't allowed</h3>
+        <ul>
+          <li>Running Google Ads for any search terms, branded or not. Referrals sent through Google Ads are not tracked.</li>
+          <li>Cookie stuffing or any other malicious activity.</li>
+          <li>Sending spam emails that contain your referral link.</li>
+          <li>Referring yourself. This will get your account banned.</li>
+        </ul>
+      </div>
+    </div>
+    <p class="end">If you break these rules, we suspend your affiliate account without warning. Questions? Email <a href="mailto:contact@oopspam.com?subject=Affiliate%20program">contact@oopspam.com</a>.</p>
   </section>
-  {% include "partials/footer.njk" %}
-  {% include "partials/footerScript.njk" %}
+</main>
+{% include "partials/footer.njk" %}
+{% include "partials/footerScript.njk" %}
 </body>
 </html>
